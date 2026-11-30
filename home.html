@@ -9247,9 +9247,10 @@ window.vpnBadgeGo = function(view, id){
           <a class="vt-pfc" href="https://pepfitcoach.com/" target="_blank" rel="noopener" aria-label="Open PepFitCoach, the personalized peptide, fitness and nutrition coach (opens in a new tab)">
             <img class="pfc-logo pfc-mascot" src="pepfitcoach-mascot-neo.webp?v=1" alt="PepFitCoach mascot holding a workout plan" width="800" height="1000" loading="lazy" decoding="async">
             <span class="pfc-txt">
-              <span class="pfc-tag">PEPTIDE · FITNESS · NUTRITION COACHING</span>
+              <span class="pfc-head"><img class="pfc-mark" src="pepfitcoach-mark.webp?v=1" alt="" width="40" height="41"><span class="pfc-tag">PEPTIDE · FITNESS · NUTRITION COACHING</span></span>
               <b>PepFit<span>Coach</span></b>
               <small>Your personal plan in about 2 minutes: workouts for your age and equipment, Zone 2 cardio, nutrition, vitamins, a peptide summary and the bloodwork to ask your doctor for. No account needed.</small>
+              <span class="pfc-chips" aria-hidden="true"><i>🏋️ Workouts</i><i>❤️ Zone 2</i><i>🥗 Nutrition</i><i>💊 Vitamins</i><i>🧬 Peptides</i><i>🩸 Bloodwork</i></span>
             </span>
             <span class="pfc-go">Get your plan →<em>pepfitcoach.com</em></span>
           </a>
@@ -9276,6 +9277,38 @@ window.vpnBadgeGo = function(view, id){
   html body #vh2-hero .badge{aspect-ratio:auto !important;border-radius:0 !important;isolation:auto !important;padding:0 !important;background:none !important;box-shadow:none !important;}
   html body #vh2-hero .badge::before{content:none !important;display:none !important;}
   html body #vh2-hero .badge img{width:100% !important;height:auto !important;aspect-ratio:3/2;border-radius:0 !important;object-fit:contain !important;filter:none !important;mix-blend-mode:lighten;background:transparent !important;}
+  /* PepFitCoach card: hexagon mark + chips only on desktop (phones keep the compact card) */
+  .vt-pfc .pfc-head{display:contents;} .vt-pfc .pfc-mark, .vt-pfc .pfc-chips{display:none;}
+  @media (min-width:901px){
+    html body #vh2-hero .vh2-tools .vt-pfc{display:grid !important;grid-template-columns:minmax(0,33%) minmax(0,1fr) !important;grid-template-rows:minmax(0,1fr) auto !important;column-gap:12px !important;row-gap:12px !important;align-items:stretch !important;padding:14px 16px 16px 4px !important;
+      background:radial-gradient(90% 120% at 0% 100%,rgba(255,47,168,0.18),transparent 60%),radial-gradient(120% 160% at 100% 0%,rgba(41,182,255,0.22),transparent 55%),linear-gradient(135deg,#071a33,#050b18) !important;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-mascot{grid-column:1 !important;grid-row:1 / span 2 !important;align-self:end !important;justify-self:center;width:100% !important;max-width:100% !important;height:auto !important;max-height:300px;object-fit:contain;object-position:bottom center;margin:0 0 -18px !important;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-txt{grid-column:2 !important;grid-row:1 !important;align-self:start !important;display:flex !important;flex-direction:column;gap:6px;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-head{display:flex;align-items:center;gap:10px;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-mark{display:block;width:40px;height:auto;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(255,47,168,0.45));}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-tag{font:700 10.5px/1.35 'Inter',system-ui,sans-serif !important;letter-spacing:.08em;}
+    html body #vh2-hero .vh2-tools .vt-pfc b{font-size:clamp(20px,1.7vw,28px) !important;margin:2px 0 0 !important;}
+    html body #vh2-hero .vh2-tools .vt-pfc b span{background:linear-gradient(90deg,#2bc8ff,#ff2fa8);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html body #vh2-hero .vh2-tools .vt-pfc small{display:block !important;-webkit-line-clamp:unset !important;overflow:visible !important;margin:0 !important;font:500 12.5px/1.45 'Inter',system-ui,sans-serif !important;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-chips i{font:600 11px/1 'Inter',system-ui,sans-serif;font-style:normal;padding:5px 8px;border-radius:99px;background:rgba(43,200,255,0.10);border:1px solid rgba(43,200,255,0.30);color:#dff4ff;white-space:nowrap;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-go{grid-column:2 !important;grid-row:2 !important;align-self:end !important;justify-self:stretch !important;display:flex !important;flex-direction:row;justify-content:center;gap:8px;width:auto !important;max-width:none !important;padding:12px 14px !important;font:800 15px/1 'Inter',system-ui,sans-serif !important;border-radius:12px !important;background:linear-gradient(90deg,#2bc8ff,#9a5cff 60%,#ff2fa8) !important;color:#fff !important;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-go em{display:none !important;}
+    html[data-theme="light"] body #vh2-hero .vh2-tools .vt-pfc{background:linear-gradient(135deg,#eaf7ff,#fbf0ff) !important;}
+    html[data-theme="light"] body #vh2-hero .vh2-tools .vt-pfc .pfc-chips i{color:#0f1b2d;background:rgba(20,102,214,0.08);}
+  }
+  /* Narrower desktops (cards under ~420px wide): small mascot beside the title, everything else full width */
+  @media (min-width:901px) and (max-width:1649px){
+    html body #vh2-hero .vh2-tools .vt-pfc{grid-template-columns:92px minmax(0,1fr) !important;grid-template-rows:auto auto auto auto minmax(0,1fr) auto !important;row-gap:8px !important;padding:14px 14px 14px 10px !important;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-txt{display:contents !important;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-mascot{grid-column:1 !important;grid-row:1 / span 2 !important;align-self:center !important;max-height:122px;margin:0 !important;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-head{grid-column:2;grid-row:1;align-self:end;flex-direction:column;align-items:flex-start;gap:6px;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-mark{width:34px;}
+    html body #vh2-hero .vh2-tools .vt-pfc b{grid-column:2;grid-row:2;align-self:start;white-space:normal !important;}
+    html body #vh2-hero .vh2-tools .vt-pfc small{grid-column:1 / -1;grid-row:3;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-chips{grid-column:1 / -1;grid-row:4;}
+    html body #vh2-hero .vh2-tools .vt-pfc .pfc-go{grid-column:1 / -1 !important;grid-row:6 !important;}
+  }
   html[data-theme="light"] body #vh2-hero .badge img{mix-blend-mode:normal;border-radius:22px !important;background:#000 !important;box-shadow:0 18px 40px -18px rgba(60,30,120,0.55) !important;}
   html body #vh2-hero .badge .bg-hots{inset:0 !important;border-radius:0 !important;}
   html body #vh2-hero .badge .bg-hot{border-radius:10px !important;}
