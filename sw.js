@@ -1,5 +1,5 @@
-const CACHE = 'vpn-v17';
-const PRECACHE = ['./home.html', './VPN-LOGO-RUI.webp'];
+const CACHE = 'vpn-v18';
+const PRECACHE = ['./home.html', './ruivpndata-logo-sq.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
