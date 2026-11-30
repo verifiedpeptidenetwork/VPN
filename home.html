@@ -30689,7 +30689,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Stamp the initial page load into history so back never exits the site on first press
   /* Remember which page the address points to BEFORE stamping history, so a refresh stays on that page */
   var loadHash = (window.location.hash || '').replace('#','');
-  var initView = 'home';
+  var initView = (loadHash === 'shops') ? 'shops' : 'home';
   var initEl = document.getElementById('view-' + initView);
   if (!initEl) initView = 'home';
   history.replaceState({ vpnView: initView }, '', '#' + initView);
