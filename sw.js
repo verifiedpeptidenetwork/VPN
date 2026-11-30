@@ -1,4 +1,4 @@
-const CACHE = 'vpn-v18';
+const CACHE = 'vpn-v19';
 const PRECACHE = ['./home.html', './ruivpndata-logo-sq.webp'];
 
 self.addEventListener('install', e => {
