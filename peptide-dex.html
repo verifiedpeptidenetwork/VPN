@@ -197,7 +197,7 @@
 <body>
 <header class="dx-head">
   <div class="dx-wrap">
-    <nav class="dx-nav"><a href="pokeme-dex.html"><img src="pokemedex-icon-192.png?v=2" alt="">‹ PokeMe-Dex tracker</a><a href="https://ruivpndata.com/home.html"><img src="vpn-pink-icon.png?v=1" alt="" style="border-radius:7px">VPN Home ↗</a></nav>
+    <nav class="dx-nav"><a href="https://pokemedex.com/"><img src="pokemedex-icon-192.png?v=2" alt="">‹ PokeMe-Dex tracker</a><a href="https://ruivpndata.com/home.html"><img src="vpn-pink-icon.png?v=1" alt="" style="border-radius:7px">VPN Home ↗</a></nav>
     <div class="dx-title"><span class="dx-lens" aria-hidden="true"></span><div><h1>PepDex</h1><p><b id="dx-n">0</b> peptides: what each one is for, explained simply, with doses and the latest studies.</p></div><span class="dx-leds" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="dx-find">
       <label class="dx-search"><input id="dx-q" type="search" placeholder="Search a peptide or a goal, e.g. BPC-157, sleep, fat loss" aria-label="Search peptides" autocomplete="off"></label>
@@ -311,7 +311,7 @@
       '<button type="button" class="dx-close" onclick="dxClose()">‹ Back to the Dex</button>'
       + '<div class="dx-screen"><div class="dx-lcd"><div class="ill">' + ill(p) + '</div><div><div class="k"><span>' + no(i) + ' / ' + String(DATA.length).padStart(3, '0') + '</span><span>' + p.route + '</span></div><div class="dx-got' + (isCaught(p) ? ' on' : '') + '">' + (isCaught(p) ? '✓ IN YOUR DEX' : 'NOT CAUGHT YET') + '</div><h2>' + esc(p.name.toUpperCase()) + '</h2><div class="use">' + esc(p.use) + '</div><div class="rd"><span><i>DOSE</i>' + esc(p.dose) + '</span><span><i>CYCLE</i>' + esc(p.duration) + '</span></div></div></div>'
       + '<div class="dx-pad"><button type="button" class="dp" onclick="dxStep(-1)" aria-label="Previous peptide">◀</button>'
-      + (isCaught(p) ? '<a class="dx-catch got" href="pokeme-dex.html?tab=dex"><b>A</b><span>VIEW IN MY DEX</span></a>' : '<a class="dx-catch" href="pokeme-dex.html#add=' + encodeURIComponent(p.name) + '" onclick="return dxCatch(this)"><b>A</b><span>CATCH IT</span></a>')
+      + (isCaught(p) ? '<a class="dx-catch got" href="https://pokemedex.com/?tab=dex"><b>A</b><span>VIEW IN MY DEX</span></a>' : '<a class="dx-catch" href="https://pokemedex.com/#add=' + encodeURIComponent(p.name) + '" onclick="return dxCatch(this)"><b>A</b><span>CATCH IT</span></a>')
       + '<button type="button" class="dp" onclick="dxStep(1)" aria-label="Next peptide">▶</button></div>'
       + '<div class="dx-badges">' + p.types.map(function(k){ return '<span class="dx-type" style="--c:' + TYPES[k].c + '">' + TYPES[k].e + ' ' + TYPES[k].t + '</span>'; }).join('') + '<span class="dx-stage" style="--sc:' + st.c + '" title="' + esc(st.d) + '"><i></i>' + st.t + '</span></div></div>'
       + '<div class="dx-body">'
@@ -320,7 +320,7 @@
       + '<div class="dx-sec"><h3>💉 Typical research dose</h3><div class="dx-dose"><div><small>Dose</small><b>' + esc(p.dose) + '</b></div><div><small>How long</small><b>' + esc(p.duration) + '</b></div><div><small>How it\'s used</small><b>' + esc(p.protocol) + '</b></div></div><p class="dx-warn">Doses used in research, not a recommendation for you. ' + esc(st.d) + '</p></div>'
       + (p.pairs ? '<div class="dx-sec"><h3>🤝 Often paired with</h3><p>' + esc(p.pairs) + '</p></div>' : '')
       + '<div class="dx-sec"><h3>📚 Latest studies</h3>' + (studies || '<p>No curated studies yet for this one.</p>') + (pm ? '<a class="dx-pub" href="' + pm + '" target="_blank" rel="noopener">🔎 Newest studies on PubMed ↗</a>' : '') + '</div>'
-      + '<div class="dx-acts"><button type="button" class="pri" onclick="dxCard()">⬇ Download card</button>' + (isCaught(p) ? '<a class="y" href="pokeme-dex.html?tab=dex">✓ In your Dex</a>' : '<a class="y" href="pokeme-dex.html#add=' + encodeURIComponent(p.name) + '" onclick="return dxCatch(this)">＋ Catch it</a>') + '<button type="button" onclick="dxShare()">📤 Share</button></div>'
+      + '<div class="dx-acts"><button type="button" class="pri" onclick="dxCard()">⬇ Download card</button>' + (isCaught(p) ? '<a class="y" href="https://pokemedex.com/?tab=dex">✓ In your Dex</a>' : '<a class="y" href="https://pokemedex.com/#add=' + encodeURIComponent(p.name) + '" onclick="return dxCatch(this)">＋ Catch it</a>') + '<button type="button" onclick="dxShare()">📤 Share</button></div>'
       + '<div class="dx-nav-row"><button type="button" onclick="dxStep(-1)">‹ ' + esc(DATA[(i + DATA.length - 1) % DATA.length].name) + '</button><button type="button" onclick="dxStep(1)">' + esc(DATA[(i + 1) % DATA.length].name) + ' ›</button></div>'
       + '</div>';
     [].forEach.call(document.querySelectorAll('.dx-row'), function(r){ r.classList.toggle('on', +r.getAttribute('data-i') === i); });
@@ -434,11 +434,11 @@
 })();
 </script>
 <nav class="pd-tabs" aria-label="PokeMe-Dex">
-  <a href="pokeme-dex.html?tab=today"><span class="ti">📅</span><span>Today</span></a>
-  <a href="pokeme-dex.html?tab=dex"><span class="ti">📟</span><span>My Dex</span></a>
-  <a href="pokeme-dex.html?tab=sites"><span class="ti">📍</span><span>Poke Sites</span></a>
+  <a href="https://pokemedex.com/?tab=today"><span class="ti">📅</span><span>Today</span></a>
+  <a href="https://pokemedex.com/?tab=dex"><span class="ti">📟</span><span>My Dex</span></a>
+  <a href="https://pokemedex.com/?tab=sites"><span class="ti">📍</span><span>Poke Sites</span></a>
   <a class="on" href="#" aria-current="page" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><span class="ti">📖</span><span>PepDex</span></a>
-  <a class="pd-gear" href="pokeme-dex.html?gear=1"><span class="ti">⚙️</span><span>Settings</span></a>
+  <a class="pd-gear" href="https://pokemedex.com/?gear=1"><span class="ti">⚙️</span><span>Settings</span></a>
 </nav>
 <style>
   body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));}
