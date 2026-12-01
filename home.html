@@ -9266,13 +9266,14 @@ window.vpnBadgeGo = function(view, id){
   /* New wide RUIVPNDATA logo (3:2). Its black background blends into the dark hero via lighten. */
   html body #vh2-hero .badge{aspect-ratio:auto !important;border-radius:0 !important;isolation:auto !important;padding:0 !important;background:none !important;box-shadow:none !important;}
   html body #vh2-hero .badge::before{content:none !important;display:none !important;}
-  /* tight orange-yellow light that runs around the outside of the RUIVPNDATA ring, like a border */
+  /* tight orange-yellow light running around the logo's outer edge (circle + the R and A ends); the edge shape is traced from the logo */
+  @property --vpnEdgeA{syntax:'<angle>';inherits:false;initial-value:0deg;}
   html body #vh2-hero .badge{position:relative !important;}
   html body #vh2-hero .badge img{position:relative;z-index:1;}
-  html body #vh2-hero .badge::before,html body #vh2-hero .badge::after{content:"" !important;display:block !important;position:absolute !important;left:49.5%;top:51.3%;width:64.6%;aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:2;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,transparent 95.6%,#000 97%,#000 99.2%,transparent 100%);mask:radial-gradient(closest-side,transparent 95.6%,#000 97%,#000 99.2%,transparent 100%);}
-  html body #vh2-hero .badge::before{transform:translate(-50%,-50%);background:rgba(255,176,32,0.38);}
-  html body #vh2-hero .badge::after{transform:translate(-50%,-50%) rotate(0deg);background:conic-gradient(from 0deg,transparent 0deg,rgba(255,140,0,0) 20deg,rgba(255,140,0,1) 60deg,#ffd23a 98deg,#fffbe0 108deg,rgba(255,200,40,0) 112deg,transparent 180deg,rgba(255,140,0,0) 200deg,rgba(255,140,0,1) 240deg,#ffd23a 278deg,#fffbe0 288deg,rgba(255,200,40,0) 292deg,transparent 360deg);animation:vpnRingSpin 6s linear infinite;}
-  @keyframes vpnRingSpin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+  html body #vh2-hero .badge::before,html body #vh2-hero .badge::after{content:"" !important;display:block !important;position:absolute !important;inset:0;aspect-ratio:3/2;pointer-events:none;z-index:2;mix-blend-mode:screen;-webkit-mask:url(ruivpndata-logo-edge.png?v=1) center/100% 100% no-repeat;mask:url(ruivpndata-logo-edge.png?v=1) center/100% 100% no-repeat;}
+  html body #vh2-hero .badge::before{background:rgba(255,176,32,0.45);}
+  html body #vh2-hero .badge::after{background:conic-gradient(from var(--vpnEdgeA) at 49.5% 51.3%,transparent 0deg,rgba(255,140,0,0) 20deg,#ff8c00 60deg,#ffd23a 98deg,#fffbe0 108deg,rgba(255,200,40,0) 112deg,transparent 180deg,rgba(255,140,0,0) 200deg,#ff8c00 240deg,#ffd23a 278deg,#fffbe0 288deg,rgba(255,200,40,0) 292deg,transparent 360deg);animation:vpnEdgeSpin 6s linear infinite;}
+  @keyframes vpnEdgeSpin{to{--vpnEdgeA:360deg;}}
   @media (prefers-reduced-motion:reduce){html body #vh2-hero .badge::after{animation:none;}}
   html body #vh2-hero .badge img{width:100% !important;height:auto !important;aspect-ratio:3/2;border-radius:0 !important;object-fit:contain !important;filter:none !important;mix-blend-mode:lighten;background:transparent !important;}
   /* PepFitCoach card: hexagon mark + chips only on desktop (phones keep the compact card) */
