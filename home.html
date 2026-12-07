@@ -3086,290 +3086,138 @@
 </head>
 <body>
 
-<!-- ── DISCLAIMER GATE ── -->
-<style>
-  @keyframes dg-spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-  @keyframes dg-btn-ready{0%,100%{box-shadow:0 0 16px rgba(0,245,255,0.35);}50%{box-shadow:0 0 36px rgba(0,245,255,0.75);}}
-
-  /* Full screen overlay — natural scroll, no nested scroll container */
-  #dg{
-    position:fixed;inset:0;z-index:999999;
-    background:#020008;
-    overflow-y:auto;
-    -webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain;
-  }
+<!-- ── DISCLAIMER GATE (first visit) — phone-first, same look as the site ── -->
+<style id="dg-style">
+  #dg{position:fixed;inset:0;z-index:999999;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    background:radial-gradient(700px 480px at 100% -5%,rgba(154,92,255,0.26),transparent 60%),radial-gradient(640px 460px at -10% 105%,rgba(255,47,168,0.18),transparent 60%),radial-gradient(500px 360px at 50% 50%,rgba(47,180,255,0.06),transparent 70%),#07060e;
+    color:#f1f3fb;font:500 16px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;}
   #dg.hidden{display:none;}
+  #dg *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:0;text-shadow:none;}
+  #dg::before{content:"";position:sticky;top:0;display:block;height:4px;z-index:3;background:linear-gradient(90deg,#ff2fa8,#9a5cff 50%,#2fb4ff);}
+  #dg .dgx-wrap{max-width:1080px;margin:0 auto;padding:18px 16px 0;}
 
-  /* Rainbow top bar */
-  #dg-top{
-    height:5px;width:100%;position:sticky;top:0;z-index:2;
-    background:linear-gradient(90deg,#00f5ff,#7b2fff,#ff2d78,#cc44ff,#00f5ff);
-  }
+  /* brand row */
+  #dg .dgx-top{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+  #dg .dgx-top img{width:44px;height:44px;border-radius:12px;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,0.14),0 10px 24px -10px rgba(154,92,255,0.95);}
+  #dg .dgx-brand b{display:block;font-weight:800;font-size:15px;color:#fff;}
+  #dg .dgx-brand span{display:block;font-weight:700;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#5fe3d0;}
 
-  /* Content wrapper — centered, generous padding */
-  #dg-box{
-    max-width:560px;
-    width:100%;
-    margin:0 auto;
-    padding:28px 20px 60px;
-    box-sizing:border-box;
-    font-size:16px; /* fixed px base — immune to site-wide rem reduction */
-  }
+  /* intro */
+  #dg .dgx-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#ffd27a;background:rgba(255,176,32,0.12);border:1px solid rgba(255,176,32,0.35);margin-bottom:14px;}
+  #dg h1{font-size:clamp(30px,8.4vw,46px);font-weight:900;line-height:1.05;letter-spacing:-0.03em;color:#fff;margin-bottom:12px;}
+  #dg h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(90deg,#ff2fa8,#9a5cff 55%,#2fb4ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+  #dg .dgx-lede{font-size:15.5px;color:rgba(235,232,255,0.74);max-width:440px;}
+  #dg .dgx-lede b{color:#fff;font-weight:700;}
+  #dg .dgx-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  #dg .dgx-meta span{font-size:12.5px;font-weight:600;color:rgba(235,232,255,0.7);padding:6px 10px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);}
 
-  /* Logo row */
-  #dg-logo{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
-  #dg-logo-ring{position:relative;width:60px;height:60px;flex-shrink:0;}
-  #dg-logo-ring::before{
-    content:'';position:absolute;inset:0;border-radius:50%;
-    background:conic-gradient(from 0deg,#00f5ff,#7b2fff,#ff2d78,#cc44ff,#00f5ff);
-    animation:dg-spin 3s linear infinite;
-  }
-  #dg-logo-ring::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#020008;}
-  #dg-logo-img{position:absolute;inset:5px;border-radius:50%;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;z-index:1;}
-  #dg-logo-text{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.18em;color:#fff;line-height:1.2;}
-  #dg-logo-sub{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.24em;color:rgba(0,245,255,0.5);margin-top:2px;}
+  /* the 8 notes */
+  #dg .dgx-list{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 0;}
+  #dg .dgx-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(21,19,31,0.86);border:1px solid rgba(255,255,255,0.09);
+    position:relative;overflow:hidden;transition:transform .2s,border-color .2s;animation:dgx-in .5s both;}
+  #dg .dgx-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);}
+  #dg .dgx-item:hover{transform:translateY(-2px);border-color:rgba(255,255,255,0.18);}
+  #dg .dgx-ic{width:42px;height:42px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-size:21px;line-height:1;
+    background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent);}
+  #dg .dgx-item h3{font-size:15px;font-weight:800;color:#fff;margin-bottom:2px;}
+  #dg .dgx-item p{font-size:14px;line-height:1.5;color:rgba(235,232,255,0.72);}
+  #dg .dgx-item p b{color:#fff;font-weight:700;}
+  #dg .dgx-item:nth-child(2){animation-delay:.04s}#dg .dgx-item:nth-child(3){animation-delay:.08s}#dg .dgx-item:nth-child(4){animation-delay:.12s}
+  #dg .dgx-item:nth-child(5){animation-delay:.16s}#dg .dgx-item:nth-child(6){animation-delay:.2s}#dg .dgx-item:nth-child(7){animation-delay:.24s}#dg .dgx-item:nth-child(8){animation-delay:.28s}
+  @keyframes dgx-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 
-  /* Page title */
-  #dg-title{
-    font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.14em;
-    color:#ff2d78;text-shadow:0 0 20px rgba(255,45,120,0.5);
-    margin-bottom:4px;
-  }
-  #dg-sub{
-    font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;
-    letter-spacing:0.2em;color:rgba(0,245,255,0.45);
-    margin-bottom:28px;
-  }
+  /* confirm bar: sticks to the bottom on phones so it is always in reach */
+  #dg .dgx-confirm{position:sticky;bottom:0;z-index:2;margin:18px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(7,6,14,0),rgba(7,6,14,0.92) 22%,#07060e);}
+  #dg .dgx-confirm-in{padding:12px;border-radius:18px;background:rgba(21,19,31,0.96);border:1px solid rgba(255,255,255,0.12);box-shadow:0 -10px 40px -20px rgba(0,0,0,0.9);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+  #dg #dg-agree-wrap{display:flex;gap:11px;align-items:flex-start;cursor:pointer;padding:4px 2px 12px;}
+  #dg #dg-check{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex-shrink:0;margin-top:1px;border-radius:7px;cursor:pointer;
+    border:2px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.04);display:grid;place-items:center;transition:all .15s;}
+  #dg #dg-check:checked{border-color:transparent;background:linear-gradient(135deg,#ff2fa8,#9a5cff);}
+  #dg #dg-check:checked::after{content:"✓";color:#fff;font-size:15px;font-weight:900;line-height:1;}
+  #dg #dg-check:focus-visible{outline:2px solid #2fb4ff;outline-offset:2px;}
+  #dg #dg-agree-label{font-size:14px;font-weight:600;line-height:1.5;color:rgba(235,232,255,0.86);user-select:none;}
+  #dg #dg-btn{width:100%;min-height:54px;border:1px solid rgba(255,255,255,0.14);border-radius:14px;cursor:pointer;
+    font-size:15.5px;font-weight:800;color:rgba(235,232,255,0.5);background:rgba(255,255,255,0.04);transition:transform .15s,box-shadow .2s,background .2s;}
+  #dg #dg-btn.ready{color:#fff;border-color:transparent;background:linear-gradient(90deg,#ff2fa8,#9a5cff 55%,#2fb4ff);box-shadow:0 14px 32px -14px rgba(255,47,168,0.95);}
+  #dg #dg-btn.ready:hover{transform:translateY(-1px);}
+  #dg #dg-btn.shake{animation:dgx-shake .4s;color:#ff7a9a;border-color:rgba(255,84,112,0.6);}
+  @keyframes dgx-shake{20%,60%{transform:translateX(-6px);}40%,80%{transform:translateX(6px);}}
+  #dg .dgx-foot{font-size:12px;color:rgba(235,232,255,0.45);text-align:center;margin-top:10px;}
 
-  /* Sections */
-  .dg-section{
-    background:#060018;
-    border:1px solid rgba(255,255,255,0.08);
-    border-left:4px solid;
-    border-radius:8px;
-    padding:14px 16px;
-    margin-bottom:12px;
+  /* tablets: notes in two columns */
+  @media(min-width:640px){
+    #dg .dgx-wrap{padding:28px 28px 0;}
+    #dg .dgx-list{grid-template-columns:1fr 1fr;}
+    #dg .dgx-confirm{margin:18px -28px 0;padding-left:28px;padding-right:28px;}
+    #dg .dgx-confirm-in{display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:center;}
+    #dg #dg-agree-wrap{padding:0 2px;}
   }
-  .dg-section-head{
-    font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:0.22em;
-    margin-bottom:8px;
+  /* desktop: intro + confirm on the left, notes on the right */
+  @media(min-width:980px){
+    #dg .dgx-wrap{padding:36px 40px 48px;}
+    #dg .dgx-grid{display:grid;grid-template-columns:360px 1fr;grid-template-rows:auto 1fr;column-gap:44px;align-items:start;}
+    #dg .dgx-intro{grid-column:1;grid-row:1;padding-top:8px;}
+    #dg .dgx-list{grid-column:2;grid-row:1 / span 2;margin:0;}
+    #dg .dgx-confirm{grid-column:1;grid-row:2;position:static;margin:26px 0 0;padding:0;background:none;}
+    #dg .dgx-confirm-in{display:block;padding:16px;}
+    #dg #dg-agree-wrap{padding:2px 2px 14px;}
   }
-  .dg-section-body{
-    font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;
-    color:rgba(210,200,255,0.85);line-height:1.72;
-  }
-  .dg-section-body strong{color:#fff;}
+  @media(prefers-reduced-motion:reduce){#dg .dgx-item{animation:none;}#dg #dg-btn.shake{animation:none;}}
+  /* the site sets h1/h3/p sizes with !important; keep the gate's own sizes */
+  #dg h1{font-size:clamp(30px,8.4vw,46px) !important;line-height:1.05 !important;}
+  #dg .dgx-item h3{font-size:15px !important;line-height:1.3 !important;}
+  #dg .dgx-item p{font-size:14px !important;line-height:1.5 !important;}
+  #dg .dgx-lede{font-size:15.5px !important;line-height:1.55 !important;}
+  #dg #dg-agree-label{font-size:14px !important;line-height:1.5 !important;}
+  #dg #dg-btn{font-size:15.5px !important;}
 
-  /* Risk grid — 2 col desktop, 1 col portrait mobile */
-  .dg-risk-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;margin-top:12px;
-  }
-  .dg-risk-card{
-    background:#04000f;
-    border:1px solid rgba(255,45,120,0.22);
-    border-radius:6px;padding:12px 13px;
-  }
-  .dg-risk-card-title{
-    font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:0.16em;
-    color:#ff9bbf;margin-bottom:6px;
-  }
-  .dg-risk-card-body{
-    font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;
-    color:rgba(255,200,215,0.8);line-height:1.65;
-  }
-  .dg-risk-card-body strong{color:#fff;}
-
-  /* Divider */
-  #dg-divider{height:1px;background:rgba(255,255,255,0.08);margin:28px 0 20px;}
-
-  /* Agree checkbox row */
-  #dg-agree-wrap{
-    display:flex;align-items:flex-start;gap:12px;
-    background:#060018;border:1.5px solid rgba(0,245,255,0.22);
-    border-radius:8px;padding:14px 16px;margin-bottom:14px;cursor:pointer;
-  }
-  #dg-check{
-    width:22px;height:22px;accent-color:#00f5ff;
-    flex-shrink:0;margin-top:1px;cursor:pointer;
-  }
-  #dg-agree-label{
-    font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;
-    color:rgba(200,230,255,0.88);line-height:1.6;cursor:pointer;user-select:none;
-  }
-
-  /* Enter button */
-  #dg-btn{
-    width:100%;padding:16px;
-    font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:0.22em;
-    border:2px solid rgba(0,245,255,0.18);color:rgba(255,255,255,0.22);
-    background:#030010;border-radius:8px;cursor:not-allowed;transition:all 0.3s;
-  }
-  #dg-btn.ready{
-    border-color:#00f5ff;color:#fff;
-    background:linear-gradient(135deg,rgba(0,245,255,0.18),rgba(0,150,180,0.1));
-    cursor:pointer;
-    animation:dg-btn-ready 2s ease-in-out infinite;
-  }
-  #dg-btn.ready:hover{background:linear-gradient(135deg,rgba(0,245,255,0.3),rgba(0,150,180,0.2));}
-  #dg-btn.shake{animation:none;border-color:#ff2d78;color:#ff2d78;}
-
-  /* Portrait / small phone */
-  @media(max-width:500px){
-    #dg-box{padding:20px 16px 50px;}
-    #dg-title{font-size:26px;}
-    .dg-section{padding:12px 13px;}
-    .dg-section-body{font-size:15px;}
-    .dg-risk-grid{grid-template-columns:1fr;}
-    .dg-risk-card-body{font-size:14px;}
-    #dg-agree-label{font-size:15px;}
-    #dg-btn{font-size:16px;padding:15px;}
-  }
-
-  /* Landscape phone */
-  @media(max-height:500px) and (orientation:landscape){
-    #dg-box{max-width:720px;padding:16px 24px 40px;}
-    #dg-title{font-size:28px;margin-bottom:2px;}
-    #dg-sub{margin-bottom:16px;}
-    .dg-section{padding:10px 14px;margin-bottom:8px;}
-    .dg-risk-grid{grid-template-columns:1fr 1fr 1fr 1fr;}
-    #dg-logo-ring{width:48px;height:48px;}
-    #dg-logo-text{font-size:15px;}
-  }
-
-  /* Desktop — two-column split layout */
-  @media(min-width:900px){
-    #dg{display:flex;flex-direction:column;}
-    #dg-box{
-      max-width:1140px;
-      width:100%;
-      padding:40px 48px 60px;
-      margin:0 auto;
-      display:grid;
-      grid-template-columns:340px 1fr;
-      /* 7 content rows for the left column + a 1fr filler, so the tall right card
-         doesn't stretch row 1 and push the title/checkbox far down */
-      grid-template-rows:repeat(7,auto) 1fr;
-      column-gap:48px;
-      align-items:start;
-      /* "safe": when content is taller than the window, start at the top instead of
-         centering it up past the top edge (that cut the logo off) */
-      align-content:safe center;
-      min-height:calc(100vh - 5px);
-      flex-shrink:0; /* never squeeze the box to the window height — let #dg scroll */
-    }
-    /* Left column: logo + title + sub + divider + agree + button */
-    #dg-logo{grid-column:1;grid-row:1;margin-bottom:28px;}
-    #dg-title{grid-column:1;grid-row:2;font-size:42px;}
-    #dg-sub{grid-column:1;grid-row:3;}
-    #dg-scroll-hint-top{grid-column:1;grid-row:4;margin-bottom:20px;}
-    #dg-divider{grid-column:1;grid-row:5;}
-    #dg-agree-wrap{grid-column:1;grid-row:6;}
-    #dg-btn{grid-column:1;grid-row:7;}
-    /* Right column: the video + disclaimer card spans every left-column row */
-    .dg-section{grid-column:2;grid-row:1 / -1;margin-bottom:0;}
-  }
-  /* Disclaimer gate is a clean page: hide floating mascot / music / back-to-top while it shows */
+  /* nothing floats over the gate */
   body:has(#dg:not(.hidden)) #gw-fab-home,
   body:has(#dg:not(.hidden)) #gw-menu-home,
   body:has(#dg:not(.hidden)) #vpn-mp-fab,
   body:has(#dg:not(.hidden)) #vpn-mp-panel,
-  body:has(#dg:not(.hidden)) #vpn-back-top { display:none !important; }
-  @media(min-width:900px){
-    /* Logo bigger on desktop */
-    #dg-logo-ring{width:80px;height:80px;}
-    #dg-logo-text{font-size:22px;}
-    #dg-logo-sub{font-size:13px;}
-    #dg-title{font-size:44px;}
-    #dg-sub{font-size:13px;}
-    .dg-section-body{font-size:15px;}
-    .dg-section-head{font-size:14px;}
-    /* Right col sections stack naturally */
-    .dg-risk-grid{grid-template-columns:1fr 1fr;}
-  }
+  body:has(#dg:not(.hidden)) #vpn-back-top{display:none !important;}
 </style>
 
-<div id="dg">
-  <div id="dg-top"></div>
-  <div id="dg-box">
+<div id="dg" data-vt-skip role="dialog" aria-modal="true" aria-labelledby="dg-title">
+  <div class="dgx-wrap">
+    <header class="dgx-top">
+      <img src="vpn-pink-icon.png?v=1" alt="">
+      <div class="dgx-brand"><b>Verify · Proof · Notate · Data</b><span>Research Unfiltered Information</span></div>
+    </header>
 
-    <!-- Logo -->
-    <div id="dg-logo">
-      <div id="dg-logo-ring" style="position:relative;">
-        <img id="dg-logo-img" src="vpn-pink-icon.png?v=1" alt="RUI VPN Data">
+    <div class="dgx-grid">
+      <section class="dgx-intro">
+        <div class="dgx-pill">👋 Welcome, researcher</div>
+        <h1 id="dg-title">Before you <em>dive in</em></h1>
+        <p class="dgx-lede">Free, independent peptide research. <b>Read these 8 quick points</b>, then confirm below to enter.</p>
+        <div class="dgx-meta"><span>⏱ 30-second read</span><span>🔞 21+ only</span><span>💸 100% free</span></div>
+      </section>
+
+      <div class="dgx-list">
+        <div class="dgx-item" style="--c:#ff2fa8"><div class="dgx-ic">⚗️</div><div><h3>Not for human consumption</h3><p>Content is for laboratory research and scientific study only. Nothing here is approved for ingestion, injection or any human use.</p></div></div>
+        <div class="dgx-item" style="--c:#ffb020"><div class="dgx-ic">🔞</div><div><h3>Adults 21+ only</h3><p>By entering you confirm you are <b>21 or older</b> and here for lawful research or educational purposes.</p></div></div>
+        <div class="dgx-item" style="--c:#2fb4ff"><div class="dgx-ic">🩺</div><div><h3>Not medical advice</h3><p>No diagnosis or treatment plans. <b>Always consult a licensed physician</b> before any health decision.</p></div></div>
+        <div class="dgx-item" style="--c:#ff7a3d"><div class="dgx-ic">🚨</div><div><h3>GLP-1 risks</h3><p>Thyroid cancer history (MTC/MEN2), diabetic retinopathy, pancreatitis, pregnancy, eating disorders: <b>see a physician first.</b> FDA boxed warning applies.</p></div></div>
+        <div class="dgx-item" style="--c:#9a5cff"><div class="dgx-ic">⚡</div><div><h3>Gray-market risks</h3><p>Sourcing outside licensed pharmacies means <b>unknown purity, wrong dosing and contamination</b> are real possibilities.</p></div></div>
+        <div class="dgx-item" style="--c:#2ee6d0"><div class="dgx-ic">🧪</div><div><h3>Testing is on you</h3><p>Vendor COAs can be faked or reused. <b>Only independent third-party testing</b> (e.g. Janoshik) verifies what is in a vial.</p></div></div>
+        <div class="dgx-item" style="--c:#c8e04a"><div class="dgx-ic">⚖️</div><div><h3>Laws vary</h3><p>Legal status differs by country and state. <b>You are responsible</b> for following the laws where you live.</p></div></div>
+        <div class="dgx-item" style="--c:#2ee6a0"><div class="dgx-ic">📋</div><div><h3>No liability</h3><p>VPN and its contributors <b>bear zero liability</b> for actions you take based on this information. Verify with qualified professionals.</p></div></div>
       </div>
-      <div>
-        <div id="dg-logo-text">VERIFY · PROOF · NOTATE · DATA</div>
-        <div id="dg-logo-sub">RESEARCH UNFILTERED INFORMATION</div>
-      </div>
-    </div>
 
-    <div id="dg-title">⚠ RESEARCH DISCLAIMER</div>
-    <div id="dg-scroll-hint-top">READ EVERYTHING BELOW — THEN CONFIRM AT THE BOTTOM</div>
-
-    <!-- DISCLAIMER CARD -->
-    <div class="dg-section" style="border-left-color:#ff2d78;padding:0;overflow:hidden;">
-
-      <!-- All disclaimers inside the same card -->
-      <div style="padding:0.9rem 1rem;background:rgba(6,0,18,0.95);display:flex;flex-direction:column;gap:0.75rem;">
-
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.18em;color:#ff2d78;text-shadow:0 0 10px rgba(255,45,120,0.5);">⚠ RESEARCH DISCLAIMER — READ BEFORE ENTERING</div>
-
-        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
-          <span style="color:#ff2d78;font-size:0.9rem;flex-shrink:0;">⚗</span>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#ff2d78;">NOT FOR HUMAN CONSUMPTION.</strong> All content is strictly for laboratory research and scientific study. Nothing here is intended or approved for human ingestion, injection, or administration of any kind.</div>
+      <div class="dgx-confirm">
+        <div class="dgx-confirm-in">
+          <label id="dg-agree-wrap" for="dg-check">
+            <input type="checkbox" id="dg-check" onchange="dgCheckChange()">
+            <span id="dg-agree-label">I'm 21+, I've read everything above, and I'm here for research or education only. I agree to all terms.</span>
+          </label>
+          <button id="dg-btn" type="button" onclick="dgEnter()">Tick the box to enter</button>
         </div>
-
-        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
-          <span style="color:#9d00ff;font-size:0.9rem;flex-shrink:0;">🔞</span>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#9d00ff;">21+ RESEARCHERS ONLY.</strong> This platform is for adults <strong style="color:#fff;">21 years or older</strong>. By entering you confirm you meet this requirement and are accessing for lawful research or educational purposes only.</div>
-        </div>
-
-        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
-          <span style="color:#00f5ff;font-size:0.9rem;flex-shrink:0;">🩺</span>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#00f5ff;">NOT MEDICAL ADVICE.</strong> Nothing here is a diagnosis, treatment plan, or personal recommendation. <strong style="color:#fff;">Always consult a licensed physician</strong> before making any health decisions.</div>
-        </div>
-
-        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
-          <span style="color:#ff7800;font-size:0.9rem;flex-shrink:0;">🚨</span>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#ff7800;">GLP-1 RISKS.</strong> Thyroid cancer history (MTC/MEN2), diabetic retinopathy, pancreatitis, pregnancy, eating disorders — <strong style="color:#fff;">consult a physician before any GLP-1 research.</strong> FDA boxed warning applies.</div>
-        </div>
-
-        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
-          <span style="color:#cc44ff;font-size:0.9rem;flex-shrink:0;">⚡</span>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#cc44ff;">GRAY MARKET RISKS.</strong> Sourcing outside licensed pharmacies carries serious risks: <strong style="color:#fff;">unknown purity, incorrect dosing, contamination.</strong> Always verify COAs from independent labs like Janoshik.</div>
-        </div>
-
-        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
-          <span style="color:#2fb4ff;font-size:0.9rem;flex-shrink:0;">🧪</span>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#2fb4ff;">TESTING IS ON YOU.</strong> Vendor COAs can be faked or reused. <strong style="color:#fff;">Only independent third-party testing</strong> verifies what is in a vial.</div>
-        </div>
-
-        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
-          <span style="color:#ffb020;font-size:0.9rem;flex-shrink:0;">⚖</span>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#ffb020;">LAWS VARY.</strong> Legal status differs by country and state. <strong style="color:#fff;">You are responsible for following the laws where you live.</strong></div>
-        </div>
-
-        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
-          <span style="color:#00ff64;font-size:0.9rem;flex-shrink:0;">📋</span>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#00ff64;">NO LIABILITY.</strong> VPN and its contributors <strong style="color:#fff;">bear zero liability</strong> for any actions you take based on information here. Always independently verify with qualified professionals.</div>
-        </div>
-
+        <div class="dgx-foot">Educational research reference · Not medical advice</div>
       </div>
     </div>
-
-    <div id="dg-divider"></div>
-
-    <!-- Checkbox -->
-    <label id="dg-agree-wrap" for="dg-check">
-      <input type="checkbox" id="dg-check" onchange="dgCheckChange()">
-      <span id="dg-agree-label">I am 21 or older. I have read and understand all disclaimers above. I am accessing this site for research or educational purposes only and agree to all terms.</span>
-    </label>
-
-    <button id="dg-btn" onclick="dgEnter()">CHECK THE BOX ABOVE TO ENTER</button>
-
   </div>
 </div>
 <script>
@@ -3382,22 +3230,17 @@
 function dgCheckChange(){
   var btn = document.getElementById('dg-btn');
   var chk = document.getElementById('dg-check');
-  if(chk.checked){
-    btn.textContent = 'I UNDERSTAND — ENTER SITE';
-    btn.classList.add('ready');
-    btn.classList.remove('shake');
-  } else {
-    btn.textContent = 'CHECK THE BOX ABOVE TO ENTER';
-    btn.classList.remove('ready');
-  }
+  btn.classList.remove('shake');
+  if(chk.checked){ btn.textContent = 'Enter the site  🚀'; btn.classList.add('ready'); }
+  else { btn.textContent = 'Tick the box to enter'; btn.classList.remove('ready'); }
 }
 function dgEnter(){
   var chk = document.getElementById('dg-check');
   var btn = document.getElementById('dg-btn');
   if(!chk.checked){
-    btn.classList.add('shake');
-    btn.textContent = '⚠ Please check the box above';
-    setTimeout(function(){ btn.classList.remove('shake'); btn.textContent='CHECK THE BOX ABOVE TO ENTER'; },2000);
+    btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+    btn.textContent = '☝️ Tick the box first';
+    setTimeout(function(){ btn.classList.remove('shake'); if(!chk.checked) btn.textContent='Tick the box to enter'; },2000);
     return;
   }
   localStorage.setItem('vpn_disclaimer_v2','accepted');
@@ -37258,39 +37101,6 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
 })();
 </script>
 
-<!-- ═══ DISCLAIMER SCREEN — site font (Inter) and neon card look, new app icon top-left ═══ -->
-<style id="dg-site-look">
-  html body #dg{background:radial-gradient(900px 520px at 85% -10%,rgba(154,92,255,0.18),transparent 60%),radial-gradient(800px 520px at 0% 110%,rgba(255,47,168,0.12),transparent 60%),#07050f !important;}
-  html body #dg,html body #dg *:not(svg):not(svg *){font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif !important;text-shadow:none !important;}
-  html body #dg *:not(video){animation:none !important;}
-  /* top-left: the new app icon as a rounded tile (no circular ring) */
-  html body #dg #dg-logo-ring{border-radius:16px !important;background:none !important;border:0 !important;padding:0 !important;
-    box-shadow:0 10px 26px -10px rgba(154,92,255,0.9),0 0 0 1px rgba(255,255,255,0.10) !important;animation:none !important;overflow:hidden;}
-  html body #dg #dg-logo-ring::before,html body #dg #dg-logo-ring::after{display:none !important;}
-  html body #dg #dg-logo-img{border-radius:14px !important;object-fit:cover !important;width:52px !important;height:52px !important;box-shadow:none !important;animation:none !important;}
-  html body #dg #dg-logo-text{font-weight:800 !important;font-size:16px !important;letter-spacing:0.01em !important;color:#fff !important;}
-  html body #dg #dg-logo-sub{font-weight:700 !important;font-size:11px !important;letter-spacing:0.12em !important;color:#5fe3d0 !important;}
-  /* title + hint */
-  html body #dg #dg-title{font-weight:900 !important;font-size:clamp(26px,4.2vw,36px) !important;letter-spacing:-0.02em !important;line-height:1.1 !important;
-    background:linear-gradient(90deg,#ff3f5a,#ff2fa8 55%,#c43cff);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent !important;}
-  html body #dg #dg-scroll-hint-top{font-weight:700 !important;font-size:14px !important;letter-spacing:0.01em !important;color:rgba(230,232,245,0.85) !important;}
-  /* video + disclaimer card: gradient edge like the site's cards */
-  html body #dg .dg-section{border-radius:20px !important;overflow:hidden;border:1px solid transparent !important;border-left-width:1px !important;
-    background:#0d0b17 padding-box,linear-gradient(135deg,#ff2fa8,#9a5cff 50%,#2fb4ff) border-box !important;
-    box-shadow:0 26px 60px -30px rgba(255,47,168,0.55) !important;}
-  html body #dg .dg-section > div:last-child > div:first-child{font-weight:800 !important;font-size:15px !important;letter-spacing:0.02em !important;}
-  html body #dg .dg-section > div:last-child > div:not(:first-child){font-size:15px !important;line-height:1.6 !important;letter-spacing:0 !important;}
-  html body #dg .dg-section > div:last-child > div:not(:first-child) strong,html body #dg .dg-section > div:last-child > div:not(:first-child) b{font-weight:800 !important;letter-spacing:0 !important;}
-  /* agree + enter */
-  html body #dg #dg-agree-wrap{border-radius:16px !important;border:1px solid rgba(255,255,255,0.12) !important;background:rgba(255,255,255,0.03) !important;}
-  html body #dg #dg-agree-label{font-size:15px !important;line-height:1.55 !important;font-weight:600 !important;letter-spacing:0 !important;}
-  html body #dg #dg-check{accent-color:#ff2fa8;width:22px;height:22px;}
-  html body #dg #dg-btn{border-radius:14px !important;min-height:56px;font-weight:800 !important;font-size:15px !important;letter-spacing:0.02em !important;}
-  /* not ticked yet: calm outline; ticked ("ready"): the site's bright gradient */
-  html body #dg #dg-btn{background:rgba(255,255,255,0.04) !important;color:rgba(230,232,245,0.6) !important;border:1px solid rgba(255,255,255,0.16) !important;box-shadow:none !important;}
-  html body #dg #dg-btn.ready{background:linear-gradient(90deg,#ff2fa8,#9a5cff 55%,#2fb4ff) !important;color:#fff !important;border:0 !important;box-shadow:0 14px 30px -14px rgba(255,47,168,0.9) !important;}
-  html body #dg #dg-divider{background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent) !important;}
-</style>
 <script>
 /* The page is never meant to move sideways. Some decorative glows reach past the right edge (hidden from view),
    and a jump to a section could nudge the page sideways with no way to swipe back on a phone.
