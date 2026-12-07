@@ -9087,11 +9087,9 @@ window.vpnBadgeGo = function(view, id){
           @media(prefers-reduced-motion:reduce){#vtx-tools *{animation:none !important;transition:none !important;}}
         </style>
         <script>
-        /* phones: tap a tool's row to open or close it (first one starts open) */
+        /* phones: tap a tool's row to open or close it (all start closed) */
         (function(){
           var box = document.getElementById('vtx-tools'); if(!box) return;
-          var cards = box.querySelectorAll('.vtx-card');
-          if (cards[0]) { cards[0].classList.add('open'); cards[0].querySelector('.vtx-head').setAttribute('aria-expanded','true'); }
           box.addEventListener('click', function(e){
             var h = e.target.closest && e.target.closest('.vtx-head'); if(!h || window.innerWidth >= 700) return;
             var c = h.parentNode, open = !c.classList.contains('open');
