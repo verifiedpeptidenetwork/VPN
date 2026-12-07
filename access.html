@@ -65,7 +65,28 @@ strong{font-weight:700;color:var(--ink);}
   display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:start;}
 html[data-theme="light"] .hero{background:radial-gradient(700px 360px at 85% 20%,rgba(154,92,255,0.10),transparent 60%),var(--card);box-shadow:0 20px 50px -30px rgba(60,30,120,0.35);}
 
-.intro{display:flex;gap:18px;align-items:center;margin-bottom:20px;}
+/* welcome / front door */
+.welcome{text-align:center;max-width:760px;margin:6px auto 26px;display:flex;flex-direction:column;align-items:center;}
+.welcome .logo-ring{width:230px;height:230px;margin:10px auto 22px;}
+.w-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:0.84rem;font-weight:700;color:#7fe9ff;
+  background:rgba(47,180,255,0.10);border:1px solid rgba(47,180,255,0.32);margin-bottom:14px;}
+html[data-theme="light"] .w-pill{color:#0a6fa8;}
+.welcome h1{font-size:clamp(2rem,5.4vw,3.1rem);font-weight:900;letter-spacing:-0.03em;line-height:1.05;}
+.welcome .lede{font-size:1.05rem;max-width:520px;margin:12px auto 0;}
+.w-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:640px;margin-top:22px;}
+.w-stats div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 8px;}
+html[data-theme="light"] .w-stats div{background:#fff;}
+.w-stats b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-0.01em;}
+.w-stats span{display:block;font-size:0.76rem;font-weight:600;color:var(--mute);margin-top:2px;}
+.steps{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap;}
+.steps li{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--mute);font-size:0.86rem;font-weight:700;transition:all .25s;}
+.steps li + li::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--line2);margin-left:-15px;margin-right:4px;}
+.steps i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:0.78rem;font-weight:800;background:var(--line);color:var(--sub);}
+.steps li.active{color:var(--ink);border-color:rgba(255,47,168,0.5);background:rgba(255,47,168,0.08);}
+.steps li.active i{background:linear-gradient(135deg,#ff2fa8,#9a5cff);color:#fff;}
+.steps li.done{color:var(--green);border-color:rgba(46,230,160,0.4);}
+.steps li.done i{background:var(--green);color:#06140e;}
+.hero + .strip{margin:18px 0 0;}
 /* round logo with a red-orange-yellow glow ring rotating tight around it (same as the homepage) */
 @keyframes ring-spin{to{transform:rotate(360deg);}}
 .logo-ring{position:relative;isolation:isolate;display:block;width:172px;height:172px;flex-shrink:0;border-radius:50%;}
@@ -158,10 +179,22 @@ html[data-theme="light"] .disc-item{background:#fff;}
 @media(max-width:560px){
   .wrap{padding:16px 12px 32px;}
   .hero{padding:18px;border-radius:20px;}
-  .intro{flex-direction:column;align-items:flex-start;gap:12px;}
-  .intro{align-items:center;text-align:center;}
-  .logo-ring{width:min(240px,68vw);height:min(240px,68vw);margin:8px auto 6px;}
-  h1{font-size:1.85rem;}
+  .welcome{margin-bottom:18px;}
+  .welcome .logo-ring{width:min(210px,58vw);height:min(210px,58vw);margin:6px auto 18px;}
+  .welcome h1{font-size:1.95rem;}
+  .welcome .lede{font-size:0.98rem;}
+  .w-stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px;}
+  .w-stats div{padding:9px 4px;border-radius:12px;}
+  .w-stats b{font-size:1.02rem;}
+  .w-stats span{font-size:0.62rem;line-height:1.25;}
+  .brand-name{font-size:0.88rem;white-space:nowrap;}
+  .brand-sub{display:none;}
+  .top img{width:40px;height:40px;}
+  .steps{gap:6px;}
+  .steps li{padding:5px 10px 5px 5px;font-size:0.78rem;gap:6px;}
+  .steps li + li::before{display:none;}
+  .steps i{width:22px;height:22px;}
+  .strip{margin-top:16px;}
   .panel{padding:18px;}
   .disc-grid{grid-template-columns:1fr;}
   .brand-sub{font-size:0.64rem;}
@@ -182,20 +215,29 @@ html[data-theme="light"] .disc-item{background:#fff;}
     <button type="button" class="theme-pill" id="access-theme-pill" onclick="if(window.vpnThemeToggle)vpnThemeToggle();">☀️ Light</button>
   </header>
 
-  <div class="strip" role="note"><span aria-hidden="true">📶</span><div><b>Page not loading or acting strange?</b> Turn off your Wi-Fi and use mobile data. Some internet providers block this website.</div></div>
+  <!-- WELCOME: the "front door" of the research lab -->
+  <section class="welcome" aria-labelledby="welcome-h">
+    <span class="logo-ring"><img src="ruivpndata-logo-round.webp?v=3" alt="RUIVPNDATA: Research Unfiltered Information" width="1254" height="1254" fetchpriority="high"></span>
+    <div class="w-pill">🔬 Independent research hub · free for everyone</div>
+    <h1 id="welcome-h">Welcome to the <span class="grad-text">research lab</span></h1>
+    <p class="lede">Studies, peptide guides, calculators and trackers, all in one place. Two quick steps and you're in.</p>
+    <div class="w-stats">
+      <div><b>163</b><span>PubMed studies</span></div>
+      <div><b>113</b><span>Peptides indexed</span></div>
+      <div><b>1,000+</b><span>Infographics</span></div>
+      <div><b>100%</b><span>Free, no paywall</span></div>
+    </div>
+    <ol class="steps" aria-label="How to get in">
+      <li class="active" id="st-1"><i>1</i><span>Safety briefing</span></li>
+      <li id="st-2"><i>2</i><span>Sign in</span></li>
+      <li id="st-3"><i>3</i><span>Start researching</span></li>
+    </ol>
+  </section>
 
   <main class="hero">
 
-    <!-- LEFT: intro + safety briefing -->
+    <!-- LEFT: safety briefing -->
     <section>
-      <div class="intro">
-        <span class="logo-ring"><img src="ruivpndata-logo-round.webp?v=2" alt="RUIVPNDATA: Research Unfiltered Information" width="1254" height="1254"></span>
-        <div>
-          <h1>Peptide research, <span class="grad-text">verified.</span></h1>
-          <p class="lede">A free research library, calculators and trackers. Read the safety briefing, then sign in.</p>
-        </div>
-      </div>
-
       <div class="brief" id="brief">
         <div class="brief-head">
           <div class="brief-title">⚠️ Safety briefing</div>
@@ -254,6 +296,8 @@ html[data-theme="light"] .disc-item{background:#fff;}
 
   </main>
 
+  <div class="strip" role="note"><span aria-hidden="true">📶</span><div><b>Page not loading or acting strange?</b> Turn off your Wi-Fi and use mobile data. Some internet providers block this website.</div></div>
+
   <div class="disc-title">Research disclaimer</div>
   <div class="disc-grid">
     <div class="disc-item" style="--c:#ff2fa8"><span class="disc-ic">⚗</span><div><strong>Not for human consumption.</strong> Laboratory research and scientific study only. Nothing here is approved for ingestion or injection.</div></div>
@@ -283,6 +327,9 @@ window.vpnSkipConfirm=function(){if(!document.getElementById('skip-ack-cb').chec
   unlockForm();
   var p=document.getElementById('panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});};
 function unlockForm(){avUnlocked=true;
+  var s1=document.getElementById('st-1'),s2=document.getElementById('st-2');
+  if(s1){s1.classList.remove('active');s1.classList.add('done');s1.querySelector('i').textContent='✓';}
+  if(s2)s2.classList.add('active');
   document.getElementById('brief').classList.add('done');
   document.getElementById('brief-step').textContent='Done';
   document.getElementById('av-status').style.display='none';
