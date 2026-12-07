@@ -3270,7 +3270,6 @@
     #dg-btn{grid-column:1;grid-row:7;}
     /* Right column: the video + disclaimer card spans every left-column row */
     .dg-section{grid-column:2;grid-row:1 / -1;margin-bottom:0;}
-    #dg-vid{max-height:440px !important;}
   }
   /* Disclaimer gate is a clean page: hide floating mascot / music / back-to-top while it shows */
   body:has(#dg:not(.hidden)) #gw-fab-home,
@@ -3310,30 +3309,8 @@
     <div id="dg-title">⚠ RESEARCH DISCLAIMER</div>
     <div id="dg-scroll-hint-top">READ EVERYTHING BELOW — THEN CONFIRM AT THE BOTTOM</div>
 
-    <!-- COMBINED VIDEO + INFO CARD -->
+    <!-- DISCLAIMER CARD -->
     <div class="dg-section" style="border-left-color:#ff2d78;padding:0;overflow:hidden;">
-
-      <!-- Video -->
-      <div style="background:#000;">
-        <div style="position:relative;width:100%;">
-          <video id="dg-vid" muted playsinline webkit-playsinline controls preload="none" style="width:100%;display:block;max-height:320px;background:#000;object-fit:contain;-webkit-tap-highlight-color:transparent;">
-            <source src="accessvideo.mp4?v=1" type="video/mp4; codecs=avc1">
-            <source src="accessvideo.mp4?v=1" type="video/mp4">
-          </video>
-          <div id="dg-tap-overlay" onclick="var v=document.getElementById('dg-vid');v.play();this.style.display='none';" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(0,0,0,0.35);">
-            <div style="width:70px;height:70px;border-radius:50%;background:rgba(255,45,120,0.18);border:2px solid rgba(255,45,120,0.7);display:flex;align-items:center;justify-content:center;">
-              <div style="width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:28px solid #ff2d78;margin-left:6px;filter:drop-shadow(0 0 8px #ff2d78);"></div>
-            </div>
-          </div>
-        </div>
-        <div style="height:3px;background:rgba(255,255,255,0.07);">
-          <div id="dg-vid-fill" style="height:100%;width:0%;background:linear-gradient(90deg,#00f5ff,#ff2d78);transition:width 0.3s;"></div>
-        </div>
-        <div style="padding:0.45rem 1rem;background:#000;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,45,120,0.15);">
-          <div id="dg-vid-status" style="font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;color:rgba(255,45,120,0.7);">▶ WATCH TO UNLOCK ACCESS</div>
-          <div id="dg-vid-ready" style="font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;color:#00ff88;display:none;">✓ VIDEO WATCHED — CHECK BOX BELOW</div>
-        </div>
-      </div>
 
       <!-- All disclaimers inside the same card -->
       <div style="padding:0.9rem 1rem;background:rgba(6,0,18,0.95);display:flex;flex-direction:column;gap:0.75rem;">
@@ -3366,6 +3343,16 @@
         </div>
 
         <div style="display:flex;gap:0.5rem;align-items:flex-start;">
+          <span style="color:#2fb4ff;font-size:0.9rem;flex-shrink:0;">🧪</span>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#2fb4ff;">TESTING IS ON YOU.</strong> Vendor COAs can be faked or reused. <strong style="color:#fff;">Only independent third-party testing</strong> verifies what is in a vial.</div>
+        </div>
+
+        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
+          <span style="color:#ffb020;font-size:0.9rem;flex-shrink:0;">⚖</span>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#ffb020;">LAWS VARY.</strong> Legal status differs by country and state. <strong style="color:#fff;">You are responsible for following the laws where you live.</strong></div>
+        </div>
+
+        <div style="display:flex;gap:0.5rem;align-items:flex-start;">
           <span style="color:#00ff64;font-size:0.9rem;flex-shrink:0;">📋</span>
           <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#00ff64;">NO LIABILITY.</strong> VPN and its contributors <strong style="color:#fff;">bear zero liability</strong> for any actions you take based on information here. Always independently verify with qualified professionals.</div>
         </div>
@@ -3373,40 +3360,6 @@
       </div>
     </div>
 
-    <!-- SECOND OPTION: skip the video by acknowledging the risks -->
-    <div id="dg-skip">
-      <button type="button" id="dg-skip-btn" onclick="dgSkipOpen()">⏭ SKIP THE VIDEO · ACKNOWLEDGE THE RISKS INSTEAD</button>
-      <div id="dg-skip-box" hidden>
-        <div class="dgs-t">⚠️ Skipping the video? Read &amp; acknowledge:</div>
-        <ul>
-          <li><b>Gray-market peptides carry real risk.</b> "Research use only" products are not FDA-approved or regulated for human use and may have unknown purity, wrong dosing, contamination, endotoxins, or be counterfeit.</li>
-          <li><b>Testing is on you.</b> Vendor COAs can be faked or reused. Only independent third-party testing (e.g. Janoshik) verifies what is in a vial.</li>
-          <li><b>Not medical advice.</b> This website is an educational reference only. Consult a licensed physician before using anything.</li>
-          <li><b>Serious health risks exist</b>, including allergic reactions, infection from non-sterile handling, hormone and blood-sugar changes, and GLP-1 warnings (thyroid C-cell tumors/MEN2, pancreatitis, pregnancy).</li>
-          <li><b>Laws vary</b> by country and state. You are responsible for following yours.</li>
-          <li><b>No liability.</b> VPN, its creators and contributors are not responsible for any decision or outcome based on this website.</li>
-        </ul>
-        <label id="dg-skip-wrap" for="dg-skip-check">
-          <input type="checkbox" id="dg-skip-check" onchange="dgSkipChange()">
-          <span>I acknowledge the risks of gray-market peptides and everything above. I choose to skip the video and accept full responsibility for my own decisions.</span>
-        </label>
-      </div>
-    </div>
-    <style>
-      #dg-skip{margin:0.4rem 0 0.9rem;}
-      #dg-skip-btn{width:100%;font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.12em;padding:0.65rem 0.8rem;border-radius:8px;border:1.5px dashed rgba(255,45,120,0.7);background:rgba(255,45,120,0.08);color:#ff6fa0;cursor:pointer;line-height:1.25;}
-      #dg-skip-btn:hover{background:rgba(255,45,120,0.18);color:#fff;}
-      #dg-skip-box{margin-top:0.6rem;padding:0.8rem 0.9rem;border:1px solid rgba(255,45,120,0.5);border-left:4px solid #ff2d78;border-radius:8px;background:rgba(20,0,10,0.9);text-align:left;}
-      #dg-skip-box[hidden]{display:none;}
-      #dg-skip-box .dgs-t{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;color:#ff6fa0;margin-bottom:0.35rem;}
-      #dg-skip-box ul{margin:0 0 0.7rem;padding-left:1.05rem;font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:600;color:#d8d2dc;line-height:1.4;}
-      #dg-skip-box li{margin-bottom:0.3rem;} #dg-skip-box b{color:#fff;}
-      #dg-skip-wrap{display:flex;gap:0.6rem;align-items:flex-start;cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:#ffd45c;line-height:1.4;padding:0.55rem 0.65rem;border:1px dashed rgba(255,212,92,0.5);border-radius:6px;background:rgba(255,212,92,0.05);}
-      #dg-skip-wrap input{width:20px;height:20px;flex-shrink:0;margin-top:1px;accent-color:#ff2d78;}
-      html[data-theme="light"] #dg-skip-box{background:#fff6f9 !important;}
-      html[data-theme="light"] #dg-skip-box ul{color:#2a2232 !important;} html[data-theme="light"] #dg-skip-box b{color:#0f1b2d !important;}
-      html[data-theme="light"] #dg-skip-wrap{color:#6b4e00 !important;}
-    </style>
     <div id="dg-divider"></div>
 
     <!-- Checkbox -->
@@ -3426,41 +3379,6 @@
     try{localStorage.setItem('vpn-terms-accepted','1');}catch(e){}
   }
 })();
-var dgVidUnlocked = false;
-(function(){
-  var vid = document.getElementById('dg-vid');
-  if(!vid) return;
-  var gate = document.getElementById('dg');
-  if(!gate || gate.classList.contains('hidden')) return; // already accepted: don't download the video
-  vid.muted = true;
-  vid.preload = 'auto';
-  vid.play().catch(function(){});
-  document.addEventListener('touchstart', function(){ vid.play().catch(function(){}); }, {once:true, passive:true});
-  vid.addEventListener('play', function(){ var o=document.getElementById('dg-tap-overlay');if(o)o.style.display='none'; });
-  vid.addEventListener('timeupdate', function(){
-    if(!vid.duration) return;
-    var pct = (vid.currentTime / vid.duration) * 100;
-    document.getElementById('dg-vid-fill').style.width = pct + '%';
-    if(pct >= 85 && !dgVidUnlocked){
-      dgVidUnlocked = true;
-      document.getElementById('dg-vid-status').style.display = 'none';
-      document.getElementById('dg-vid-ready').style.display = 'block';
-    }
-  });
-  vid.addEventListener('ended', function(){
-    dgVidUnlocked = true;
-    document.getElementById('dg-vid-status').style.display = 'none';
-    document.getElementById('dg-vid-ready').style.display = 'block';
-  });
-})();
-function dgSkipOpen(){ var b=document.getElementById('dg-skip-box'); b.hidden=!b.hidden; if(!b.hidden){ try{document.getElementById('dg-vid').pause();}catch(e){} b.scrollIntoView({behavior:'smooth',block:'nearest'}); } }
-function dgSkipChange(){
-  var on=document.getElementById('dg-skip-check').checked;
-  if(on){ dgVidUnlocked=true; try{localStorage.setItem('vpn_risk_ack',new Date().toISOString());}catch(e){}
-    document.getElementById('dg-vid-status').style.display='none';
-    var r=document.getElementById('dg-vid-ready'); r.style.display='block'; r.textContent='✓ RISKS ACKNOWLEDGED — VIDEO SKIPPED';
-    var c=document.getElementById('dg-check'); if(c){ c.scrollIntoView({behavior:'smooth',block:'center'}); } }
-}
 function dgCheckChange(){
   var btn = document.getElementById('dg-btn');
   var chk = document.getElementById('dg-check');
@@ -3476,13 +3394,6 @@ function dgCheckChange(){
 function dgEnter(){
   var chk = document.getElementById('dg-check');
   var btn = document.getElementById('dg-btn');
-  if(!dgVidUnlocked){
-    btn.classList.add('shake');
-    btn.textContent = '⚠ Watch the video or tap Skip the Video';
-    setTimeout(function(){ btn.classList.remove('shake'); btn.textContent = chk.checked ? 'I UNDERSTAND — ENTER SITE' : 'CHECK THE BOX ABOVE TO ENTER'; }, 2200);
-    var sk=document.getElementById('dg-skip-btn'); if(sk){ sk.scrollIntoView({behavior:'smooth',block:'center'}); } else document.getElementById('dg-vid').scrollIntoView({behavior:'smooth',block:'center'});
-    return;
-  }
   if(!chk.checked){
     btn.classList.add('shake');
     btn.textContent = '⚠ Please check the box above';
@@ -3490,7 +3401,7 @@ function dgEnter(){
     return;
   }
   localStorage.setItem('vpn_disclaimer_v2','accepted');
-  try{localStorage.setItem('vpn-terms-accepted','1');}catch(e){}
+  try{localStorage.setItem('vpn-terms-accepted','1');localStorage.setItem('vpn_risk_ack',new Date().toISOString());}catch(e){}
   document.getElementById('dg').classList.add('hidden');
 }
 </script>
@@ -37367,15 +37278,10 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
   html body #dg .dg-section{border-radius:20px !important;overflow:hidden;border:1px solid transparent !important;border-left-width:1px !important;
     background:#0d0b17 padding-box,linear-gradient(135deg,#ff2fa8,#9a5cff 50%,#2fb4ff) border-box !important;
     box-shadow:0 26px 60px -30px rgba(255,47,168,0.55) !important;}
-  html body #dg .dg-section video{border-radius:0;}
-  html body #dg .dg-section > div:first-child > div:nth-child(2){background:linear-gradient(90deg,#ff2fa8,#9a5cff,#2fb4ff) !important;}
   html body #dg .dg-section > div:last-child > div:first-child{font-weight:800 !important;font-size:15px !important;letter-spacing:0.02em !important;}
   html body #dg .dg-section > div:last-child > div:not(:first-child){font-size:15px !important;line-height:1.6 !important;letter-spacing:0 !important;}
   html body #dg .dg-section > div:last-child > div:not(:first-child) strong,html body #dg .dg-section > div:last-child > div:not(:first-child) b{font-weight:800 !important;letter-spacing:0 !important;}
-  /* skip + agree + enter */
-  html body #dg #dg-skip-btn{border:1px solid rgba(255,47,168,0.55) !important;border-style:solid !important;border-radius:14px !important;background:rgba(255,47,168,0.06) !important;
-    font-weight:800 !important;font-size:14px !important;letter-spacing:0.02em !important;min-height:52px;}
-  html body #dg #dg-skip-box{border-radius:14px !important;}
+  /* agree + enter */
   html body #dg #dg-agree-wrap{border-radius:16px !important;border:1px solid rgba(255,255,255,0.12) !important;background:rgba(255,255,255,0.03) !important;}
   html body #dg #dg-agree-label{font-size:15px !important;line-height:1.55 !important;font-weight:600 !important;letter-spacing:0 !important;}
   html body #dg #dg-check{accent-color:#ff2fa8;width:22px;height:22px;}
