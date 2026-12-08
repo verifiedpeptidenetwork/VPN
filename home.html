@@ -4424,60 +4424,79 @@ document.addEventListener('keydown', function(e){
       onkeydown="if(event.key==='Escape'){this.value='';if(typeof vpnSearchClose==='function')vpnSearchClose();}">
   </div>
 
-  <!-- MAIN -->
-  <div class="sb-section">Start here</div>
-  <button class="sb-item sb-active" data-view="home" onclick="showView('home');setSbActive(this)"><span class="sb-icon">🏠</span>Home</button>
-  <a href="latest-news.html" class="sb-item"><span class="sb-icon">📰</span>Latest News</a>
-  <button class="sb-item" data-view="glp" onclick="showView('glp');setSbActive(this)"><span class="sb-icon">💉</span>GLP Hub</button>
-  <button class="sb-item" data-view="graymarket" onclick="showView('graymarket');setSbActive(this)"><span class="sb-icon">⚠️</span>Gray Market Risks</button>
-  <button class="sb-item" data-view="bloodwork" onclick="showView('bloodwork');setSbActive(this)"><span class="sb-icon">🩸</span>Blood Work</button>
-  <button class="sb-item" data-view="crypto" onclick="showView('crypto');setSbActive(this)"><span class="sb-icon">🪙</span>Crypto 101</button>
-  <a href="https://noorlabs.best/" target="_blank" rel="noopener" class="sb-item" title="Noor Labs (noorlabs.best), opens in a new tab"><span class="sb-icon">🧪</span>Noor Labs</a>
-  <a href="https://unicornfarts.pages.dev/?utm_source=ruivpndata&amp;utm_medium=referral&amp;utm_campaign=sidebar-start" target="_blank" rel="noopener" class="sb-item" title="Research Compound Shop (Unicorn Magic Factory), opens in a new tab"><span class="sb-icon">🦄</span>Research Compound Shop</a>
+  <!-- MAIN — 5 groups, each opens and closes like a dropdown (the group holding the current page opens itself) -->
+  <details class="sb-grp" open>
+    <summary class="sb-section">Start here</summary>
+    <button class="sb-item sb-active" data-view="home" onclick="showView('home');setSbActive(this)"><span class="sb-icon">🏠</span>Home</button>
+    <a href="latest-news.html" class="sb-item"><span class="sb-icon">📰</span>Latest News</a>
+    <button class="sb-item" data-view="graymarket" onclick="showView('graymarket');setSbActive(this)"><span class="sb-icon">⚠️</span>Gray Market Risks</button>
+    <button class="sb-item" data-view="bloodwork" onclick="showView('bloodwork');setSbActive(this)"><span class="sb-icon">🩸</span>Blood Work</button>
+    <button class="sb-item" data-view="crypto" onclick="showView('crypto');setSbActive(this)"><span class="sb-icon">🪙</span>Crypto 101</button>
+  </details>
 
-  <div class="sb-divider"></div>
+  <details class="sb-grp">
+    <summary class="sb-section">Learn</summary>
+    <button class="sb-item" data-view="glp" onclick="showView('glp');setSbActive(this)"><span class="sb-icon">💉</span>GLP Hub</button>
+    <button class="sb-item" data-view="all-peptides" onclick="showView('all-peptides');setSbActive(this)"><span class="sb-icon">🔬</span>Peptide Index</button>
+    <button class="sb-item" data-view="cheatsheets" onclick="showView('cheatsheets');setSbActive(this)"><span class="sb-icon">🗄️</span>Cheat Sheet Vault</button>
+    <button class="sb-item" data-view="tgk" onclick="showView('tgk');setSbActive(this)"><span class="sb-icon">⚡</span>Mito &amp; Recovery</button>
+    <button class="sb-item" data-view="vitamins" onclick="showView('vitamins');setSbActive(this)"><span class="sb-icon">💊</span>Vitamins &amp; Supps</button>
+    <button class="sb-item" data-view="workouts" onclick="showView('workouts');setSbActive(this)"><span class="sb-icon">💪</span>Workout Guides</button>
+    <button class="sb-item" data-view="winter" onclick="showView('winter');setSbActive(this)"><span class="sb-icon">❄️</span>Winter &amp; Immune</button>
+    <button class="sb-item" data-view="cancer" onclick="showView('cancer');setSbActive(this)"><span class="sb-icon">🎗️</span>Cancer &amp; Peptides</button>
+    <button class="sb-item" data-view="studies" onclick="showView('studies');setSbActive(this)"><span class="sb-icon">📊</span>Research Studies</button>
+    <button class="sb-item" data-view="videos" onclick="showView('videos');setSbActive(this)"><span class="sb-icon">▶️</span>Doctor Videos</button>
+    <button class="sb-item" data-view="ruqyah" onclick="showView('ruqyah');setSbActive(this)"><span class="sb-icon">☽</span>Ruqyah Spiritual Healing</button>
+  </details>
 
-  <div class="sb-section">Health</div>
-  <button class="sb-item" data-view="vitamins" onclick="showView('vitamins');setSbActive(this)"><span class="sb-icon">💊</span>Vitamins &amp; Supps</button>
-  <button class="sb-item" data-view="workouts" onclick="showView('workouts');setSbActive(this)"><span class="sb-icon">💪</span>Workout Guides</button>
-  <button class="sb-item" data-view="quick-guide" onclick="showView('quick-guide');setSbActive(this)"><span class="sb-icon">🛠️</span>Tools, Guides &amp; Supplies</button>
+  <details class="sb-grp">
+    <summary class="sb-section">Tools</summary>
+    <a href="peptide-suggestion.html" class="sb-item"><span class="sb-icon">🧬</span>PepMatchMe (Peptide Match)</a>
+    <button class="sb-item" data-view="calculator" onclick="showView('calculator');setSbActive(this)"><span class="sb-icon">🧮</span>Calculators</button>
+    <button class="sb-item" data-view="quick-guide" onclick="showView('quick-guide');setSbActive(this)"><span class="sb-icon">🛠️</span>Tools, Guides &amp; Supplies</button>
+    <button class="sb-item" data-view="templates" onclick="showView('templates');setSbActive(this)"><span class="sb-icon">🏷️</span>Label Templates</button>
+    <a href="https://pokemedex.com/" class="sb-item"><span class="sb-icon">💉</span>PokeMe-Dex Tracker</a>
+    <a href="peptide-arcade.html" class="sb-item" title="Peptide Arcade mini-games + Glowrilla vs Big Pharma"><span class="sb-icon">🎮</span>Peptide Games</a>
+  </details>
 
-  <div class="sb-divider"></div>
+  <details class="sb-grp">
+    <summary class="sb-section">Shops &amp; vendors</summary>
+    <button class="sb-item" data-view="shops" onclick="showView('shops');setSbActive(this)"><span class="sb-icon">🔐</span>The Vault (vendor directory)</button>
+    <a href="https://noorlabs.best/" target="_blank" rel="noopener" class="sb-item" title="Noor Labs (noorlabs.best), opens in a new tab"><span class="sb-icon">🧪</span>Noor Labs</a>
+    <a href="https://unicornfarts.pages.dev/?utm_source=ruivpndata&amp;utm_medium=referral&amp;utm_campaign=sidebar-start" target="_blank" rel="noopener" class="sb-item" title="Research Compound Shop (Unicorn Magic Factory), opens in a new tab"><span class="sb-icon">🦄</span>Research Compound Shop</a>
+    <a href="https://www.peptideprints.store/" target="_blank" rel="noopener" class="sb-item" title="Opens peptideprints.store in a new tab"><span class="sb-icon">🖨️</span>3D Printed Cases</a>
+  </details>
 
-  <div class="sb-section">Tools</div>
-  <a href="peptide-suggestion.html" class="sb-item"><span class="sb-icon">🧬</span>Peptide Match</a>
-  <a href="https://pokemedex.com/" class="sb-item"><span class="sb-icon">💉</span>PokeMe-Dex Tracker</a>
-  <a href="https://www.peptideprints.store/" target="_blank" rel="noopener" class="sb-item" title="Opens peptideprints.store in a new tab"><span class="sb-icon">🖨️</span>3D Printed Cases</a>
-  <button class="sb-item" data-view="calculator" onclick="showView('calculator');setSbActive(this)"><span class="sb-icon">🧮</span>Calculators</button>
-  <button class="sb-item" data-view="templates" onclick="showView('templates');setSbActive(this)"><span class="sb-icon">🏷️</span>Label Templates</button>
-
-  <div class="sb-divider"></div>
-
-  <div class="sb-section">Learn</div>
-  <button class="sb-item" data-view="all-peptides" onclick="showView('all-peptides');setSbActive(this)"><span class="sb-icon">🔬</span>Peptide Index</button>
-  <button class="sb-item" data-view="tgk" onclick="showView('tgk');setSbActive(this)"><span class="sb-icon">⚡</span>Mito &amp; Recovery</button>
-  <button class="sb-item" data-view="winter" onclick="showView('winter');setSbActive(this)"><span class="sb-icon">❄️</span>Winter &amp; Immune</button>
-  <button class="sb-item" data-view="cancer" onclick="showView('cancer');setSbActive(this)"><span class="sb-icon">🎗️</span>Cancer &amp; Peptides</button>
-
-  <div class="sb-divider"></div>
-
-  <div class="sb-section">Research &amp; news</div>
-  <button class="sb-item" data-view="studies" onclick="showView('studies');setSbActive(this)"><span class="sb-icon">📊</span>Research Studies</button>
-  <button class="sb-item" data-view="videos" onclick="showView('videos');setSbActive(this)"><span class="sb-icon">▶️</span>Doctor Videos</button>
-  <button class="sb-item" data-view="cheatsheets" onclick="showView('cheatsheets');setSbActive(this)"><span class="sb-icon">🗄️</span>Cheat Sheet Vault</button>
-
-  <div class="sb-divider"></div>
-
-  <div class="sb-section">Community</div>
-  <button class="sb-item" data-view="about" onclick="showView('about');setSbActive(this)"><span class="sb-icon">🦍</span>My Story</button>
-  <button class="sb-item" data-view="team" onclick="showView('team');setSbActive(this)"><span class="sb-icon">🧬</span>Meet The Team</button>
-  <button class="sb-item" data-view="ruqyah" onclick="showView('ruqyah');setSbActive(this)"><span class="sb-icon">☽</span>Ruqyah Spiritual Healing</button>
-  <a href="peptide-arcade.html" class="sb-item" title="Peptide Arcade mini-games + Glowrilla vs Big Pharma"><span class="sb-icon">🎮</span>Peptide Games</a>
-
-  <div class="sb-divider"></div>
-
-  <div class="sb-section">Vault</div>
-  <button class="sb-item" data-view="shops" onclick="showView('shops');setSbActive(this)"><span class="sb-icon">🔐</span>The Vault</button>
+  <details class="sb-grp">
+    <summary class="sb-section">About</summary>
+    <button class="sb-item" data-view="about" onclick="showView('about');setSbActive(this)"><span class="sb-icon">🦍</span>My Story</button>
+    <button class="sb-item" data-view="team" onclick="showView('team');setSbActive(this)"><span class="sb-icon">🧬</span>Meet The Team</button>
+    <button class="sb-item" data-view="contact" onclick="showView('contact');setSbActive(this)"><span class="sb-icon">📬</span>Contact</button>
+  </details>
+  <style>
+    #vpn-sidebar .sb-grp{margin:0.15rem 0;}
+    #vpn-sidebar .sb-grp > summary.sb-section{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;min-height:40px;margin:0;padding:0.5rem 0.9rem;border-radius:10px;
+      font-family:'Inter',system-ui,sans-serif !important;font-size:0.8rem !important;font-weight:800;letter-spacing:0.08em !important;color:rgba(230,232,250,0.72) !important;}
+    #vpn-sidebar .sb-grp > summary::-webkit-details-marker{display:none;}
+    #vpn-sidebar .sb-grp > summary::after{content:'▾';font-size:0.9rem;opacity:0.7;transition:transform .2s;}
+    #vpn-sidebar .sb-grp[open] > summary::after{transform:rotate(180deg);}
+    #vpn-sidebar .sb-grp > summary:hover{background:rgba(255,255,255,0.05);}
+    html[data-theme="light"] #vpn-sidebar .sb-grp > summary.sb-section{color:#3d3760 !important;}
+  </style>
+  <script>
+  /* open the group that holds the page you are on */
+  (function(){
+    var nav=document.getElementById('vpn-sidebar'); if(!nav) return;
+    function sync(){ var a=nav.querySelector('.sb-item.sb-active'); var g=a&&a.closest('.sb-grp'); if(g) g.open=true; }
+    function fromView(){ var v=document.querySelector('.view.active'); if(!v) return; var id=v.id.replace(/^view-/,''); var b=nav.querySelector('.sb-item[data-view="'+id+'"]'); if(b && !b.classList.contains('sb-active') && typeof setSbActive==='function') setSbActive(b); }
+    new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+    sync();
+    window.addEventListener('load',function(){ setTimeout(fromView,300);
+      var sv=window.showView; if(typeof sv==='function' && !sv.__sbWrap){ var w=function(){ var r=sv.apply(this,arguments); setTimeout(fromView,60); return r; }; w.__sbWrap=1; window.showView=w; }
+    });
+    window.addEventListener('popstate',function(){ setTimeout(fromView,100); });
+  })();
+  </script>
 
   <div class="sb-divider"></div>
 
@@ -16020,7 +16039,7 @@ window.vpnBadgeGo = function(view, id){
     <div style="max-width:380px;width:100%;background:#0a0008;border:2px solid rgba(255,0,60,0.4);border-radius:10px;padding:2rem 1.75rem;text-align:center;box-shadow:0 0 60px rgba(255,0,60,0.15);">
       <div style="font-size:2.5rem;margin-bottom:0.75rem;">🔒</div>
       <div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.12em;color:#ff0050;margin-bottom:0.5rem;">THE VAULT — PASSWORD PROTECTED</div>
-      <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,210,200,0.65);margin-bottom:1.25rem;">Enter the password to view this section.</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,210,200,0.65);margin-bottom:1.25rem;">Enter the password to view this section.<br><span style="display:block;margin-top:0.6rem;font-size:0.9rem;line-height:1.45;color:rgba(255,225,215,0.85);">Behind this lock: the members-only list of community-shared vendor contacts (US, China and international). No password? Ask us on the <a href="#contact" onclick="showView('contact');return false;" style="color:#ff7aa0;">Contact page</a>.</span></div>
       <input type="password" id="shops-pw-input" placeholder="Password" autocomplete="off" onkeydown="if(event.key==='Enter')vpnCheckShopsPassword()" style="width:100%;box-sizing:border-box;padding:0.7rem 0.9rem;background:#000;border:1.5px solid rgba(255,0,60,0.35);border-radius:6px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:600;outline:none;margin-bottom:0.75rem;">
       <button onclick="vpnCheckShopsPassword()" style="width:100%;padding:0.7rem;background:rgba(255,0,60,0.12);border:1.5px solid #ff0050;border-radius:6px;color:#ff0050;font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.1em;cursor:pointer;">UNLOCK</button>
       <div id="shops-pw-error" style="display:none;margin-top:0.75rem;font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:700;color:#ff5050;">✗ Incorrect password. Try again.</div>
@@ -21319,15 +21338,6 @@ function csvFilter(cat, btn) {
           </div>
           <div style="cursor:zoom-in;" onclick="openLightbox('cheatsheet/file_0000000014287230b76b24e00c3a80e4.opt.jpg','VPN Rotation Injection Site Guide')">
             <img loading="lazy" src="cheatsheet/file_0000000014287230b76b24e00c3a80e4.opt.jpg" alt="VPN Rotation Injection Site Guide" style="width:100%;display:block;object-fit:contain;max-height:220px;" title="Click to zoom">
-          </div>
-        </div>
-        <div data-search="rotation injection guide site locations where to inject peptide subcutaneous rotation schedule" style="background:var(--card-bg);border:1px solid var(--card-border);border-top:3px solid var(--neon-cyan);overflow:hidden;">
-          <div style="padding:0.6rem 1rem;border-bottom:1px solid var(--card-border);display:flex;justify-content:space-between;align-items:center;">
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.08em;color:var(--neon-cyan);">Injection Site Rotation Guide</div>
-            <a href="cheatsheet/rotation-injection-guide.png" download style="font-family:'Bebas Neue',sans-serif;font-size:0.75rem;letter-spacing:0.06em;padding:0.2rem 0.6rem;border:1px solid var(--neon-cyan);color:var(--neon-cyan);text-decoration:none;background:rgba(0,0,0,0.3);">⬇ Save</a>
-          </div>
-          <div style="cursor:zoom-in;" onclick="openLightbox('cheatsheet/rotation-injection-guide.png','Injection Site Rotation Guide')">
-            <img loading="lazy" src="cheatsheet/rotation-injection-guide.png" alt="Injection Site Rotation Guide" style="width:100%;display:block;object-fit:contain;max-height:220px;" title="Click to zoom">
           </div>
         </div>
         <div data-search="mixing peptides one syringe debate can you mix peptides same syringe together" style="background:var(--card-bg);border:1px solid var(--card-border);border-top:3px solid var(--neon-pink);overflow:hidden;">
@@ -31795,7 +31805,7 @@ function vpnBuildIndex() {
           setTimeout(function(){
             var id='pep-'+name.replace(/[^a-z0-9]/gi,'');
             var el=document.getElementById(id);
-            if(el){ el.style.display='block'; }
+            if(el){ if(window.piReveal) piReveal(el); el.style.display='block'; }
             var card=el?el.parentElement:null;
             if(card) card.scrollIntoView({behavior:'smooth',block:'center'});
           }, 350);
@@ -36296,7 +36306,7 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
   function sweep(){
     var moved = false;
     [].slice.call(view.children).forEach(function(c){
-      if (known.indexOf(c) !== -1 || /^(STYLE|SCRIPT)$/.test(c.tagName) || c.classList.contains('view-hero') || c.classList.contains('qg-section-label') || c.classList.contains('qg2-hide') || c.id === 'qg-community') return;
+      if (known.indexOf(c) !== -1 || /^(STYLE|SCRIPT)$/.test(c.tagName) || c.classList.contains('view-hero') || c.classList.contains('qg-section-label') || c.classList.contains('qg2-hide') || c.classList.contains('cm') || c.id === 'qg-community') return;
       var t = txt(c), nx = c.nextElementSibling;
       if (c.tagName === 'DIV' && nx && nx.tagName === 'DETAILS' && /csv-section/.test(nx.className) && t.length < 140) { c.classList.add('qg2-hide'); return; }
       if (!t) { c.classList.add('qg2-hide'); return; }
@@ -37221,7 +37231,11 @@ html body .vh2-tools .vt-lab .vt-lab-sum{margin:2px 2px 0;font:500 12.5px/1.45 '
   body.vx-on #view-cheatsheets > .section-header, body.vx-on #vx-oldnote,
   body.vx-on #vv-search, body.vx-on #vv-topics, body.vx-on #vv-app > .cm, body.vx-on #vv-count, body.vx-on #vv-grid, body.vx-on #vv-empty,
   body.vx-on #cs-jump-toggle, body.vx-on #cs-cat-panel, body.vx-on #view-cheatsheets .cs-action-bar, body.vx-on #view-cheatsheets .vpn-search-wrap,
-  body.vx-on #cs-close-all-btn, body.vx-on .vx-gone{display:none !important;}
+  body.vx-on #cs-close-all-btn, body.vx-on .vx-gone, body.vx-on #vv-written{display:none !important;}
+  /* desktop: a tap-to-zoom picture shows whole (no cropping) and no wider than a phone-sized column, instead of stretching across the screen */
+  @media(min-width:901px){
+    .view img[onclick*="openLightbox"]:not(#vx img):not(#c1-gal img), .view [onclick*="openLightbox"] img:not(#vx img):not(#c1-gal img){width:auto !important;max-width:min(100%,520px) !important;height:auto !important;max-height:75vh !important;object-fit:contain !important;margin-left:auto !important;margin-right:auto !important;display:block !important;}
+  }
   html[data-theme="light"] #vx{--vx-ink:#14112a;--vx-sub:#4a4566;--vx-card:#fff;--vx-line:rgba(30,20,70,0.14);--vx-bg:rgba(255,253,248,0.97);}
   html[data-theme="light"] #vx *{-webkit-text-fill-color:currentColor;}
   html[data-theme="light"] #vx .vx-cat.on{color:#fff;}
@@ -37294,6 +37308,7 @@ html body .vh2-tools .vt-lab .vt-lab-sum{margin:2px 2px 0;font:500 12.5px/1.45 '
       if(imgs.length && text.length < 140 + imgs.length*60) { el.classList.add('vx-gone'); el.style.setProperty('display','none','important'); }   /* only picture cards: now in the grid */
       else if(!imgs.length && el.tagName==='DIV' && text.length<60 && !el.querySelector('details,a,button,table')) { el.classList.add('vx-gone'); el.style.setProperty('display','none','important'); }   /* a heading left with nothing under it */
     });
+    window.vxItems=items;   /* the site search uses this list */
     /* pinned: Crypto 101 */
     items.unshift({link:'crypto',title:'Crypto 101: every crypto guide in one place',hay:'crypto 101 bitcoin usdc usdt coin wallet pay payment exodus coinbase trust wallet robinhood stablecoin buy vendor',t:'safe',pin:true});
   }
@@ -37440,5 +37455,295 @@ html body .vh2-tools .vt-lab .vt-lab-sum{margin:2px 2px 0;font:500 12.5px/1.45 '
   };
 })();
 </script>
+<style>
+  /* site search results: grouped, readable, big tap targets (phone and desktop) */
+  #vpnSearchResults.vs2{max-height:min(70vh,560px) !important;padding:0.35rem 0 0.5rem;border-radius:16px !important;border:1px solid rgba(255,255,255,0.14) !important;background:#0d0b18 !important;}
+  #vpnSearchResults .vs2-h{padding:0.75rem 1rem 0.3rem;font:800 0.78rem 'Inter',system-ui,sans-serif;letter-spacing:0.06em;text-transform:uppercase;color:rgba(214,220,240,0.6);}
+  #vpnSearchResults .vs2-r{display:flex;align-items:center;gap:0.75rem;width:100%;min-height:56px;padding:0.55rem 1rem;border:none;background:none;text-align:left;cursor:pointer;color:#f1f3fb;font:inherit;}
+  #vpnSearchResults .vs2-r:hover,#vpnSearchResults .vs2-r:focus-visible{background:rgba(154,92,255,0.14);outline:none;}
+  #vpnSearchResults .vs2-ic{flex:0 0 auto;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:1.2rem;background:rgba(255,255,255,0.07);overflow:hidden;}
+  #vpnSearchResults .vs2-ic img{width:100%;height:100%;object-fit:cover;object-position:top;}
+  #vpnSearchResults .vs2-t{flex:1;min-width:0;}
+  #vpnSearchResults .vs2-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:650 0.98rem/1.3 'Inter',system-ui,sans-serif;letter-spacing:0;text-transform:none;}
+  #vpnSearchResults .vs2-t small{display:block;margin-top:2px;font:500 0.82rem/1.3 'Inter',system-ui,sans-serif;color:rgba(214,220,240,0.62);}
+  #vpnSearchResults .vs2-more{display:block;margin:0.2rem 1rem 0.4rem;padding:0;border:none;background:none;color:#b98aff;font:700 0.9rem 'Inter',system-ui,sans-serif;cursor:pointer;}
+  #vpnSearchResults .vs2-none{padding:1.2rem 1rem;font:500 0.98rem/1.5 'Inter',system-ui,sans-serif;color:rgba(214,220,240,0.75);}
+  html[data-theme="light"] #vpnSearchResults.vs2{background:#fffdf8 !important;border-color:rgba(30,20,70,0.14) !important;}
+  html[data-theme="light"] #vpnSearchResults .vs2-r{color:#14112a;}
+  html[data-theme="light"] #vpnSearchResults .vs2-r *{-webkit-text-fill-color:currentColor;}
+  html[data-theme="light"] #vpnSearchResults .vs2-t small,html[data-theme="light"] #vpnSearchResults .vs2-h{color:#5a5478;}
+  html[data-theme="light"] #vpnSearchResults .vs2-ic{background:#f1eefa;}
+</style>
+<script>
+/* Site search, rebuilt: one index of pages, sections, every picture, peptides and news.
+   Best matches first (title matches count most), grouped by kind, and nothing leaves the site. */
+(function(){
+  var IDX=null;
+  var SYN={mounjaro:'tirz',zepbound:'tirz',ozempic:'sema',wegovy:'sema',tirzepatide:'tirz',retatrutide:'reta',semaglutide:'sema',tesamorelin:'tesa',cagrilintide:'cagri',survodutide:'survo',reconstitution:'recon',reconstitute:'recon',mixing:'recon',mix:'recon',bloodwork:'blood',labs:'lab',grey:'gray',coas:'coa',vitamin:'vitamin',supplements:'supplement',workout:'workout',btc:'crypto',bitcoin:'crypto',usdc:'crypto',pay:'crypto',payment:'crypto'};
+  function clean(s){ return String(s||'').replace(/\s+/g,' ').replace(/[▼▲⧉]/g,'').replace(/Tap to open/g,'').trim(); }
+  function viewOf(el){ var v=el.closest('.view'); return v?v.id.replace('view-',''):null; }
+  function hidden(el){ return !!el.closest('.vx-gone,#vv-written,.vdd-lbl,#vv-grid,#vpv,#lightbox,.cm-hidden'); }
+  function pageName(id){
+    var b=document.querySelector('#vpn-sidebar .sb-item[data-view="'+id+'"]');
+    if(b) return clean(b.textContent).replace(/^[^A-Za-z0-9]+/,'').replace(/Start here$/,'').trim();
+    var v=document.getElementById('view-'+id), t=v&&v.querySelector('.vh-title');
+    return t?clean(t.textContent):id;
+  }
+  function goView(id){ if(window.showView) showView(id); var b=document.querySelector('#vpn-sidebar .sb-item[data-view="'+id+'"]'); if(b&&window.setSbActive) setSbActive(b); }
+  function reveal(el){
+    for(var p=el; p; p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
+    if(el.classList&&el.classList.contains('vdd-head')&&el.getAttribute('aria-expanded')==='false') el.click();
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },60);
+  }
+  function abs(u){ try{ return new URL(u,location.href).href; }catch(e){ return u; } }
+  var PAGEKW={glp:'glp glp-1 glp1 weight loss tirzepatide tirz mounjaro zepbound retatrutide reta semaglutide sema ozempic wegovy cagrilintide cagri survodutide eloralintide',tgk:'tesamorelin tesa ghk-cu ghk kpv mitochondria mito ss-31 mots-c urolithin nad recovery',bloodwork:'blood work bloodwork labs lab tests panel doctor letter',graymarket:'gray grey market risks coa fake vendor scam',cheatsheets:'cheat sheets infographics pictures guides',calculator:'calculator reconstitution recon dose units syringe bac water',vitamins:'vitamins supplements stacks magnesium zinc thyroid testosterone pcos insulin',workouts:'workout exercise gym cardio muscle',studies:'studies research pubmed trials evidence','all-peptides':'peptide index list all peptides a-z',shops:'shops vendors vendor directory buy',winter:'winter immune cold flu covid allergies zinc',cancer:'cancer tumor bpc-157 cancer',templates:'labels label templates niimbot print','quick-guide':'supplies bac water syringes storage cooler travel needles pens',team:'team researchers',about:'story about founder',contact:'contact email report'};
+  function titleCase(s){ return /[a-z]/.test(s)?s:s.toLowerCase().replace(/(^|[\s(—·-])([a-z])/g,function(m,p,c){return p+c.toUpperCase();}).replace(/\b(Glp|Coa|Bpc|Nad|Ghk|Kpv|Igf|Trt|Fda|Mots|Ss|Tb|Hgh|Gh|Bac|Pcos|Usd|Usdc|Usdt|Vpn)\b/g,function(w){return w.toUpperCase();}); }
+  function build(){
+    IDX=[]; var seenPic={}, seenSec={}, seenPage={};
+    /* pages */
+    document.querySelectorAll('#vpn-sidebar .sb-item').forEach(function(b){
+      var id=b.getAttribute('data-view'), name=clean(b.textContent).replace(/^[^A-Za-z0-9]+/,'').replace(/Start here$/,'').trim();
+      var href=b.getAttribute('href');
+      if(seenPage[name.toLowerCase()]) return; seenPage[name.toLowerCase()]=1;
+      if(id){ var v=document.getElementById('view-'+id); if(!v) return;
+        var sub=v.querySelector('.vh-sub'); var hs=[].map.call(v.querySelectorAll('.vh-title,.vdd-t,h2,h3'),function(h){return h.textContent;}).join(' ');
+        IDX.push({k:'page',t:name,s:clean(sub?sub.textContent:'').slice(0,90),kw:(name+' '+(PAGEKW[id]||'')+' '+(PAGEKW[id]||'')+' '+(sub?sub.textContent:'')+' '+hs).toLowerCase(),boost:4,ic:(b.querySelector('.sb-icon')||{}).textContent||'📄',go:function(){ goView(id); window.scrollTo({top:0}); }});
+      } else if(href){
+        IDX.push({k:'page',t:name,s:/^https?:/.test(href)?'Opens in a new tab':'',kw:name.toLowerCase(),boost:3,ic:'🔗',go:function(){ if(/^https?:/.test(href)) window.open(href,'_blank','noopener'); else location.href=href; }});
+      }
+    });
+    /* sections (dropdown bars, open/close boxes, headings) */
+    document.querySelectorAll('.view .vdd-head, .view details > summary, .view h2, .view h3').forEach(function(h){
+      if(hidden(h)||h.closest('#vx,.view-hero,.eli5')) return;
+      var el=h.tagName==='SUMMARY'?h.parentElement:h; if(el.classList.contains('vpn-news-card')) return;
+      var id=viewOf(h); if(!id) return;
+      var t=clean(h.classList.contains('vdd-head')?(h.querySelector('.vdd-t')||h).firstChild.textContent:h.textContent).replace(/\s*(COPY|COPIED|COPY TEXT)\s*$/i,'');
+      if(t.length<3||t.length>110||/^🧒|explain it like/i.test(t)) return;
+      t=titleCase(t);
+      var key=id+'|'+t.toLowerCase(); if(seenSec[key]) return; seenSec[key]=1;
+      var body=h.classList.contains('vdd-head')&&h.__vddBody ? h.__vddBody.textContent : (h.tagName==='SUMMARY'?el.textContent:'');
+      IDX.push({k:'sec',t:t,s:'On '+pageName(id),kw:(t+' '+t+' '+clean(body).slice(0,700)).toLowerCase(),ic:'📋',go:function(){ goView(id); setTimeout(function(){ reveal(el); },250); }});
+    });
+    /* pictures: every cheat sheet in the vault, then any other zoomable picture */
+    (window.vxItems||[]).forEach(function(it){ if(it.link||!it.src) return; var a=abs(it.src); if(seenPic[a]) return; seenPic[a]=1;
+      IDX.push({k:'pic',t:it.title,s:'Cheat sheet · tap to view',kw:(it.title+' '+it.hay).toLowerCase(),src:it.src}); });
+    var RE=/openLightbox\(\s*(?:this\.src|'((?:\\.|[^'])*)')\s*,\s*'((?:\\.|[^'])*)'/;
+    document.querySelectorAll('.view [onclick*="openLightbox"]').forEach(function(x){
+      if(hidden(x)||x.closest('#vx')) return;
+      var m=(x.getAttribute('onclick')||'').match(RE); if(!m) return;
+      var im=x.tagName==='IMG'?x:x.querySelector('img'); var src=m[1]||(im&&im.getAttribute('src')); if(!src) return;
+      var a=abs(src); if(seenPic[a]) return; seenPic[a]=1;
+      var t=clean(m[2].replace(/\\'/g,"'"))||(im&&im.alt)||'Picture'; var id=viewOf(x);
+      IDX.push({k:'pic',t:t,s:'Picture on '+(id?pageName(id):'the site'),kw:(t+' '+(im&&im.alt||'')+' '+src.split('/').pop().replace(/[-_.]/g,' ')).toLowerCase(),src:src});
+    });
+    /* peptides */
+    if(typeof PEPTIDE_DATA!=='undefined') PEPTIDE_DATA.forEach(function(p){
+      IDX.push({k:'pep',t:p.name,s:clean(p.use||'').slice(0,90),kw:(p.name+' '+p.name+' '+(p.use||'')).toLowerCase(),boost:2,ic:'🧬',go:function(){
+        goView('all-peptides'); setTimeout(function(){ var el=document.getElementById('pep-'+p.name.replace(/[^a-z0-9]/gi,'')); if(el){ if(window.piReveal) piReveal(el); el.style.display='block'; (el.parentElement||el).scrollIntoView({behavior:'smooth',block:'center'}); } },350); }});
+    });
+    /* news (opens the story on this site, not a new tab) */
+    document.querySelectorAll('.vpn-news-card').forEach(function(card){
+      var t=card.querySelector('.vpn-news-title'); if(!t) return; var id=viewOf(card)||'home';
+      IDX.push({k:'news',t:clean(t.textContent),s:'News',kw:(t.textContent+' '+t.textContent+' '+card.textContent.slice(0,600)).toLowerCase(),ic:'📰',go:function(){ goView(id); setTimeout(function(){ card.open=true; reveal(card); },300); }});
+    });
+    if(!seenPage['crypto 101']) IDX.push({k:'page',t:'Crypto 101',s:'How to pay with crypto, step by step',kw:'crypto 101 bitcoin usdc usdt coin wallet pay payment exodus coinbase trust wallet robinhood stablecoin',boost:6,ic:'🪙',go:function(){ goView('crypto'); window.scrollTo({top:0}); }});
+  }
+  function words(q){ return q.toLowerCase().split(/\s+/).filter(function(w){return w.length>1||/\d/.test(w);}).map(function(w){ var a=[w]; if(SYN[w]) a.push(SYN[w]); if(w.length>4&&/s$/.test(w)) a.push(w.slice(0,-1)); return a; }); }
+  function rank(q){
+    var ws=words(q); if(!ws.length) return [];
+    var full=[], part=[];
+    IDX.forEach(function(it,ix){
+      var tl=it.t.toLowerCase(), hits=0, sc=0;
+      ws.forEach(function(alts){ var best=0; alts.forEach(function(a){ var s=0, shortw=a.length<=3;
+        if(tl.indexOf(a)===0) s=6; else if(shortw && !new RegExp('\\b'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(it.kw)) s=0; else if(new RegExp('\\b'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(tl)) s=5; else if(tl.indexOf(a)!==-1) s=3; else if(it.kw.indexOf(a)!==-1) s=1;
+        if(s>best) best=s; }); if(best){ hits++; sc+=best; } });
+      if(!hits) return;
+      var r={it:it,s:sc+(it.boost||0)+(hits===ws.length?0:-2),ix:ix};
+      (hits===ws.length?full:part).push(r);
+    });
+    var list=full.length?full:part;
+    list.sort(function(a,b){ return b.s-a.s||a.ix-b.ix; });
+    return list.map(function(r){ return r.it; });
+  }
+  var GROUPS=[['page','Pages'],['pep','Peptides'],['sec','Guides & sections'],['pic','Pictures'],['news','News']];
+  var expanded={};
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  window.vpnSearch=function(q){
+    var box=document.getElementById('vpnSearchResults'), clr=document.getElementById('vpnSearchClear');
+    if(clr) clr.style.display=q?'block':'none';
+    if(!q||!q.trim()){ if(window.vpnSearchClose) vpnSearchClose(); return; }
+    var vx=document.getElementById('vx'), act=document.querySelector('.view.active');
+    if(act&&act.id==='view-cheatsheets'&&vx){ var vi=vx.querySelector('input'); vi.value=q; vi.dispatchEvent(new Event('input')); if(window.vpnSearchClose) vpnSearchClose(); return; }
+    if(!IDX) build();
+    var res=rank(q.trim()), hits=[], html='';
+    if(!res.length){
+      html='<div class="vs2-none">Nothing found for “'+esc(q)+'”. Try one word, like a peptide name (BPC, tirz) or a topic (storage, blood work).</div>';
+    } else {
+      GROUPS.forEach(function(g){
+        var all=res.filter(function(r){return r.k===g[0];}); if(!all.length) return;
+        var cap=expanded[g[0]]?40:(g[0]==='pic'?6:4), show=all.slice(0,cap);
+        html+='<div class="vs2-h">'+g[1]+' <span style="opacity:.7">('+all.length+')</span></div>';
+        show.forEach(function(it){
+          var i=hits.length; hits.push(it);
+          var ic=it.src?'<img loading="lazy" src="'+esc(it.src)+'" alt="">':esc(it.ic||'•');
+          html+='<button type="button" class="vs2-r" data-i="'+i+'"><span class="vs2-ic">'+ic+'</span><span class="vs2-t"><b>'+esc(it.t)+'</b>'+(it.s?'<small>'+esc(it.s)+'</small>':'')+'</span></button>';
+        });
+        if(all.length>show.length) html+='<button type="button" class="vs2-more" data-g="'+g[0]+'">Show all '+all.length+' '+g[1].toLowerCase()+' ›</button>';
+      });
+    }
+    box.className='vs2'; box.innerHTML=html; box.style.display='block'; box.scrollTop=0;
+    box.__hits=hits; box.__q=q; window._vpnHits=hits;
+  };
+  document.addEventListener('click',function(e){
+    var box=document.getElementById('vpnSearchResults'); if(!box||!box.contains(e.target)) return;
+    var more=e.target.closest('.vs2-more'); if(more){ e.stopPropagation(); expanded[more.getAttribute('data-g')]=1; vpnSearch(box.__q); return; }
+    var r=e.target.closest('.vs2-r'); if(!r) return;
+    var it=box.__hits[+r.getAttribute('data-i')]; if(!it) return;
+    if(it.k==='pic'){
+      var pics=box.__hits.filter(function(x){return x.k==='pic';});
+      vpnViewer.open(pics.map(function(x){return {src:x.src,title:x.t};}), pics.indexOf(it));
+    } else it.go();
+    if(window.vpnSearchClose) vpnSearchClose();
+    var inp=document.getElementById('vpnSearchInput'); if(inp){ inp.value=''; inp.blur(); }
+    var sb=document.querySelector('.sb-search-input'); if(sb) sb.value='';
+    expanded={};
+  },true);
+})();
+</script>
+<script>
+/* Categories are always a dropdown (phone and desktop): vault topics, Peptide Index categories,
+   Tools & Guides topics, and the GLP Hub / Mito & Recovery section jumps. */
+(function(){
+  var ROWS=[
+    ['#vx .vx-cats','filter','Topic:'],
+    ['#view-all-peptides .pi-chips','filter','Category:'],
+    ['#view-quick-guide .qg2-bar','jump','Jump to a topic'],
+    ['#view-glp .gh-jumps','jump','Jump to a section'],
+    ['#view-tgk .tgk-jump','jump','Jump to a section']
+  ];
+  function apply(){
+    if(!window.vpnChipMenu) return;
+    ROWS.forEach(function(r){ document.querySelectorAll(r[0]).forEach(function(row){
+      if(!row.__cm){ var m=vpnChipMenu(row,{kind:r[1],label:r[2]}); if(m) m.classList.add('cm-cat'); }
+      /* another page script relocates <details> boxes into sections: keep the menu right above its row */
+      else if(row.previousElementSibling!==row.__cm){ row.parentNode.insertBefore(row.__cm,row); row.__cm.classList.remove('px-det'); }
+    }); });
+    /* Tools & Guides showed the same topics twice (big tiles + a bar): the dropdown replaces both */
+    document.querySelectorAll('#view-quick-guide .qg2-tiles').forEach(function(t){ t.style.setProperty('display','none','important'); });
+  }
+  var sv=window.showView;
+  if(sv && !sv.__cats){ window.showView=function(){ var r=sv.apply(this,arguments); setTimeout(apply,50); setTimeout(apply,600); return r; }; window.showView.__cats=1; }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+  [400,1200,3000].forEach(function(ms){ setTimeout(apply,ms); });
+})();
+</script>
+<style>
+  /* the vault's topic dropdown sits under its search box */
+  #vx .cm.cm-cat{margin:0.55rem 0 0;}
+  @media(min-width:641px){ .cm.cm-cat > summary{min-width:280px;} }
+</style>
+<!-- Shorter pages: Peptide Index in batches, compact Team cards, Shops region dropdown -->
+<style id="vpn-short-css">
+  #view-glp .glp-study a[href], #view-glp .ga-link{display:inline-flex !important;align-items:center;min-height:40px;padding:0.35rem 0.85rem !important;margin:0.2rem 0.35rem 0.2rem 0;border-radius:999px;border:1px solid currentColor;text-decoration:none !important;box-sizing:border-box;}
+  #peptide-index-grid .pep-idx-card.pi-cut{display:none !important;}
+  .vpn-more{display:block;width:100%;max-width:420px;margin:1rem auto 2rem;padding:0.85rem 1.2rem;min-height:48px;border-radius:14px;border:1px solid rgba(157,0,255,0.55);background:rgba(157,0,255,0.12);color:inherit;font:800 1rem 'Inter',system-ui,sans-serif;cursor:pointer;}
+  .vpn-more:hover{background:rgba(157,0,255,0.22);}
+  html[data-theme="light"] .vpn-more{background:#f3ecff;color:#2a1660;}
+
+  #view-team .tm-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:0.7rem !important;}
+  @media(min-width:901px){ #view-team .tm-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:1rem !important;} }
+  #view-team .tm-grid > div{cursor:pointer;}
+  #view-team.view .tm-grid > div > img[onclick]:not(#tm-x){width:100% !important;max-width:none !important;height:170px !important;max-height:none !important;object-fit:cover !important;object-position:top !important;margin:0 !important;}
+  @media(min-width:901px){ #view-team.view .tm-grid > div > img[onclick]:not(#tm-x){height:240px !important;} }
+  #view-team .tm-grid > div:not(.tm-open) > div:last-child{padding:0.6rem 0.7rem 0.7rem !important;gap:0.25rem !important;}
+  #view-team .tm-grid > div:not(.tm-open) > div:last-child > *:not(:first-child):not(:nth-child(2)):not(.tm-more){display:none !important;}
+  #view-team .tm-grid > div:not(.tm-open) > div:last-child > :first-child{font-size:1.1rem !important;line-height:1.1;}
+  #view-team .tm-grid > div:not(.tm-open) > div:last-child > :nth-child(2){font-size:0.8rem !important;line-height:1.3;}
+  #view-team .tm-grid > div:not(.tm-open) > div:first-child:not(:last-child){padding:0.4rem 0.6rem !important;font-size:0.85rem !important;}
+  #view-team .tm-grid > div.tm-open{grid-column:1 / -1;}
+  #view-team.view .tm-grid > div.tm-open > img[onclick]:not(#tm-x){height:auto !important;max-height:460px !important;object-fit:contain !important;background:#000;}
+  #view-team .tm-more{margin-top:auto;align-self:flex-start;padding:0.35rem 0.7rem;min-height:36px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:700 0.8rem 'Inter',system-ui,sans-serif;cursor:pointer;opacity:0.85;}
+</style>
+<script>
+(function(){
+  /* ---------- Peptide Index: 30 at a time ---------- */
+  var LIMIT=30;
+  function piSetup(){
+    var g=document.getElementById('peptide-index-grid'); if(!g || g.__pi) return; g.__pi=1;
+    var shown=LIMIT, busy=false, lastKey='';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='vpn-more';
+    g.parentNode.insertBefore(btn, g.nextSibling);
+    var search=document.getElementById('peptide-search');
+    function cards(){ return [].slice.call(g.querySelectorAll(':scope > .pep-idx-card')); }
+    function upd(){
+      if(busy) return; busy=true;
+      var cs=cards(); cs.forEach(function(c){ c.classList.remove('pi-cut'); });
+      var q=search ? (search.value||'').trim() : '';
+      var vis=cs.filter(function(c){ return getComputedStyle(c).display!=='none'; });
+      var key=vis.length+'|'+q; if(key!==lastKey){ lastKey=key; shown=LIMIT; }
+      if(q){ btn.style.display='none'; busy=false; return; }
+      var n=0;
+      vis.forEach(function(c){ var body=c.querySelector('.pep-idx-body'); var open=body && body.style.display==='block';
+        n++; if(n>shown && !open) c.classList.add('pi-cut'); });
+      var left=vis.length-shown;
+      if(left>0){ btn.style.display=''; btn.textContent='Show '+Math.min(left,LIMIT)+' more ('+left+' left of '+vis.length+')'; } else btn.style.display='none';
+      busy=false;
+    }
+    btn.addEventListener('click', function(){ shown+=LIMIT; busy=false; var k=lastKey; upd(); lastKey=k; });
+    if(search) search.addEventListener('input', function(){ setTimeout(upd,30); });
+    var t=0; new MutationObserver(function(){ if(busy||t) return; t=setTimeout(function(){ t=0; upd(); },80); })
+      .observe(g,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+    window.piReveal=function(el){ var c=el && el.closest && el.closest('.pep-idx-card'); if(c) c.classList.remove('pi-cut'); };
+    upd();
+  }
+
+  /* ---------- Meet the Team: small cards that open ---------- */
+  function tmSetup(){
+    var v=document.getElementById('view-team'); if(!v || v.__tm) return;
+    var grid=[].slice.call(v.children).filter(function(c){ return c.querySelectorAll(':scope > div > img').length>8; })[0];
+    if(!grid) return; v.__tm=1; grid.classList.add('tm-grid');
+    [].slice.call(grid.children).forEach(function(card){
+      var txt=card.querySelector(':scope > div:last-child'); if(!txt) return;
+      var b=document.createElement('button'); b.type='button'; b.className='tm-more'; b.textContent='Read more ▾';
+      txt.appendChild(b);
+      card.addEventListener('click', function(e){
+        if(e.target.closest('img,a')) return;
+        var open=card.classList.toggle('tm-open');
+        b.textContent=open?'Show less ▴':'Read more ▾';
+        if(open) setTimeout(function(){ card.scrollIntoView({behavior:'smooth',block:'nearest'}); },50);
+      });
+    });
+  }
+
+  /* ---------- Shops: region dropdown ---------- */
+  function svSetup(){
+    var sv=document.getElementById('shops-vault'); if(!sv || sv.__sv) return;
+    var sb=document.getElementById('shops-vault-search'); if(!sb) return; sv.__sv=1;
+    var groups=[].slice.call(sv.querySelectorAll('.section-divider')).map(function(d){
+      var grid=d.nextElementSibling; while(grid && !grid.classList.contains('vendor-grid') && !grid.classList.contains('section-divider')) grid=grid.nextElementSibling;
+      if(!grid || !grid.classList.contains('vendor-grid')) grid=null;
+      var lab=(d.querySelector('.section-divider-label')||d).textContent.trim();
+      return {d:d, grid:grid, lab:lab, n:grid?grid.querySelectorAll('.vendor-card').length:0};
+    }).filter(function(x){ return x.grid; });
+    if(groups.length<2) return;
+    function nice(s){ return s.replace(/VENDORS?/,'').replace(/\s+/g,' ').trim().toLowerCase().replace(/(^|[\s\/(&])([a-z])/g,function(m,a,b){return a+b.toUpperCase();}).replace(/\bUs\b/,'US').replace(/\bHong Kong\b/,'Hong Kong'); }
+    var row=document.createElement('div'); row.className='sv-regions';
+    var total=groups.reduce(function(a,x){ return a+x.n; },0);
+    var opts=[{lab:'All regions', n:total, g:null}].concat(groups.map(function(x){ return {lab:nice(x.lab), n:x.n, g:x}; }));
+    opts.forEach(function(o,i){ var b=document.createElement('button'); b.type='button'; b.textContent=o.lab+' ('+o.n+')'; if(i===0) b.className='on';
+      b.addEventListener('click', function(){ [].forEach.call(row.children,function(c){ c.classList.remove('on'); }); b.classList.add('on');
+        groups.forEach(function(x){ var show=!o.g || o.g===x; x.d.style.display=show?'':'none'; x.grid.style.display=show?'':'none'; }); });
+      row.appendChild(b); });
+    var bar=sb.closest('.search-bar')||sb; bar.parentNode.insertBefore(row, bar.nextSibling);
+    if(window.vpnChipMenu){ var m=vpnChipMenu(row,{kind:'filter',label:'Region:'}); if(m) m.classList.add('cm-cat'); }
+  }
+
+  function all(){ try{piSetup();}catch(e){} try{tmSetup();}catch(e){} try{svSetup();}catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', all); else all();
+  window.addEventListener('load', function(){ setTimeout(all,500); setTimeout(all,2500);
+    var sv=window.showView; if(typeof sv==='function'){ window.showView=function(){ var r=sv.apply(this,arguments); setTimeout(all,120); return r; }; if(sv.__sbWrap) window.showView.__sbWrap=1; } });
+})();
+</script>
+
 </body>
 </html>
