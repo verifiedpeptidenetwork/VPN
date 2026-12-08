@@ -4434,7 +4434,7 @@ document.addEventListener('keydown', function(e){
     <button class="sb-item" data-view="crypto" onclick="showView('crypto');setSbActive(this)"><span class="sb-icon">🪙</span>Crypto 101</button>
   </details>
 
-  <details class="sb-grp">
+  <details class="sb-grp" open>
     <summary class="sb-section">Learn</summary>
     <button class="sb-item" data-view="glp" onclick="showView('glp');setSbActive(this)"><span class="sb-icon">💉</span>GLP Hub</button>
     <button class="sb-item" data-view="all-peptides" onclick="showView('all-peptides');setSbActive(this)"><span class="sb-icon">🔬</span>Peptide Index</button>
@@ -4449,7 +4449,7 @@ document.addEventListener('keydown', function(e){
     <button class="sb-item" data-view="ruqyah" onclick="showView('ruqyah');setSbActive(this)"><span class="sb-icon">☽</span>Ruqyah Spiritual Healing</button>
   </details>
 
-  <details class="sb-grp">
+  <details class="sb-grp" open>
     <summary class="sb-section">Tools</summary>
     <a href="peptide-suggestion.html" class="sb-item"><span class="sb-icon">🧬</span>PepMatchMe (Peptide Match)</a>
     <button class="sb-item" data-view="calculator" onclick="showView('calculator');setSbActive(this)"><span class="sb-icon">🧮</span>Calculators</button>
@@ -4459,7 +4459,7 @@ document.addEventListener('keydown', function(e){
     <a href="peptide-arcade.html" class="sb-item" title="Peptide Arcade mini-games + Glowrilla vs Big Pharma"><span class="sb-icon">🎮</span>Peptide Games</a>
   </details>
 
-  <details class="sb-grp">
+  <details class="sb-grp" open>
     <summary class="sb-section">Shops</summary>
     <button class="sb-item" data-view="shops" onclick="showView('shops');setSbActive(this)"><span class="sb-icon">🔐</span>The Vault</button>
     <a href="https://noorlabs.best/" target="_blank" rel="noopener" class="sb-item" title="Noor Labs (noorlabs.best), opens in a new tab"><span class="sb-icon">🧪</span>Noor Labs</a>
@@ -4467,7 +4467,7 @@ document.addEventListener('keydown', function(e){
     <a href="https://www.peptideprints.store/" target="_blank" rel="noopener" class="sb-item" title="Opens peptideprints.store in a new tab"><span class="sb-icon">🖨️</span>3D Printed Cases</a>
   </details>
 
-  <details class="sb-grp">
+  <details class="sb-grp" open>
     <summary class="sb-section">About</summary>
     <button class="sb-item" data-view="about" onclick="showView('about');setSbActive(this)"><span class="sb-icon">🦍</span>My Story</button>
     <button class="sb-item" data-view="team" onclick="showView('team');setSbActive(this)"><span class="sb-icon">🧬</span>Meet The Team</button>
@@ -4478,8 +4478,9 @@ document.addEventListener('keydown', function(e){
     #vpn-sidebar .sb-grp > summary.sb-section{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;min-height:40px;margin:0;padding:0.5rem 0.9rem;border-radius:10px;
       font-family:'Inter',system-ui,sans-serif !important;font-size:0.8rem !important;font-weight:800;letter-spacing:0.08em !important;color:rgba(230,232,250,0.72) !important;}
     #vpn-sidebar .sb-grp > summary::-webkit-details-marker{display:none;}
-    #vpn-sidebar .sb-grp > summary::after{content:'▾';font-size:0.9rem;opacity:0.7;transition:transform .2s;}
-    #vpn-sidebar .sb-grp[open] > summary::after{transform:rotate(180deg);}
+    #vpn-sidebar .sb-grp > summary::after{content:none !important;display:none !important;}   /* groups always stay open: no arrow */
+    #vpn-sidebar .sb-grp > summary{cursor:default !important;}
+    #vpn-sidebar .sb-grp > summary:hover{background:none !important;}
     #vpn-sidebar .sb-grp > summary:hover{background:rgba(255,255,255,0.05);}
     html[data-theme="light"] #vpn-sidebar .sb-grp > summary.sb-section{color:#3d3760 !important;}
   </style>
@@ -4488,6 +4489,9 @@ document.addEventListener('keydown', function(e){
   (function(){
     var nav=document.getElementById('vpn-sidebar'); if(!nav) return;
     function sync(){ var a=nav.querySelector('.sb-item.sb-active'); var g=a&&a.closest('.sb-grp'); if(g) g.open=true; }
+    /* every group stays open: tapping a group title does nothing */
+    nav.querySelectorAll('.sb-grp > summary').forEach(function(sm){ sm.addEventListener('click', function(e){ e.preventDefault(); }); });
+    nav.querySelectorAll('.sb-grp').forEach(function(g){ g.open=true; g.addEventListener('toggle', function(){ if(!g.open) g.open=true; }); });
     function fromView(){ var v=document.querySelector('.view.active'); if(!v) return; var id=v.id.replace(/^view-/,''); var b=nav.querySelector('.sb-item[data-view="'+id+'"]'); if(b && !b.classList.contains('sb-active') && typeof setSbActive==='function') setSbActive(b); }
     new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
     sync();
@@ -17540,29 +17544,118 @@ function vpnFilterShopVault(){
     </div>
     <div class="vh-accent-line"></div>
   </div>
-  <!-- PepFitCoach: personalized training plans -->
-  <section class="pfw" data-vt-skip data-px-skip aria-labelledby="pfw-h">
-    <div class="pfw-top">
-      <img src="pepfitcoach-mark.webp?v=1" style="object-fit:contain" alt="PepFitCoach logo" width="88" height="88" loading="lazy" decoding="async">
-      <div>
-        <span class="pfw-tag">Want a plan built for you?</span>
-        <h3 id="pfw-h">PepFit<span>Coach</span></h3>
-        <p>The guides on this page are a great start. PepFitCoach turns them into <b>your own plan in about 2 minutes</b>, matched to your age, equipment and goals, with no account needed.</p>
-      </div>
+  <!-- ── HOME GYM EQUIPMENT ─────────────────────────────── -->
+  <div id="wk-gym" style="margin:0 0 1.6rem;">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:2px solid #00ff64;">
+      <span style="font-size:1.4rem;">🏠</span>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.15em;color:#00ff64;text-shadow:0 0 10px rgba(0,255,100,0.4);">Home Gym Equipment — Buy on Amazon</div>
     </div>
-    <div class="pfw-grid">
-      <div><span>🏋️</span><b>Workouts for you</b><small>Strength days built for your age and the equipment you have, from beginner to advanced.</small></div>
-      <div><span>❤️</span><b>Zone 2 cardio</b><small>Easy-pace cardio with your own heart-rate zone, for fat loss and heart health.</small></div>
-      <div><span>🥗</span><b>Nutrition &amp; vitamins</b><small>Daily protein and calorie targets plus the vitamins that matter for your goals.</small></div>
-      <div><span>💉</span><b>GLP-1 &amp; peptide safety</b><small>Keep muscle on a GLP-1, a peptide summary, and red flags to watch for.</small></div>
-      <div><span>🩸</span><b>Bloodwork list</b><small>The labs to ask your doctor for before and during your plan.</small></div>
-      <div><span>📄</span><b>8-week guides</b><small>Downloadable programs for women and men, ages 18 to 70+.</small></div>
+    <div style="border:1px solid rgba(0,255,100,0.2);border-left:4px solid #00ff64;background:rgba(0,255,100,0.04);padding:0.85rem 1.1rem;margin-bottom:1.25rem;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.95rem;color:rgba(200,255,210,0.85);line-height:1.7;">
+      For apartment living, people who hate crowds, or anyone self-conscious at the gym. Buy one at a time as budget allows — you don't need everything at once. 😊<br>
+      <span style="color:#9d00ff;">⚡ Electrolytes:</span> Only take when heavily sweating or if you barely drank water. Drink your water first.
     </div>
-    <div class="pfw-cta">
-      <a class="pri" href="https://pepfitcoach.com/" target="_blank" rel="noopener">Get your free plan →</a>
-      <a href="https://pepfitcoach.com/guides/" target="_blank" rel="noopener">Browse training guides ↗</a>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0.85rem;margin-bottom:1.5rem;">
+
+      <a href="https://www.amazon.com/BCAN-Rebounder-Trampoline-Foldable-Exercise/dp/B0GFWP8DHJ" target="_blank" rel="noopener"
+         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
+         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
+        <span style="font-size:1.75rem;flex-shrink:0;">🦘</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">Foldable Rebounder / Mini Trampoline</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Safe cardio · Strengthens bones &amp; joints</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Safe for 90+ year olds. ⚠ Herniated disc — bounce gently, no hard heel landings.</div>
+          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Amazon ↗</div>
+        </div>
+      </a>
+
+      <a href="https://www.amazon.com/dp/B0H45X9PQX" target="_blank" rel="noopener"
+         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
+         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
+        <span style="font-size:1.75rem;flex-shrink:0;">🚶</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">Foldable Walking Pad with Incline</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Slides under your bed · Incline setting</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Perfect for apartment living. Walk while working from home.</div>
+          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Amazon ↗</div>
+        </div>
+      </a>
+
+      <a href="https://www.amazon.com/gp/aw/d/B0FPRPCZDN/" target="_blank" rel="noopener"
+         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
+         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
+        <span style="font-size:1.75rem;flex-shrink:0;">💪</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">Adjustable Dumbbell Set</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Multiple weights in one · Space efficient</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Replaces a full rack of dumbbells. Ideal for small spaces.</div>
+          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Amazon ↗</div>
+        </div>
+      </a>
+
+      <a href="https://www.amazon.com/dp/B07XTPLSPW" target="_blank" rel="noopener"
+         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
+         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
+        <span style="font-size:1.75rem;flex-shrink:0;">🛋️</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">5-in-1 Adjustable Foldable Bench</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Incline · Flat · Decline · Folded · Utility</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Folds flat, stores under the bed. Great with adjustable dumbbells.</div>
+          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Amazon ↗</div>
+        </div>
+      </a>
+
+      <a href="https://www.amazon.com/s?k=vibration+plate" target="_blank" rel="noopener"
+         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
+         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
+        <span style="font-size:1.75rem;flex-shrink:0;">📳</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">Vibration Plate</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Whole body vibration · Lymphatic support</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Low impact. Use while standing, stretching, or light exercises.</div>
+          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Shop vibration plates on Amazon ↗</div>
+        </div>
+      </a>
+
+      <a href="https://www.amazon.com/TREVITM-Everyday-Sugar-Free-Electrolytes/dp/B0GVG7M8SW" target="_blank" rel="noopener"
+         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(255,230,0,0.35);border-left:4px solid #9d00ff;text-decoration:none;transition:box-shadow 0.2s;"
+         onmouseover="this.style.boxShadow='0 0 16px rgba(255,230,0,0.2)'" onmouseout="this.style.boxShadow='none'">
+        <span style="font-size:1.75rem;flex-shrink:0;">💧</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#9d00ff;">TREVIT Sugar-Free Electrolytes</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Zero sugar · Daily hydration support</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,240,170,0.75);margin-top:0.2rem;">⚠ Only use when heavily sweating. Drink your water first.</div>
+          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(255,230,0,0.6);">Amazon ↗</div>
+        </div>
+      </a>
+
+      <a href="https://www.amazon.com/s?k=liquid+iv+hydration+multiplier" target="_blank" rel="noopener"
+         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(255,230,0,0.35);border-left:4px solid #9d00ff;text-decoration:none;transition:box-shadow 0.2s;"
+         onmouseover="this.style.boxShadow='0 0 16px rgba(255,230,0,0.2)'" onmouseout="this.style.boxShadow='none'">
+        <span style="font-size:1.75rem;flex-shrink:0;">🥤</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#9d00ff;">Liquid I.V. Hydration Multiplier</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Electrolyte drink mix · Many flavors</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,240,170,0.75);margin-top:0.2rem;">⚠ Has some sugar in the original version; sugar-free versions exist. Same rule: only when you sweat a lot or are short on water.</div>
+          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(255,230,0,0.6);">Search on Amazon ↗</div>
+        </div>
+      </a>
+
+      <a href="https://www.amazon.com/s?k=dr+berg+electrolytes" target="_blank" rel="noopener"
+         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(255,230,0,0.35);border-left:4px solid #9d00ff;text-decoration:none;transition:box-shadow 0.2s;"
+         onmouseover="this.style.boxShadow='0 0 16px rgba(255,230,0,0.2)'" onmouseout="this.style.boxShadow='none'">
+        <span style="font-size:1.75rem;flex-shrink:0;">⚡</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#9d00ff;">Dr. Berg Electrolytes</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Sugar-free · High potassium</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,240,170,0.75);margin-top:0.2rem;">⚠ Only when you sweat a lot or are short on water. Drink your water first; check with your doctor if you have kidney problems or take blood pressure medicine.</div>
+          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(255,230,0,0.6);">Search on Amazon ↗</div>
+        </div>
+      </a>
+
     </div>
-  </section>
+
+  </div>
   <style>
     .pfw{margin:0 0 1.4rem;padding:20px;border-radius:20px;background:radial-gradient(520px 260px at 0% 0%,rgba(43,200,255,0.18),transparent 60%),radial-gradient(420px 240px at 100% 100%,rgba(41,121,255,0.16),transparent 60%),#07121f;border:1px solid rgba(43,200,255,0.35);box-shadow:0 18px 44px -24px rgba(41,182,255,0.8);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:#eaf6ff;}
     .pfw-top{display:flex;gap:16px;align-items:center;}
@@ -17837,118 +17930,29 @@ function vpnFilterShopVault(){
     </div>
   </div>
 
-  <!-- ── HOME GYM EQUIPMENT ─────────────────────────────── -->
-  <div style="margin-top:2rem;">
-    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:2px solid #00ff64;">
-      <span style="font-size:1.4rem;">🏠</span>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.15em;color:#00ff64;text-shadow:0 0 10px rgba(0,255,100,0.4);">Home Gym Equipment — Buy on Amazon</div>
+  <!-- PepFitCoach: bottom of the page, for people who need a plan -->
+  <section class="pfw" style="margin-top:2rem;" data-vt-skip data-px-skip aria-labelledby="pfw-h">
+    <div class="pfw-top">
+      <img src="pepfitcoach-mark.webp?v=1" style="object-fit:contain" alt="PepFitCoach logo" width="88" height="88" loading="lazy" decoding="async">
+      <div>
+        <span class="pfw-tag">Don't know which workouts to do? Use this</span>
+        <h3 id="pfw-h">PepFit<span>Coach</span></h3>
+        <p>The guides on this page are a great start. PepFitCoach turns them into <b>your own plan in about 2 minutes</b>, matched to your age, equipment and goals, with no account needed.</p>
+      </div>
     </div>
-    <div style="border:1px solid rgba(0,255,100,0.2);border-left:4px solid #00ff64;background:rgba(0,255,100,0.04);padding:0.85rem 1.1rem;margin-bottom:1.25rem;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.95rem;color:rgba(200,255,210,0.85);line-height:1.7;">
-      For apartment living, people who hate crowds, or anyone self-conscious at the gym. Buy one at a time as budget allows — you don't need everything at once. 😊<br>
-      <span style="color:#9d00ff;">⚡ Electrolytes:</span> Only take when heavily sweating or if you barely drank water. Drink your water first.
+    <div class="pfw-grid">
+      <div><span>🏋️</span><b>Workouts for you</b><small>Strength days built for your age and the equipment you have, from beginner to advanced.</small></div>
+      <div><span>❤️</span><b>Zone 2 cardio</b><small>Easy-pace cardio with your own heart-rate zone, for fat loss and heart health.</small></div>
+      <div><span>🥗</span><b>Nutrition &amp; vitamins</b><small>Daily protein and calorie targets plus the vitamins that matter for your goals.</small></div>
+      <div><span>💉</span><b>GLP-1 &amp; peptide safety</b><small>Keep muscle on a GLP-1, a peptide summary, and red flags to watch for.</small></div>
+      <div><span>🩸</span><b>Bloodwork list</b><small>The labs to ask your doctor for before and during your plan.</small></div>
+      <div><span>📄</span><b>8-week guides</b><small>Downloadable programs for women and men, ages 18 to 70+.</small></div>
     </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0.85rem;margin-bottom:1.5rem;">
-
-      <a href="https://www.amazon.com/BCAN-Rebounder-Trampoline-Foldable-Exercise/dp/B0GFWP8DHJ" target="_blank" rel="noopener"
-         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
-         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:1.75rem;flex-shrink:0;">🦘</span>
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">Foldable Rebounder / Mini Trampoline</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Safe cardio · Strengthens bones &amp; joints</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Safe for 90+ year olds. ⚠ Herniated disc — bounce gently, no hard heel landings.</div>
-          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Amazon ↗</div>
-        </div>
-      </a>
-
-      <a href="https://www.amazon.com/dp/B0H45X9PQX" target="_blank" rel="noopener"
-         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
-         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:1.75rem;flex-shrink:0;">🚶</span>
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">Foldable Walking Pad with Incline</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Slides under your bed · Incline setting</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Perfect for apartment living. Walk while working from home.</div>
-          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Amazon ↗</div>
-        </div>
-      </a>
-
-      <a href="https://www.amazon.com/gp/aw/d/B0FPRPCZDN/" target="_blank" rel="noopener"
-         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
-         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:1.75rem;flex-shrink:0;">💪</span>
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">Adjustable Dumbbell Set</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Multiple weights in one · Space efficient</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Replaces a full rack of dumbbells. Ideal for small spaces.</div>
-          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Amazon ↗</div>
-        </div>
-      </a>
-
-      <a href="https://www.amazon.com/dp/B07XTPLSPW" target="_blank" rel="noopener"
-         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
-         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:1.75rem;flex-shrink:0;">🛋️</span>
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">5-in-1 Adjustable Foldable Bench</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Incline · Flat · Decline · Folded · Utility</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Folds flat, stores under the bed. Great with adjustable dumbbells.</div>
-          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Amazon ↗</div>
-        </div>
-      </a>
-
-      <a href="https://www.amazon.com/s?k=vibration+plate" target="_blank" rel="noopener"
-         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(0,255,100,0.35);border-left:4px solid #00ff64;text-decoration:none;transition:box-shadow 0.2s;"
-         onmouseover="this.style.boxShadow='0 0 16px rgba(0,255,100,0.25)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:1.75rem;flex-shrink:0;">📳</span>
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#00ff64;">Vibration Plate</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Whole body vibration · Lymphatic support</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,255,210,0.75);margin-top:0.2rem;">Low impact. Use while standing, stretching, or light exercises.</div>
-          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(0,255,100,0.6);">Shop vibration plates on Amazon ↗</div>
-        </div>
-      </a>
-
-      <a href="https://www.amazon.com/TREVITM-Everyday-Sugar-Free-Electrolytes/dp/B0GVG7M8SW" target="_blank" rel="noopener"
-         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(255,230,0,0.35);border-left:4px solid #9d00ff;text-decoration:none;transition:box-shadow 0.2s;"
-         onmouseover="this.style.boxShadow='0 0 16px rgba(255,230,0,0.2)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:1.75rem;flex-shrink:0;">💧</span>
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#9d00ff;">TREVIT Sugar-Free Electrolytes</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Zero sugar · Daily hydration support</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,240,170,0.75);margin-top:0.2rem;">⚠ Only use when heavily sweating. Drink your water first.</div>
-          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(255,230,0,0.6);">Amazon ↗</div>
-        </div>
-      </a>
-
-      <a href="https://www.amazon.com/s?k=liquid+iv+hydration+multiplier" target="_blank" rel="noopener"
-         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(255,230,0,0.35);border-left:4px solid #9d00ff;text-decoration:none;transition:box-shadow 0.2s;"
-         onmouseover="this.style.boxShadow='0 0 16px rgba(255,230,0,0.2)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:1.75rem;flex-shrink:0;">🥤</span>
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#9d00ff;">Liquid I.V. Hydration Multiplier</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Electrolyte drink mix · Many flavors</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,240,170,0.75);margin-top:0.2rem;">⚠ Has some sugar in the original version; sugar-free versions exist. Same rule: only when you sweat a lot or are short on water.</div>
-          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(255,230,0,0.6);">Search on Amazon ↗</div>
-        </div>
-      </a>
-
-      <a href="https://www.amazon.com/s?k=dr+berg+electrolytes" target="_blank" rel="noopener"
-         style="display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:#020d07;border:2px solid rgba(255,230,0,0.35);border-left:4px solid #9d00ff;text-decoration:none;transition:box-shadow 0.2s;"
-         onmouseover="this.style.boxShadow='0 0 16px rgba(255,230,0,0.2)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:1.75rem;flex-shrink:0;">⚡</span>
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#9d00ff;">Dr. Berg Electrolytes</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.1rem;">Sugar-free · High potassium</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,240,170,0.75);margin-top:0.2rem;">⚠ Only when you sweat a lot or are short on water. Drink your water first; check with your doctor if you have kidney problems or take blood pressure medicine.</div>
-          <div style="margin-top:0.5rem;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.12em;color:rgba(255,230,0,0.6);">Search on Amazon ↗</div>
-        </div>
-      </a>
-
+    <div class="pfw-cta">
+      <a class="pri" href="https://pepfitcoach.com/" target="_blank" rel="noopener">Get your free plan →</a>
+      <a href="https://pepfitcoach.com/guides/" target="_blank" rel="noopener">Browse training guides ↗</a>
     </div>
-
-  </div>
+  </section>
 
 
 </div>
@@ -36925,7 +36929,7 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
   /* ── Dropdowns for every tall section ── */
   /* px-warn = safety / "not medical advice" notices: always stay visible */
   var DD_SKIP = /(^|\s)(view-hero|vsn|vdd-head|mr-hero|sup-grid|pfw|sp-sticky|vv-app|cs-action-bar|vpn-search-wrap|qg-filter-bar|qg-search|study-|eli5|px-warn)/;
-  var DD_SKIP_ID = { 'calc-duo':1, 'calc-klowglow':1 };
+  var DD_SKIP_ID = { 'calc-duo':1, 'calc-klowglow':1, 'wk-gym':1 };
   var HEAD_SEL = 'h2,h3,.section-header,.vx-head,.px-head,.wi-h,.rq-h,[class*="title"],[class*="-h "],[class$="-h"]';
   function cleanTitle(s){ return (s || '').replace(/\s+/g,' ').replace(/[▼▲⧉]/g,'').trim(); }
   /* Biggest short, block-level piece of text near the top of an element (its visual title) */
