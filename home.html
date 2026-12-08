@@ -9097,7 +9097,7 @@ window.vpnBadgeGo = function(view, id){
         })();
         </script>
       </div>
-      <div class="badge vh2-round"><img src="ruivpndata-logo-round.webp?v=3" alt="RUIVPNDATA: Research · Unfiltered Information · Verify · Proof · Notate · Data" width="1254" height="1254" fetchpriority="high"><div class="bg-hots" data-vt-skip data-px-skip><button type="button" class="bg-hot" style="left:45%;top:68%;width:8.2%;height:10%;" title="Verify: how to check a COA" aria-label="Verify: how to check a COA" onclick="vpnBadgeGo('graymarket','gx-steps')"></button><button type="button" class="bg-hot" style="left:57%;top:68%;width:7.8%;height:10%;" title="Proof: how to spot a fake COA" aria-label="Proof: how to spot a fake COA" onclick="vpnBadgeGo('graymarket','gm-fake-coa')"></button><button type="button" class="bg-hot" style="left:67.6%;top:68%;width:8.8%;height:10%;" title="Notate: latest news" aria-label="Notate: latest news" onclick="location.href='latest-news.html'"></button><button type="button" class="bg-hot" style="left:78.8%;top:68%;width:7.2%;height:10%;" title="Data: research studies" aria-label="Data: research studies" onclick="vpnBadgeGo('studies')"></button></div></div>
+      <div class="badge vh2-round"><span class="vh2-crop"><img src="ruivpndata-logo-round.webp?v=3" alt="RUIVPNDATA: Research · Unfiltered Information · Verify · Proof · Notate · Data" width="1254" height="1254" fetchpriority="high"></span><div class="bg-hots" data-vt-skip data-px-skip><button type="button" class="bg-hot" style="left:45%;top:68%;width:8.2%;height:10%;" title="Verify: how to check a COA" aria-label="Verify: how to check a COA" onclick="vpnBadgeGo('graymarket','gx-steps')"></button><button type="button" class="bg-hot" style="left:57%;top:68%;width:7.8%;height:10%;" title="Proof: how to spot a fake COA" aria-label="Proof: how to spot a fake COA" onclick="vpnBadgeGo('graymarket','gm-fake-coa')"></button><button type="button" class="bg-hot" style="left:67.6%;top:68%;width:8.8%;height:10%;" title="Notate: latest news" aria-label="Notate: latest news" onclick="location.href='latest-news.html'"></button><button type="button" class="bg-hot" style="left:78.8%;top:68%;width:7.2%;height:10%;" title="Data: research studies" aria-label="Data: research studies" onclick="vpnBadgeGo('studies')"></button></div></div>
     </div>
   </section>
 <style id="vh2-roundlogo">
@@ -9113,6 +9113,11 @@ window.vpnBadgeGo = function(view, id){
   html body section#vh2-hero .badge.vh2-round img{position:relative !important;z-index:1;display:block !important;width:100% !important;height:100% !important;aspect-ratio:1 !important;
     border-radius:50% !important;object-fit:cover !important;mix-blend-mode:normal !important;background:#05030a !important;filter:none !important;box-shadow:none !important;animation:none !important;}
   html body section#vh2-hero .badge.vh2-round .bg-hots{position:absolute !important;inset:0 !important;border-radius:50% !important;z-index:2;}
+  /* trim the dark edge the picture has outside its neon ring, so the glow sits right on the ring */
+  html body section#vh2-hero .badge.vh2-round .vh2-crop{position:relative;z-index:1;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#05030a;}
+  html body section#vh2-hero .badge.vh2-round .vh2-crop img{transform:scale(1.035) !important;}
+  html body section#vh2-hero .badge.vh2-round::before{inset:-2px !important;filter:blur(4px) saturate(1.3) !important;opacity:1 !important;}
+  html body section#vh2-hero .badge.vh2-round::after{inset:-16px !important;filter:blur(30px) saturate(1.4) !important;opacity:0.85 !important;}
   @media (max-width:900px){ html body section#vh2-hero .badge.vh2-round{width:min(270px,72vw) !important;margin:12px auto 16px !important;} }
   @media (min-width:901px){ html body section#vh2-hero .badge.vh2-round{justify-self:center !important;width:min(520px,100%) !important;} }
   @media (prefers-reduced-motion:reduce){ html body section#vh2-hero .badge.vh2-round::before,html body section#vh2-hero .badge.vh2-round::after{animation:none !important;} }
