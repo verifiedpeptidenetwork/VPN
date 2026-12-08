@@ -76,14 +76,20 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  /* The browser window does the scrolling (not the body), so iPhone's tap-the-top-to-scroll-up,
+     the shrinking address bar and every "back to top" button work. clip hides sideways overflow
+     without turning the page into its own scroll box. */
   html, body {
     width: 100%;
-    height: 100%;
     min-height: 100vh;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    overflow-x: clip;
   }
+  @supports (overflow-x: clip) { html, body { overflow-x: clip !important; } }
+  /* phone menu open: freeze the page behind it */
+  html:has(body.drawer-locked) { overflow: hidden !important; }
 
   ::selection { background: rgba(0,245,255,0.35); color: #fff; text-shadow: 0 0 8px rgba(0,245,255,0.8); }
   ::-moz-selection { background: rgba(0,245,255,0.35); color: #fff; text-shadow: 0 0 8px rgba(0,245,255,0.8); }
@@ -33494,6 +33500,7 @@ try { localStorage.removeItem('vpn-theme'); } catch(e) {} /* retire the old inve
 <div class="vpn-up" id="vpn-up-tools" role="menu" aria-label="Tools" hidden>
   <div class="vpn-up-h"><b>Tools</b><small>Free · opens in a new tab</small></div>
   <div class="vpn-up-list">
+    <a class="vpn-up-row" role="menuitem" href="peptide-suggestion.html"><span class="vpn-up-ico" style="--c:#bf5af2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M8 10.5h5M10.5 8v5"/></svg></span><span class="vpn-up-t"><b>PepMatchMe</b><small>Find peptides researched for your goals</small></span><span class="vpn-up-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></a>
     <a class="vpn-up-row" role="menuitem" href="https://pepfitcoach.com" target="_blank" rel="noopener"><span class="vpn-up-ico" style="--c:#0a84ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></span><span class="vpn-up-t"><b>PepFitCoach</b><small>Workout, nutrition and peptide plan</small></span><span class="vpn-up-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></svg></span></a>
     <a class="vpn-up-row" role="menuitem" href="https://pokemedex.com" target="_blank" rel="noopener"><span class="vpn-up-ico" style="--c:#ff375f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 3 4 4"/><path d="m16.5 7.5 2.5-2.5"/><path d="M19 9.5 9 19.5a2.1 2.1 0 0 1-3 0l-1.5-1.5a2.1 2.1 0 0 1 0-3l10-10"/><path d="m9.5 10.5 4 4"/><path d="m5 19-2 2"/></svg></span><span class="vpn-up-t"><b>PokeMe-Dex</b><small>Injection and vial tracker</small></span><span class="vpn-up-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></svg></span></a>
     <a class="vpn-up-row" role="menuitem" href="https://glowklowcalc.com" target="_blank" rel="noopener"><span class="vpn-up-ico" style="--c:#bf5af2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span class="vpn-up-t"><b>GLOW / KLOW Calc</b><small>Mixing and dose calculator</small></span><span class="vpn-up-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></svg></span></a>
@@ -36554,6 +36561,7 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
     font:800 16px/1.3 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif !important;transition:border-color .15s,background .15s;scroll-margin-top:84px;}
   .vdd-head:hover{background:#14112a;border-color:rgba(255,255,255,0.18);border-left-color:var(--vdd-ac,#9a5cff);}
   .vdd-head .vdd-t{flex:1;min-width:0;}
+.vdd-head .vdd-sub{display:block;margin-top:3px;font:500 13px/1.35 'Inter',system-ui,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;opacity:0.72;}
   .vdd-head .vdd-hint{flex:0 0 auto;font:600 12.5px/1 'Inter',system-ui,sans-serif !important;color:rgba(214,220,240,0.6);}
   .vdd-head .vdd-chev{flex:0 0 auto;font-size:12px;opacity:0.8;transition:transform .2s;}
   .vdd-head[aria-expanded="true"]{margin-bottom:8px;border-bottom-left-radius:6px;border-bottom-right-radius:6px;}
@@ -36849,7 +36857,7 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
     var prev = c.previousElementSibling;
     if (prev && prev.tagName !== 'STYLE' && prev.tagName !== 'SCRIPT' && !/view-hero|vsn|vdd-head/.test(prev.className)) {
       var ph = prev.getBoundingClientRect().height;
-      if (ph > 0 && ph < 170) { var pt = biggestText(prev, 170) || cleanTitle(prev.textContent); if (pt && pt.length >= 3 && pt.length <= 80) return ph < 90 && pt === cleanTitle(prev.textContent) ? { t:pt, lbl:prev } : { t:pt + ' — details' }; }
+      if (ph > 0 && ph < 170) { var pt = biggestText(prev, 170) || cleanTitle(prev.textContent); if (pt && pt.length >= 3 && pt.length <= 80) if (ph < 90 && pt === cleanTitle(prev.textContent)) return { t:pt, lbl:prev }; /* a plain title card (no links, buttons or pictures) merges into the bar: its title becomes the bar's title and its subtitle a small line under it, so the name is not shown twice */ if (!prev.querySelector('a,button,input,select,img,video,iframe,details,table')) { var rest = cleanTitle(prev.textContent).replace(pt, '').replace(/^[\s·:—-]+/, '').trim(); return { t:pt, lbl:prev, sub: rest.length > 140 ? rest.slice(0, 137) + '…' : rest }; } return { t:pt + ' — details' }; }
     }
     /* A section that is mostly a list of videos is named by what it holds */
     var vids = c.querySelectorAll('iframe, video, a[href*="youtu"], a[href*="rumble"], [class*="vid-card"], [class*="video-card"]').length;
@@ -36892,7 +36900,7 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
       var head = document.createElement('button'); head.type = 'button'; head.className = 'vdd-head';
       if (ac) head.style.setProperty('--vdd-ac', ac);
       head.innerHTML = '<span class="vdd-t"></span><span class="vdd-hint">Tap to open</span><span class="vdd-chev" aria-hidden="true">▼</span>';
-      head.querySelector('.vdd-t').textContent = info.t;
+      head.querySelector('.vdd-t').textContent = info.t; if (info.sub) { var sm = document.createElement('small'); sm.className = 'vdd-sub'; sm.textContent = info.sub; head.querySelector('.vdd-t').appendChild(sm); }
       head.__vddBody = c;
       if (info.lbl) info.lbl.classList.add('vdd-lbl');
       c.parentNode.insertBefore(head, c);
@@ -37386,6 +37394,50 @@ html body .vh2-tools .vt-lab .vt-lab-sum{margin:2px 2px 0;font:500 12.5px/1.45 '
   }
   function tryBuild(n){ if(build()) return; if(n>0) setTimeout(function(){ tryBuild(n-1); },250); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ tryBuild(40); }); else tryBuild(40);
+})();
+</script>
+<script>
+/* Every "tap to zoom" picture on the site opens in the Back / Next viewer, together with the
+   other pictures of the same section (an Infographics bar, a gallery, a news card…). */
+(function(){
+  if(!window.vpnViewer) return;
+  var old=window.openLightbox;
+  var RE=/openLightbox\(\s*(?:this\.src|(['"])((?:\\.|(?!\1).)*)\1)\s*(?:,\s*(['"])((?:\\.|(?!\3).)*)\3)?/;
+  function abs(u){ try{ return new URL(u, location.href).href; }catch(e){ return u; } }
+  function unesc(s){ var t=document.createElement('textarea'); t.innerHTML=(s||'').replace(/\\(['"\\])/g,'$1'); return t.value; }
+  function itemOf(el){
+    var m=(el.getAttribute('onclick')||'').match(RE); if(!m) return null;
+    var src=m[2]; if(!src){ var im=el.tagName==='IMG'?el:el.querySelector('img'); src=im&&(im.getAttribute('src')||''); }
+    if(!src) return null;
+    var title=unesc(m[4]||'') || ((el.tagName==='IMG'?el:el.querySelector('img'))||{}).alt || '';
+    return {src:src, title:title, key:abs(src)};
+  }
+  function groupFor(start){
+    var view=start.closest('.view')||document.body;
+    for(var c=start.parentElement; c; c=c.parentElement){
+      var n=c.querySelectorAll('[onclick*="openLightbox"]').length;
+      if(n>=2 || c===view) return c;
+      if(c===document.body) return c;
+    }
+    return view;
+  }
+  window.openLightbox=function(src, title){
+    try{
+      var ev=window.event, el=ev&&ev.target&&ev.target.closest ? ev.target.closest('[onclick*="openLightbox"]') : null;
+      if(el){
+        var seen={}, list=[];
+        [].forEach.call(groupFor(el).querySelectorAll('[onclick*="openLightbox"]'),function(x){
+          if(x.closest('.vx-gone')) return;
+          var it=itemOf(x); if(!it||seen[it.key]) return; seen[it.key]=1; list.push(it);
+        });
+        var key=abs(src), i=-1; for(var k=0;k<list.length;k++) if(list[k].key===key){ i=k; break; }
+        if(i<0){ list.unshift({src:src,title:title||''}); i=0; }
+        if(title) list[i].title=title;
+        return vpnViewer.open(list, i);
+      }
+      return vpnViewer.open([{src:src,title:title||''}], 0);
+    }catch(e){ if(old) return old(src,title); }
+  };
 })();
 </script>
 </body>
