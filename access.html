@@ -93,9 +93,10 @@ html[data-theme="light"] .w-stats div{background:#fff;}
 .logo-ring::before,.logo-ring::after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none;
   background:conic-gradient(#ff2fa8,#c43cff,#9a5cff,#2fb4ff,#5ee0ff,#2fb4ff,#9a5cff,#c43cff,#ff2fa8);animation:ring-spin 6s linear infinite;}
 .logo-ring::before{inset:-2px;filter:blur(4px) saturate(1.3);opacity:1;}
-.logo-ring::after{inset:-12px;filter:blur(24px) saturate(1.4);opacity:0.85;}
-.logo-ring .lr-crop{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#05030a;}
-.logo-ring .lr-crop img{transform:scale(1.035);}
+.logo-ring::after{inset:-8px;filter:blur(20px) saturate(1.4);opacity:0.8;}
+/* the logo's own ring is off-centre in the image: crop to it so the glow sits right on its border */
+.logo-ring .lr-crop{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#05030a;}
+.logo-ring .lr-crop img{position:absolute;max-width:none;width:102.45%;height:102.45%;left:-0.613%;top:-0.327%;border-radius:0;object-fit:fill;transform:none;}
 .logo-ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#05030a;}
 @media(prefers-reduced-motion:reduce){.logo-ring::before,.logo-ring::after{animation:none;}}
 h1{font-size:2.4rem;font-weight:800;letter-spacing:-0.025em;line-height:1.08;}
