@@ -34679,7 +34679,7 @@ window.addEventListener('appinstalled', function(){
   if (document.readyState === 'complete') initial(); else window.addEventListener('load', initial);
 })();
 </script>
-<script src="theme-toggle.js?v=40" defer></script>
+<script src="theme-toggle.js?v=41" defer></script>
 <style id="vpn-layout-fix">
 /* ═══ LAYOUT FIX — one content column beside the sidebar, centered on wide screens ═══
    Earlier rules capped .view.active at 1200px and added the 272px sidebar offset twice for
@@ -35309,56 +35309,94 @@ window.addEventListener('appinstalled', function(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(fill,400); }); else setTimeout(fill,400);
 })();
 </script>
-<!-- ══ SETTINGS GEAR: one button instead of five floating ones (music, text size, theme, back-to-top, Glowrilla hub) ══ -->
-<style>
+<!-- ══ SETTINGS GEAR: one button instead of five floating ones; grouped menu (Display · This page · Glowrilla hub) ══ -->
+<style id="vpn-gear-style">
   #vpn-back-top,#vpn-mp-fab,#gw-fab-home,#vt-toggle-btn,#vt-text-ctrl{display:none !important;}
   #vpn-gear{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9995;width:54px;height:54px;border-radius:50%;border:2px solid rgba(63,243,255,0.7);background:radial-gradient(circle at 35% 30%,#1d1440,#07031a);color:#fff;font-size:1.6rem;cursor:pointer;box-shadow:0 0 18px rgba(63,243,255,0.45);transition:transform .2s;}
   #vpn-gear[aria-expanded="true"]{transform:rotate(90deg);}
-  #vpn-gear-panel{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:9995;width:min(290px,calc(100vw - 32px));max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;padding:0.7rem;border-radius:16px;background:rgba(10,6,28,0.97);border:1px solid rgba(63,243,255,0.5);box-shadow:0 18px 40px -16px rgba(0,0,0,0.8);font-family:'Rajdhani',sans-serif;}
+  #vpn-gear-panel{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:9995;width:min(330px,calc(100vw - 24px));max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;
+    padding:14px;border-radius:18px;background:#0d0a1c !important;border:1px solid rgba(140,120,255,0.35);box-shadow:0 24px 60px -18px rgba(0,0,0,0.9),0 0 0 1px rgba(0,0,0,0.4);font-family:'Inter',system-ui,sans-serif;color:#eef0fb;box-sizing:border-box;}
   #vpn-gear-panel[hidden]{display:none;}
-  #vpn-gear-panel .gt{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.14em;color:#3ff3ff;margin:0.1rem 0.2rem 0.5rem;}
-  #vpn-gear-panel .gr{display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;}
-  #vpn-gear-panel button,#vpn-gear-panel a{display:flex;align-items:center;justify-content:center;gap:0.35rem;padding:0.6rem 0.4rem;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.05);color:#fff;font:700 0.95rem 'Rajdhani',sans-serif;text-decoration:none;cursor:pointer;}
-  #vpn-gear-panel button:hover,#vpn-gear-panel a:hover{border-color:#3ff3ff;background:rgba(63,243,255,0.1);}
-  #vpn-gear-panel .full{grid-column:1/-1;}
-  #vpn-gear-panel .gs{margin:0.7rem 0.2rem 0.35rem;font-size:0.78rem;letter-spacing:0.12em;color:rgba(220,215,240,0.6);text-transform:uppercase;}
-  @media(max-width:900px){ #vpn-gear{bottom:calc(76px + env(safe-area-inset-bottom,0px));right:10px;width:42px;height:42px;font-size:20px;} #vpn-gear-panel{bottom:calc(140px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);} }
-  @media(max-height:480px){ #vpn-gear-panel .gr{grid-template-columns:1fr 1fr 1fr;} #vpn-gear-panel .full{grid-column:auto;} #vpn-gear-panel button,#vpn-gear-panel a{padding:0.45rem 0.3rem;font-size:0.88rem;} }
+  #vpn-gear-panel *{box-sizing:border-box;}
+  #vpn-gear-panel .gh{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px;}
+  #vpn-gear-panel .gt{font:800 17px/1 'Inter',system-ui,sans-serif !important;letter-spacing:-0.01em;color:#fff;margin:0;}
+  #vpn-gear-panel .gx{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);color:#cfd3ea;font:700 14px/1 'Inter',sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;}
+  #vpn-gear-panel .gs{margin:14px 4px 6px;font:700 11px/1 'Inter',system-ui,sans-serif !important;letter-spacing:0.12em;text-transform:uppercase;color:rgba(205,200,235,0.55);}
+  #vpn-gear-panel .gcard{border-radius:14px;background:#15112a;border:1px solid rgba(255,255,255,0.07);overflow:hidden;}
+  #vpn-gear-panel .grow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:8px 12px;margin:0;border:0;border-radius:0;background:none;color:#eef0fb;font:600 15px/1.2 'Inter',system-ui,sans-serif !important;text-align:left;text-decoration:none;cursor:default;}
+  #vpn-gear-panel .grow + .grow{border-top:1px solid rgba(255,255,255,0.07);}
+  #vpn-gear-panel .glink{cursor:pointer;}
+  #vpn-gear-panel .glink:hover{background:rgba(255,255,255,0.04);}
+  #vpn-gear-panel .gl{display:flex;align-items:center;gap:10px;min-width:0;line-height:1.25;}
+  #vpn-gear-panel .gi{width:28px;height:28px;flex-shrink:0;border-radius:8px;display:grid;place-items:center;font-size:15px;background:rgba(140,120,255,0.16);}
+  #vpn-gear-panel .gch{color:rgba(205,200,235,0.45);font-size:18px;line-height:1;}
+  #vpn-gear-panel .gseg{display:flex;padding:3px;border-radius:10px;background:#0b0918;border:1px solid rgba(255,255,255,0.08);}
+  #vpn-gear-panel .gseg button{border:0;background:none;color:rgba(220,220,240,0.7);padding:7px 12px;border-radius:7px;font:700 13px/1 'Inter',sans-serif;cursor:pointer;}
+  #vpn-gear-panel .gseg button.on{background:linear-gradient(135deg,#ff2fa8,#9a5cff);color:#fff;}
+  #vpn-gear-panel .gstep{display:flex;align-items:center;gap:4px;}
+  #vpn-gear-panel .gstep button{width:36px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:#0b0918;color:#fff;font:800 13px/1 'Inter',sans-serif;cursor:pointer;padding:0;}
+  #vpn-gear-panel .gstep button:disabled{opacity:0.35;cursor:default;}
+  #vpn-gear-panel #vpn-gear-pct{min-width:44px;text-align:center;font:700 13px/1 'Inter',sans-serif;color:#cfd3ea;}
+  #vpn-gear-panel .vpn-lang-select{max-width:150px;padding:7px 28px 7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:#0b0918 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23cfd3ea' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;-webkit-appearance:none;appearance:none;color:#fff;font:700 13px/1.2 'Inter',sans-serif;cursor:pointer;}
+  #vpn-gear-panel .vpn-lang-select option{background:#0d0a1c;color:#fff;}
+  #vpn-gear-panel .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  #vpn-gear-panel .gr a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:8px 4px;border-radius:12px;border:1px solid rgba(255,255,255,0.07);background:#15112a;color:#eef0fb;font:600 12px/1.2 'Inter',sans-serif !important;text-align:center;text-decoration:none;}
+  #vpn-gear-panel .gr a:hover{border-color:rgba(140,120,255,0.5);}
+  #vpn-gear-panel .gnote{margin:12px 4px 0;font:500 11.5px/1.4 'Inter',sans-serif !important;color:rgba(205,200,235,0.5);}
+  @media(max-width:900px){ #vpn-gear{bottom:calc(76px + env(safe-area-inset-bottom,0px));right:10px;width:42px;height:42px;font-size:20px;} #vpn-gear-panel{right:12px;bottom:calc(128px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);} }
   html[data-theme="light"] #vpn-gear{background:#fff;color:#14102a;border-color:rgba(11,110,122,0.6);}
-  html[data-theme="light"] #vpn-gear-panel{background:#fffdf8;border-color:rgba(11,110,122,0.4);}
-  html[data-theme="light"] #vpn-gear-panel button,html[data-theme="light"] #vpn-gear-panel a{color:#14102a;border-color:rgba(20,16,42,0.2);background:#fff;}
-  html[data-theme="light"] #vpn-gear-panel .gt{color:#0b6e7a;}
+  html[data-theme="light"] #vpn-gear-panel{background:#fbfaff !important;border-color:rgba(30,20,70,0.14);color:#14112a;box-shadow:0 24px 60px -20px rgba(30,20,70,0.35);}
+  html[data-theme="light"] #vpn-gear-panel .gt,html[data-theme="light"] #vpn-gear-panel .grow,html[data-theme="light"] #vpn-gear-panel .gr a{color:#14112a;}
+  html[data-theme="light"] #vpn-gear-panel .gs,html[data-theme="light"] #vpn-gear-panel .gnote{color:#6b6688;}
+  html[data-theme="light"] #vpn-gear-panel .gcard,html[data-theme="light"] #vpn-gear-panel .gr a{background:#fff;border-color:rgba(30,20,70,0.1);}
+  html[data-theme="light"] #vpn-gear-panel .grow + .grow{border-top-color:rgba(30,20,70,0.08);}
+  html[data-theme="light"] #vpn-gear-panel .gseg,html[data-theme="light"] #vpn-gear-panel .gstep button,html[data-theme="light"] #vpn-gear-panel .vpn-lang-select,html[data-theme="light"] #vpn-gear-panel .gx{background-color:#f1eef9;border-color:rgba(30,20,70,0.12);color:#14112a;}
+  html[data-theme="light"] #vpn-gear-panel .gseg button{color:#4a4566;}
+  html[data-theme="light"] #vpn-gear-panel .gseg button.on{color:#fff;}
+  html[data-theme="light"] #vpn-gear-panel #vpn-gear-pct{color:#4a4566;}
+  html[data-theme="light"] #vpn-gear-panel .vpn-lang-select option{background:#fff;color:#14112a;}
 </style>
 <button id="vpn-gear" type="button" aria-label="Settings" aria-expanded="false" aria-controls="vpn-gear-panel">⚙️</button>
-<div id="vpn-gear-panel" role="menu" hidden>
-  <div class="gt">⚙️ SETTINGS</div>
-  <div class="gr">
-    <button type="button" data-g="theme" class="full">🌗 <span id="vpn-gear-theme">Light mode</span></button>
-    <button type="button" data-g="aplus">A+ Bigger text</button>
-    <button type="button" data-g="aminus">A− Smaller text</button>
-    <button type="button" data-g="music" class="full">🎵 Music player</button>
-    <button type="button" data-g="top" class="full">↑ Back to top</button>
+<div id="vpn-gear-panel" role="dialog" aria-label="Settings" data-vt-skip hidden>
+  <div class="gh"><div class="gt">Settings</div><button type="button" class="gx" data-g="close" aria-label="Close settings">✕</button></div>
+  <div class="gs">Display</div>
+  <div class="gcard">
+    <div class="grow"><span class="gl"><span class="gi">🌗</span>Theme</span><span class="gseg" role="group" aria-label="Theme"><button type="button" data-g="dark" id="vpn-gear-dark">Dark</button><button type="button" data-g="light" id="vpn-gear-light">Light</button></span></div>
+    <div class="grow"><span class="gl"><span class="gi">🔠</span>Text size</span><span class="gstep"><button type="button" data-g="aminus" id="vpn-gear-aminus" aria-label="Smaller text">A−</button><span id="vpn-gear-pct">100%</span><button type="button" data-g="aplus" id="vpn-gear-aplus" aria-label="Bigger text">A+</button></span></div>
+    <label class="grow"><span class="gl"><span class="gi">🌐</span>Language</span><span id="vpn-gear-lang"></span></label>
+  </div>
+  <div class="gs">This page</div>
+  <div class="gcard" id="vpn-gear-page">
+    <button type="button" class="grow glink" data-g="top"><span class="gl"><span class="gi">↑</span>Back to top</span><span class="gch">›</span></button>
+    <button type="button" class="grow glink" data-g="music"><span class="gl"><span class="gi">🎵</span>Music player</span><span class="gch">›</span></button>
   </div>
   <div class="gs">🦍 Glowrilla hub</div>
   <div class="gr" id="vpn-gear-hub"></div>
+  <p class="gnote">Languages are machine translated by Google. Doses and warnings can come out wrong, so check the English before acting on them.</p>
 </div>
 <script>
 (function(){
   var gear=document.getElementById('vpn-gear'), panel=document.getElementById('vpn-gear-panel');
-  function open(o){ panel.hidden=!o; gear.setAttribute('aria-expanded',o?'true':'false'); if(o) syncTheme(); }
-  function syncTheme(){ var l=document.documentElement.getAttribute('data-theme')==='light'; document.getElementById('vpn-gear-theme').textContent=l?'Dark mode':'Light mode'; }
+  var STEPS=[0.9,1,1.1,1.25,1.4,1.6];
+  function open(o){ panel.hidden=!o; gear.setAttribute('aria-expanded',o?'true':'false'); if(o){ syncTheme(); syncText(); syncLang(); } }
+  function syncTheme(){ var l=document.documentElement.getAttribute('data-theme')==='light'; document.getElementById('vpn-gear-light').classList.toggle('on',l); document.getElementById('vpn-gear-dark').classList.toggle('on',!l); }
+  function syncText(){ var v=1; try{ v=parseFloat(localStorage.getItem('vpn_text_scale'))||1; }catch(e){} var i=STEPS.indexOf(v); if(i<0) i=1;
+    document.getElementById('vpn-gear-pct').textContent=Math.round(STEPS[i]*100)+'%';
+    document.getElementById('vpn-gear-aminus').disabled=i===0; document.getElementById('vpn-gear-aplus').disabled=i===STEPS.length-1; }
+  function syncLang(){ var box=document.getElementById('vpn-gear-lang'); if(box && !box.firstChild && window.vpnLangSelect) box.appendChild(window.vpnLangSelect()); }
   gear.addEventListener('click',function(e){ e.stopPropagation(); open(panel.hidden); });
   // close on an outside tap — but ignore the hidden originals we click on the user's behalf
   document.addEventListener('click',function(e){ if(!panel.hidden && !panel.contains(e.target) && e.target!==gear && !(e.target.closest && e.target.closest('#vt-text-ctrl,#vpn-mp-fab'))) open(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !panel.hidden){ open(false); gear.focus(); } });
-  function textBtn(plus){ var c=document.getElementById('vt-text-ctrl'); if(!c) return; var bs=c.querySelectorAll('button'); var b=[].filter.call(bs,function(x){ return /\+/.test(x.textContent)===plus; })[0]||bs[plus?0:1]; if(b) b.click(); }
+  function textBtn(plus){ var c=document.getElementById('vt-text-ctrl'); if(!c) return; var bs=c.querySelectorAll('button'); var b=[].filter.call(bs,function(x){ return /\+/.test(x.textContent)===plus; })[0]||bs[plus?0:1]; if(b) b.click(); setTimeout(syncText,20); }
   panel.addEventListener('click',function(e){
     var b=e.target.closest('[data-g]'); if(!b) return; var g=b.getAttribute('data-g');
-    if(g==='theme'){ if(window.vpnThemeToggle) window.vpnThemeToggle(); setTimeout(syncTheme,50); return; }
+    if(g==='close'){ open(false); return; }
+    if(g==='dark'||g==='light'){ var l=document.documentElement.getAttribute('data-theme')==='light'; if((g==='light')!==l && window.vpnThemeToggle) window.vpnThemeToggle(); setTimeout(syncTheme,50); return; }
     if(g==='aplus') return textBtn(true);
     if(g==='aminus') return textBtn(false);
     if(g==='music'){ if(window.vpnMPOpen) window.vpnMPOpen(); open(false); return; }
-    if(g==='top'){ window.scrollTo({top:0,behavior:'smooth'}); open(false); }
+    if(g==='top'){ if(window.vpnScrollTop) window.vpnScrollTop(); else window.scrollTo({top:0,behavior:'smooth'}); open(false); }
   });
   function fillHub(){ var src=document.getElementById('gw-menu-home'), dst=document.getElementById('vpn-gear-hub'); if(!src||!dst||dst.children.length) return;
     [].forEach.call(src.querySelectorAll('a'),function(a){ if(!/Peptide Index|Peptide Match|PokeMe/i.test(a.textContent)) return; var c=a.cloneNode(true); c.addEventListener('click',function(){ open(false); }); dst.appendChild(c); }); }
@@ -36030,7 +36068,7 @@ window.addEventListener('appinstalled', function(){
   document.addEventListener('toggle',function(){ clearTimeout(update.t); update.t=setTimeout(update,80); },true);
   document.addEventListener('click',function(){ clearTimeout(update.t); update.t=setTimeout(update,120); },true);
   // gear menu item
-  function addGear(){ var gr=document.querySelector('#vpn-gear-panel .gr'); if(!gr||document.getElementById('vpn-gear-closeall')) return; var b=document.createElement('button'); b.type='button'; b.id='vpn-gear-closeall'; b.className='full'; b.textContent='📕 Close all open cards'; b.onclick=function(){ closeAll(); }; gr.insertBefore(b,gr.firstChild); }
+  function addGear(){ var gr=document.getElementById('vpn-gear-page'); if(!gr||document.getElementById('vpn-gear-closeall')) return; var b=document.createElement('button'); b.type='button'; b.id='vpn-gear-closeall'; b.className='grow glink'; b.innerHTML='<span class="gl"><span class="gi">📕</span>Close all open cards</span><span class="gch">›</span>'; b.onclick=function(){ closeAll(); }; gr.appendChild(b); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ addGear(); update(); }); else { addGear(); update(); }
 })();
 </script>

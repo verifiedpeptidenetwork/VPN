@@ -960,3 +960,128 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* ── LANGUAGE (Google Translate) ─────────────────────────────────────────
+   Nothing is sent to Google until someone picks a language. The choice is kept in
+   Google's own "googtrans" cookie, so every page opens already translated; "English"
+   clears it. While translated, a small bar warns that dose and warning wording can be
+   wrong and offers a one-tap way back to English.
+   API: window.vpnLangList, window.vpnLangCurrent(), window.vpnSetLang(code),
+        window.vpnLangSelect() → a ready-made <select>. */
+(function(){
+  var LANGS = [['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['it','Italiano'],
+    ['pl','Polski'],['ru','Русский'],['tr','Türkçe'],['ar','العربية'],['hi','हिन्दी'],['vi','Tiếng Việt'],['tl','Filipino'],
+    ['zh-CN','中文 (简体)'],['ja','日本語'],['ko','한국어']];
+  window.vpnLangList = LANGS;
+  function cookieLang(){ var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/]*\/([^;]+)/); return m ? decodeURIComponent(m[1]) : 'en'; }
+  function current(){ var c = cookieLang(); return c && c !== 'en' ? c : 'en'; }
+  window.vpnLangCurrent = current;
+  function setCookie(v){
+    var host = location.hostname, exp = v ? '' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT', val = v ? '/en/' + v : '';
+    document.cookie = 'googtrans=' + val + ';path=/' + exp;
+    if (host && host.indexOf('.') > -1 && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+      document.cookie = 'googtrans=' + val + ';path=/;domain=' + host + exp;
+      document.cookie = 'googtrans=' + val + ';path=/;domain=.' + host.replace(/^www\./, '') + exp;
+    }
+  }
+  var loading = false;
+  function load(){
+    if (loading || window.google && google.translate && google.translate.TranslateElement) return;
+    loading = true;
+    if (!document.getElementById('google_translate_element')) {
+      var d = document.createElement('div'); d.id = 'google_translate_element'; d.style.display = 'none'; document.body.appendChild(d);
+    }
+    window.vpnGTInit = function(){
+      new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+    };
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=vpnGTInit';
+    s.onerror = function(){ loading = false; toast('Translation needs an internet connection'); };
+    document.head.appendChild(s);
+  }
+  function pickInWidget(code, tries){
+    var sel = document.querySelector('#google_translate_element select.goog-te-combo');
+    if (sel && sel.options.length > 1) { sel.value = code; sel.dispatchEvent(new Event('change')); return; }
+    if ((tries || 0) < 60) setTimeout(function(){ pickInWidget(code, (tries || 0) + 1); }, 150);
+  }
+  function setLang(code){
+    if (!code || code === 'en') {
+      if (current() === 'en') return;
+      setCookie(null); location.reload(); return;
+    }
+    setCookie(code); load(); pickInWidget(code); syncAll(); showBar();
+  }
+  window.vpnSetLang = setLang;
+
+  function syncAll(){ var c = current(); [].forEach.call(document.querySelectorAll('select.vpn-lang-select'), function(s){ s.value = c; }); }
+  window.vpnLangSelect = function(){
+    var s = document.createElement('select'); s.className = 'vpn-lang-select notranslate'; s.setAttribute('translate', 'no');
+    s.setAttribute('aria-label', 'Language');
+    LANGS.forEach(function(l){ var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; s.appendChild(o); });
+    s.value = current();
+    s.addEventListener('change', function(){ setLang(s.value); });
+    return s;
+  };
+
+  function toast(msg){
+    var t = document.getElementById('vt-text-toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+  function showBar(){
+    if (current() === 'en') return;
+    var b = document.getElementById('vpn-lang-bar');
+    if (!b) {
+      b = document.createElement('div'); b.id = 'vpn-lang-bar'; b.setAttribute('data-vt-skip', '');
+      b.innerHTML = '<span translate="yes" class="">🌐 Google translation: doses and warnings may be wrong. Check the English before acting on them.</span>'
+        + '<button type="button" data-l="en" class="notranslate" translate="no">Show English</button><button type="button" data-l="x" aria-label="Hide this note">✕</button>';
+      b.addEventListener('click', function(e){
+        var x = e.target.closest('button'); if (!x) return;
+        if (x.getAttribute('data-l') === 'en') setLang('en'); else { b.remove(); try { sessionStorage.setItem('vpn_lang_bar_hide', '1'); } catch (er) {} }
+      });
+      document.body.appendChild(b);
+    }
+  }
+  function style(){
+    if (document.getElementById('vpn-lang-style')) return;
+    var s = document.createElement('style'); s.id = 'vpn-lang-style';
+    s.textContent =
+      /* hide Google's own banner/tooltips and stop it pushing the page down */
+      '.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important;}'
+      + 'html,body{top:0!important;position:static;}'
+      + '.goog-text-highlight{background:none!important;box-shadow:none!important;}'
+      + 'font[style]{background:none!important;box-shadow:none!important;}'
+      + '#vpn-lang-bar{position:fixed;left:50%;transform:translateX(-50%);right:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9990;display:flex;align-items:center;gap:8px;max-width:min(560px,calc(100vw - 110px));padding:8px 8px 8px 12px;border-radius:12px;'
+      +   'background:rgba(12,8,30,0.97);border:1px solid rgba(255,190,80,0.55);box-shadow:0 10px 30px -10px rgba(0,0,0,0.7);color:#ffe6b8;font:600 12.5px/1.35 Inter,system-ui,sans-serif;}'
+      + '#vpn-lang-bar{flex-wrap:wrap;}#vpn-lang-bar span{flex:1 1 100%;min-width:0;}#vpn-lang-bar button[data-l="en"]{margin-left:auto;}'
+      + '@media (max-width:900px){#vpn-lang-bar{transform:none;left:10px;right:62px;max-width:none;bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:12px;}body:has(#vpn-bottom-nav) #vpn-lang-bar{bottom:calc(76px + env(safe-area-inset-bottom,0px));}}'
+      + '#vpn-lang-bar button{flex-shrink:0;border:1px solid rgba(255,190,80,0.6);background:rgba(255,190,80,0.12);color:#ffe6b8;border-radius:8px;padding:7px 10px;font:700 12px/1 Inter,system-ui,sans-serif;cursor:pointer;}'
+      + '#vpn-lang-bar button[data-l="x"]{padding:7px 9px;background:none;border-color:transparent;}'
+      + 'html[data-theme="light"] #vpn-lang-bar{background:#fff8ea;color:#5a3b00;border-color:#d99a2b;}'
+      + 'html[data-theme="light"] #vpn-lang-bar button{color:#5a3b00;border-color:#d99a2b;background:#ffefcf;}'
+      + '@media print{#vpn-lang-bar{display:none!important;}}';
+    document.head.appendChild(s);
+  }
+  function init(){
+    style();
+    if (current() !== 'en') {
+      load();
+      var hide = false; try { hide = sessionStorage.getItem('vpn_lang_bar_hide') === '1'; } catch (e) {}
+      if (!hide) showBar();
+    }
+    /* shared ⚙ dock (pages other than home): add a Language row under the text-size row */
+    var panel = document.getElementById('vt-dock-panel');
+    if (panel && !panel.querySelector('.vpn-lang-select')) {
+      var row = document.createElement('label'); row.className = 'vt-dock-row vt-dock-lang';
+      row.innerHTML = '<span class="vt-dock-lbl">🌐</span>';
+      row.appendChild(window.vpnLangSelect());
+      var after = panel.querySelector('.vt-dock-row');
+      if (after && after.nextSibling) panel.insertBefore(row, after.nextSibling); else panel.appendChild(row);
+      var ds = document.createElement('style');
+      ds.textContent = '.vt-dock-lang .vt-dock-lbl{flex:0 0 auto;font-size:16px;opacity:1;}.vt-dock-lang select{flex:1;min-width:0;padding:9px 10px;border-radius:9px;border:1px solid rgba(0,245,255,0.3);background:rgba(0,245,255,0.06);color:#d8f4ff;font:700 15px/1 Rajdhani,Arial,sans-serif;}'
+        + '.vt-dock-lang select option{background:#0a0420;color:#fff;}'
+        + 'html[data-theme="light"] .vt-dock-lang select{background:#fff;color:#13294b;border-color:#b08d3c;}';
+      document.head.appendChild(ds);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 0); }); else setTimeout(init, 0);
+})();
