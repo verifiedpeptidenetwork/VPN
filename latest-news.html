@@ -6,7 +6,7 @@
 <script>(function(){try{if(localStorage.getItem('vpn_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Latest News · Verify · Proof · Notate · Data</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root {
   --pink:#ff0080; --cyan:#00f5ff; --green:#00ff64;
@@ -390,7 +390,7 @@ details.vpn-news-card[open] .vpn-news-arrow{transform:rotate(180deg);}
 </style>
 <!-- no jump on load: hold the page until it is parsed and the fonts are in, then show it once -->
 <style>html.vpn-wait body > *:not(.lp-bar){opacity:0 !important;}</style>
-<script>(function(){var h=document.documentElement;h.classList.add('vpn-wait');var done=false,dom=false,fonts=false;function show(){if(done)return;done=true;h.classList.remove('vpn-wait');}function check(){if(dom&&fonts)setTimeout(show,150);}document.addEventListener('readystatechange',function(){if(document.readyState==='interactive')setTimeout(function(){dom=true;check();},900);});document.addEventListener('DOMContentLoaded',function(){dom=true;check();});try{document.fonts.ready.then(function(){fonts=true;check();});}catch(e){fonts=true;}setTimeout(function(){fonts=true;check();},1200);setTimeout(show,2500);})();</script>
+<script>(function(){var h=document.documentElement;h.classList.add('vpn-wait');var done=false,dom=false,fonts=false;function show(){if(done)return;done=true;h.classList.remove('vpn-wait');}function check(){if(dom)setTimeout(show,60);}document.addEventListener('DOMContentLoaded',function(){dom=true;check();});try{document.fonts.ready.then(function(){fonts=true;check();});}catch(e){fonts=true;}setTimeout(function(){fonts=true;check();},1200);setTimeout(show,2500);})();</script>
 </head>
 <body>
 
@@ -2253,6 +2253,33 @@ window.addEventListener('scroll',function(){
   #ln-more-grid > .ln-compact:has(.bb-body.open) .bb-deck{display:block !important;}
   #ln-top .ln-h.ln-hide{display:none;}
   @media(max-width:760px){ #ln-top-grid, #ln-more-grid{grid-template-columns:1fr;} #ln-top .bb-live{margin-left:0;} }
+  /* Wide desktops: use the screen instead of a narrow 1180px column (more story columns, paragraphs keep a readable line length) */
+  @media(min-width:1500px){
+    :root{ --ln-max:94vw; }
+    /* the three top stories share one row; an opened story takes the whole row */
+    #ln-top-grid > .breaking-banner.ln-wide, #ln-top-grid > .breaking-banner:first-child{grid-column:auto;max-width:none !important;}
+    #ln-top-grid > .breaking-banner:has(.bb-body.open){grid-column:1 / -1;}
+    #ln-top .bb-inner{max-width:none !important;margin:0 !important;}
+    /* banner: headline on the left, retatrutide story + stats on the right */
+    .lp-hero{padding-left:1rem !important;padding-right:1rem !important;}
+    .lp-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2rem,4vw,5rem);align-items:center;}
+    .lp-hero-in > .lp-kick{grid-column:1;grid-row:1;justify-self:start;}
+    .lp-hero-in > h1{grid-column:1;grid-row:2;}
+    .lp-hero-in > p{grid-column:1;grid-row:3;max-width:44rem !important;}
+    .lp-hero-in > .lp-reta{grid-column:2;grid-row:1 / span 2;width:100%;max-width:none !important;margin:0;box-sizing:border-box;}
+    .lp-hero-in > .lp-stats{grid-column:2;grid-row:3 / span 2;max-width:none;width:100%;margin-top:0.9rem;}
+    .lp-hero-in > .lp-note{grid-column:1;grid-row:4;}
+    .lp-hero{max-width:var(--ln-max) !important;}
+    .lp-hero p, .lp-reta{max-width:1100px;}
+    #ln-top-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+    #ln-more-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .np-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+    #ln-top-grid > .breaking-banner:first-child .bb-deck, #ln-top-grid > .breaking-banner:first-child .ln-simple, #ln-top-grid > .breaking-banner.ln-wide .bb-deck, #ln-top-grid > .breaking-banner.ln-wide .ln-simple{max-width:1100px !important;}
+    #ln-top .bb-body, .vpn-news-card[open] > :not(summary){max-width:1400px;}
+  }
+  @media(min-width:2300px){
+    #ln-more-grid, .np-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;}
+  }
   html[data-theme="light"] #ln-q{background:#fff !important;color:#0f1b2d !important;}
   html[data-theme="light"] #ln-chips button{color:#13294b !important;background:#fff !important;border-color:rgba(19,41,75,0.25) !important;}
   html[data-theme="light"] #ln-chips button.on{background:#13294b !important;color:#fff !important;}

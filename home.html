@@ -9,19 +9,23 @@
 <script>/* Animations only draw when someone can see them: not in a background tab, not on hidden or transparent canvases. Saves phone memory/battery (iOS reloads pages that use too much). */window.vpnAnimOK=function(c){if(document.hidden||!c)return false;var now=Date.now();if(c.__aokT&&now-c.__aokT<600)return c.__aok;c.__aokT=now;return(c.__aok=window.vpnAnimCheck(c));};window.vpnAnimCheck=function(c){try{if(!c.isConnected)return false;var r=c.getBoundingClientRect();if(!r.width||!r.height)return false;for(var x=c;x&&x.nodeType===1;x=x.parentElement){var s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<0.02)return false;}return true;}catch(e){return true;}};window.vpnTouch=matchMedia('(pointer:coarse)').matches;window.vpnOnWidth=function(fn){var w=window.innerWidth;window.addEventListener('resize',function(){if(window.vpnTouch&&window.innerWidth===w)return;w=window.innerWidth;fn();});};</script>
 <script>try{if(localStorage.getItem('vpn_disclaimer_v2')==='accepted')document.documentElement.classList.add('dg-ok');}catch(e){}</script>
 <!-- no jump on load: the content column stays invisible until every section is parsed and the fonts are in, then fades in once -->
-<style>html.vpn-wait #site-hero, html.vpn-wait body > .view, html.vpn-wait #vpn-sidebar, html.vpn-wait .site-header, html.vpn-wait #vpnSearchBar, html.vpn-wait #vpn-bottom-nav, html.vpn-wait .retro-nav-bar{opacity:0 !important;} /* held for a moment so the old styling never flashes on refresh */</style>
-<script>(function(){var h=document.documentElement;h.classList.add('vpn-wait');var done=false,dom=false,fonts=false;function show(){if(done)return;done=true;h.classList.remove('vpn-wait');}function check(){if(dom&&fonts)setTimeout(show,480);}document.addEventListener('readystatechange',function(){if(document.readyState==='interactive')setTimeout(function(){dom=true;check();},900);});document.addEventListener('DOMContentLoaded',function(){dom=true;check();});try{document.fonts.ready.then(function(){fonts=true;check();});}catch(e){fonts=true;}setTimeout(function(){fonts=true;check();},1200);setTimeout(show,2500);})();</script><style>html.dg-ok #dg{display:none!important;} /* legacy floating buttons: hidden before first paint (the gear menu replaces them) */ #vpn-back-top,#vpn-mp-fab,#gw-fab-home,#gw-menu-home,#vt-toggle-btn,#vt-text-ctrl{display:none!important;} /* home blocks replaced by the redesign: hidden before first paint */ #no-coa-banner,#vpn-welcome-video-details,#site-hero > #home-desktop-cols,#site-hero > #grp-learn,#site-hero > #grp-current,#site-hero > #home-why,#site-hero > #vpn-lab-video,#site-hero > #vpn-docvid-promo,#site-hero > #home-latest-news,#site-hero > #if-promo,#site-hero > #qnav-wrap{display:none!important;}</style>
+<style>html.vpn-wait #site-hero, html.vpn-wait body > .view, html.vpn-wait #vpn-sidebar, html.vpn-wait .site-header, html.vpn-wait #vpnSearchBar, html.vpn-wait #vpn-bottom-nav, html.vpn-wait .retro-nav-bar, html.vpn-wait-view #site-hero, html.vpn-wait-view body > .view{opacity:0 !important;} /* held for a moment so the old styling never flashes on refresh */</style>
+<script>/* Home: the top of the page shows as soon as it has arrived (vpnTopReady, called right after the home content below), not after the whole 3.8 MB file.
+   Links to a section (#studies etc.): the header shows at once and the content waits until that section is open, so Home never flashes first. */
+(function(){var h=document.documentElement,hash=(location.hash||'').replace('#',''),home=!hash||hash==='home',shown=false;h.classList.add('vpn-wait');
+function show(){shown=true;h.classList.remove('vpn-wait','vpn-wait-view');}
+window.vpnTopReady=function(){if(shown)return;if(home)show();else{h.classList.add('vpn-wait-view');h.classList.remove('vpn-wait');}};
+if(home)setTimeout(show,2500);else{setTimeout(window.vpnTopReady,2500);document.addEventListener('DOMContentLoaded',function(){setTimeout(show,650);});setTimeout(show,9000);}})();</script><style>html.dg-ok #dg{display:none!important;} /* legacy floating buttons: hidden before first paint (the gear menu replaces them) */ #vpn-back-top,#vpn-mp-fab,#gw-fab-home,#gw-menu-home,#vt-toggle-btn,#vt-text-ctrl{display:none!important;} /* home blocks replaced by the redesign: hidden before first paint */ #no-coa-banner,#vpn-welcome-video-details,#site-hero > #home-desktop-cols,#site-hero > #grp-learn,#site-hero > #grp-current,#site-hero > #home-why,#site-hero > #vpn-lab-video,#site-hero > #vpn-docvid-promo,#site-hero > #home-latest-news,#site-hero > #if-promo,#site-hero > #qnav-wrap{display:none!important;}</style>
 <title>VPN Verify · Proof · Notate · Data | Research Guides</title>
 <link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VPN Research">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Permanent+Marker&family=Bangers&family=Monoton&family=Pacifico&display=swap" rel="stylesheet">
+<!-- fonts load beside the page instead of holding it back -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"></noscript>
 <style>
   /* ── GLOBAL: all dropdowns open DOWNWARD only, never upward ── */
   .nav-dropdown-panel,
@@ -2936,7 +2940,6 @@
   }
 
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 /* ══════════════════════════════════════════════════════
    RETRO CYBERPUNK DYSTOPIA — home page card recolor
@@ -3687,6 +3690,7 @@ function dgEnter(){
     for(let i=0;i<250;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+0.2,t:Math.random()*Math.PI*2,s:Math.random()*0.01+0.004});
   }
   function draw(){
+    if(window.vpnAnimOK&&!vpnAnimOK(c)){ setTimeout(draw,1000); return; } // nobody can see it: rest
     ctx.clearRect(0,0,W,H);
     stars.forEach(s=>{
       s.t+=s.s;
@@ -8292,7 +8296,7 @@ document.addEventListener('keydown', function(e){
         <span class="wh-k">Our mission</span>
         <span class="wh-t">Why we're here</span>
         <span class="wh-s">Our health is in the hands of the insurance companies. Why VPN exists, and the honest truth about gray-market risk.</span>
-        <span class="wh-prev" aria-hidden="true"><i class="v" style="background-image:url('https://i.ytimg.com/vi/VAfy26xs6e0/hqdefault.jpg')"></i><i style="background-image:url('cheatsheet/insurance-companies-why-were-here.webp')"></i><i style="background-image:url('warninggraymarket.jpg')"></i><i style="background-image:url('TYPESOFPEPTIDETESTING.jpg')"></i><em>South Park clip + 6 guides inside</em></span>
+        <span class="wh-prev" aria-hidden="true"><i class="v" style="background-image:url('https://i.ytimg.com/vi/VAfy26xs6e0/hqdefault.jpg')"></i><i style="background-image:url('thumbs/why-insurance.webp')"></i><i style="background-image:url('thumbs/why-graymarket.webp')"></i><i style="background-image:url('thumbs/why-testing.webp')"></i><em>South Park clip + 6 guides inside</em></span>
       </span>
       <span class="wh-chev" aria-hidden="true"></span>
     </summary>
@@ -9101,7 +9105,7 @@ window.vpnBadgeGo = function(view, id){
         })();
         </script>
       </div>
-      <div class="badge vh2-round"><span class="vh2-crop"><img src="ruivpndata-logo-round.jpg?v=4" alt="Research · Unfiltered Information · Verify · Proof · Notate · Data" width="1254" height="1254" fetchpriority="high"></span><div class="bg-hots" data-vt-skip data-px-skip><button type="button" class="bg-hot" style="left:13%;top:57%;width:21%;height:5.5%;" title="Verify: how to check a COA" aria-label="Verify: how to check a COA" onclick="vpnBadgeGo('graymarket','gx-steps')"></button><button type="button" class="bg-hot" style="left:39.5%;top:57%;width:20%;height:5.5%;" title="Proof: how to spot a fake COA" aria-label="Proof: how to spot a fake COA" onclick="vpnBadgeGo('graymarket','gm-fake-coa')"></button><button type="button" class="bg-hot" style="left:64.5%;top:57%;width:22%;height:5.5%;" title="Notate: latest news" aria-label="Notate: latest news" onclick="location.href='latest-news.html'"></button><button type="button" class="bg-hot" style="left:35%;top:63%;width:32%;height:7%;" title="Data: research studies" aria-label="Data: research studies" onclick="vpnBadgeGo('studies')"></button></div></div>
+      <div class="badge vh2-round"><span class="vh2-crop"><img src="ruivpndata-logo-round-820.webp?v=1" srcset="ruivpndata-logo-round-820.webp?v=1 820w, ruivpndata-logo-round-1254.webp?v=1 1254w" sizes="(max-width:900px) 270px, 520px" alt="Research · Unfiltered Information · Verify · Proof · Notate · Data" width="1254" height="1254" fetchpriority="high"></span><div class="bg-hots" data-vt-skip data-px-skip><button type="button" class="bg-hot" style="left:13%;top:57%;width:21%;height:5.5%;" title="Verify: how to check a COA" aria-label="Verify: how to check a COA" onclick="vpnBadgeGo('graymarket','gx-steps')"></button><button type="button" class="bg-hot" style="left:39.5%;top:57%;width:20%;height:5.5%;" title="Proof: how to spot a fake COA" aria-label="Proof: how to spot a fake COA" onclick="vpnBadgeGo('graymarket','gm-fake-coa')"></button><button type="button" class="bg-hot" style="left:64.5%;top:57%;width:22%;height:5.5%;" title="Notate: latest news" aria-label="Notate: latest news" onclick="location.href='latest-news.html'"></button><button type="button" class="bg-hot" style="left:35%;top:63%;width:32%;height:7%;" title="Data: research studies" aria-label="Data: research studies" onclick="vpnBadgeGo('studies')"></button></div></div>
     </div>
   </section>
 <style id="vh2-roundlogo">
@@ -9347,7 +9351,7 @@ window.vpnBadgeGo = function(view, id){
   <section id="vh2-videos" class="vh2" data-vt-skip aria-label="Video guides">
     <div class="vh2-vids">
       <article class="vh2-vid">
-        <video controls playsinline preload="none" poster="ruivpndata-logo.webp?v=1"><source src="welcomevideovpn.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="none" poster="ruivpndata-logo-poster.webp?v=1"><source src="welcomevideovpn.mp4" type="video/mp4"></video>
         <div class="vb">
           <span class="tag">Watch first</span>
           <h3>Welcome to VPN</h3>
@@ -9356,7 +9360,7 @@ window.vpnBadgeGo = function(view, id){
         </div>
       </article>
       <article class="vh2-vid">
-        <video controls playsinline preload="none" poster="whatarepeptides-poster.jpg?v=1"><source src="whatarepeptides.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="none" poster="whatarepeptides-poster-800.webp?v=1"><source src="whatarepeptides.mp4" type="video/mp4"></video>
         <div class="vb">
           <span class="tag d">The basics</span>
           <h3>What are peptides?</h3>
@@ -9365,7 +9369,7 @@ window.vpnBadgeGo = function(view, id){
         </div>
       </article>
       <article class="vh2-vid">
-        <video controls playsinline preload="none" poster="video-poster.jpg"><source src="peptide-tutorial.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="none" poster="video-poster-800.webp?v=1"><source src="peptide-tutorial.mp4" type="video/mp4"></video>
         <div class="vb">
           <span class="tag c">Hands-on</span>
           <h3>How to reconstitute a peptide vial</h3>
@@ -9582,6 +9586,290 @@ window.vpnBadgeGo = function(view, id){
     <p>© 2026 Verify · Proof · Notate · Data · Research Unfiltered Information · A free, independent educational resource.</p>
     <div class="links"><a onclick="showView('terms')">Terms of use</a><a onclick="showView('contact')">Contact</a></div>
   </footer>
+<!-- FIRST SCREEN: an early copy of styles that sit near the end of this file, so the top looks finished the moment it shows.
+     Edit the originals, not this copy: it is removed once the originals have loaded. -->
+<style id="vpn-early">
+@media (min-width: 901px) {
+:root { --vpn-sb: 272px; --vpn-max: 100vw; }
+#vpnSearchBar { width: calc(100% - var(--vpn-sb)) !important; box-sizing: border-box; }
+#site-hero {
+padding-left:  max(2rem, calc((100% - var(--vpn-sb) - var(--vpn-max)) / 2)) !important;
+padding-right: max(2rem, calc((100% - var(--vpn-sb) - var(--vpn-max)) / 2)) !important;
+}
+#site-hero > .view.active { margin-left: 0 !important; margin-right: 0 !important; width: 100% !important; max-width: none !important; }
+#site-hero #glp-must-read, #site-hero #ln-dropdown, #site-hero .qa-row-wrap,
+#site-hero #vpn-hero-reta, #site-hero .mobile-nav-strip, #site-hero .hero { margin-left: 0 !important; }
+body > .view.active:not(#_) {
+margin-left: calc(var(--vpn-sb) + max(2rem, calc((100% - var(--vpn-sb) - var(--vpn-max)) / 2))) !important;
+width: min(var(--vpn-max), calc(100% - var(--vpn-sb) - 4rem)) !important;
+max-width: none !important;
+box-sizing: border-box;
+}
+body.vpn-nonhome #site-hero { padding-left: clamp(10px,2vw,22px) !important; padding-right: clamp(10px,2vw,22px) !important; }
+body > .view.active:not(#_) { margin-left: calc(var(--vpn-sb) + 22px) !important; width: calc(100% - var(--vpn-sb) - 44px) !important; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+#gw-fab-home { width: 50px !important; height: 50px !important; border-width: 2px !important; }
+#vpn-mp-fab, #vpn-back-top { width: 40px !important; height: 40px !important; font-size: 1rem !important; }
+#vpn-mp-fab { bottom: 120px !important; }
+}
+
+
+@media (max-width: 600px) {
+.view, .view * { max-width: 100%; box-sizing: border-box; }
+.view img, .view video, .view iframe { height: auto; }
+.view table, .view pre, .glp-table-wrap, .if-tabs { max-width: none; }
+.view :is(p, li, span, div, a, strong, em, b) { overflow-wrap: break-word; }
+.view details > summary { flex-wrap: wrap; row-gap: 0.4rem; }
+.vpn-copy-btn { font-size: 0.7rem; padding: 2px 8px; }
+.view details > summary > :is(span,div)[style*="flex:1"], #site-hero details > summary > :is(span,div)[style*="flex:1"] { flex: 1 1 200px !important; min-width: min(100%, 200px) !important; }
+#site-hero details > summary, .view details > summary { flex-wrap: wrap; }
+.view [style*="display:flex"] > [style*="flex:1"], #site-hero [style*="display:flex"] > [style*="flex:1"] { min-width: min(100%, 180px) !important; }
+.view [style*="display:flex"]:has(> [style*="flex:1"]), #site-hero [style*="display:flex"]:has(> [style*="flex:1"]) { flex-wrap: wrap; }
+.csv-section > summary { flex-wrap: wrap; } .csv-sec-info { flex: 1 1 180px !important; min-width: min(100%, 180px) !important; }
+.view [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+.view [style*="display:flex"][style*="justify-content:space-between"] { flex-wrap: wrap; row-gap: 0.25rem; }
+details > summary .vpn-copy-btn { margin-left: auto; }
+.vpn-copy-host > .vpn-copy-btn { top: 6px; right: 6px; }
+.view a[style*="display:flex"], .view div[style*="display:flex"][style*="padding:0.75rem 1.75rem"] { gap: 0.6rem !important; padding-left: 0.9rem !important; padding-right: 0.9rem !important; flex-wrap: wrap; }
+.view a[style*="display:flex"] span[style*="white-space:nowrap"], .view div[style*="justify-content:space-between"] > span[style*="white-space:nowrap"] { white-space: normal !important; }
+.vh-badge { font-size: 0.7rem !important; }
+.vh-eyebrow, .ms-badge, .ms-stat-lbl, .if-stat-label { font-size: 0.7rem !important; }
+#view-shops span, #view-ruqyah span { font-size: max(0.7rem, 1em); }
+.vh-title { font-size: clamp(1.6rem, 8.5vw, 2.4rem) !important; line-height: 1.05; overflow-wrap: anywhere; }
+.vh-sub { font-size: 0.95rem !important; line-height: 1.5; }
+.section-title { overflow-wrap: anywhere; }
+.glp-two, #view-glp .glp-two, .tgk-grid, .cx-grid { grid-template-columns: 1fr !important; }
+.glp-card, .tgk-card, .cx-card { padding: 0.85rem 0.85rem !important; }
+#view-glp .glp-switch-imgs { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+#vv-grid { grid-template-columns: repeat(auto-fill, minmax(min(150px,100%), 1fr)) !important; gap: 0.6rem !important; }
+#vv-topics .qg-filter { font-size: 0.78rem; padding: 0.35rem 0.6rem; }
+#gw-fab-home { width: 44px !important; height: 44px !important; border-width: 2px !important; bottom: 74px !important; left: -16px !important; opacity: 0.85; }
+#gw-fab-home:active, #gw-fab-home:focus-visible { left: 6px !important; opacity: 1; }
+.vh-glyph { display: none !important; }
+#vt-dock-btn { width: 44px !important; height: 44px !important; font-size: 20px !important; opacity: 0.9; }
+.vpn-rules-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 380px) {
+#vv-grid { grid-template-columns: 1fr !important; }
+.vpn-hc-feats { grid-template-columns: 1fr !important; }
+}
+
+
+html body #hamburger-btn{width:46px !important;height:46px !important;padding:0 !important;border-radius:14px !important;border:1px solid rgba(255,255,255,0.14) !important;
+background:rgba(255,255,255,0.05) !important;box-shadow:0 8px 22px -14px rgba(0,0,0,0.8) !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:5px !important;animation:none !important;transition:border-color .15s,background .15s,transform .15s;}
+html body #hamburger-btn::before,html body #hamburger-btn::after{display:none !important;}
+html body #hamburger-btn span{display:block !important;width:20px !important;height:2px !important;margin:0 !important;border-radius:2px !important;background:#f1f3fb !important;box-shadow:none !important;opacity:1 !important;transform:none;transition:transform .2s,opacity .2s,width .2s;}
+html body #hamburger-btn span:nth-child(2){width:14px !important;background:linear-gradient(90deg,#ff2fa8,#9a5cff) !important;}
+html body #hamburger-btn:hover{border-color:rgba(154,92,255,0.6) !important;background:rgba(154,92,255,0.12) !important;}
+html body #hamburger-btn:active{transform:scale(0.96);}
+html[data-theme="light"] body #hamburger-btn{background:#faf7f2 !important;border-color:rgba(124,58,237,0.25) !important;box-shadow:0 8px 22px -14px rgba(0,0,0,0.6) !important;}
+html[data-theme="light"] body #hamburger-btn span{background:#3b1d8f !important;}
+html[data-theme="light"] body #hamburger-btn span:nth-child(2){background:linear-gradient(90deg,#ff2fa8,#9a5cff) !important;}
+html body #vpnSearchBar{background:transparent !important;border:none !important;box-shadow:none !important;padding:0.6rem clamp(10px,2vw,22px) !important;}
+html body #vpnSearchWrap{position:relative !important;max-width:none;}
+html body #vpnSearchIcon{position:absolute !important;left:16px !important;top:50% !important;transform:translateY(-50%) !important;font-size:0.95rem !important;filter:grayscale(1) brightness(1.6);opacity:0.75;pointer-events:none;z-index:2;}
+html body #vpnSearchInput{width:100% !important;box-sizing:border-box !important;height:50px !important;padding:0 2.6rem 0 2.75rem !important;border-radius:14px !important;
+border:1px solid rgba(255,255,255,0.13) !important;background:rgba(14,12,24,0.78) !important;color:#f1f3fb !important;-webkit-text-fill-color:#f1f3fb !important;
+font:500 0.95rem 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif !important;letter-spacing:0 !important;text-transform:none !important;box-shadow:0 10px 28px -18px rgba(0,0,0,0.9) !important;outline:none !important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+html body #vpnSearchInput::placeholder{color:rgba(200,206,230,0.55) !important;-webkit-text-fill-color:rgba(200,206,230,0.55) !important;}
+html body #vpnSearchInput:focus{border-color:#9a5cff !important;box-shadow:0 0 0 4px rgba(154,92,255,0.2),0 10px 28px -18px rgba(0,0,0,0.9) !important;}
+html body #vpnSearchInput:-webkit-autofill,html body #vpnSearchInput:-webkit-autofill:hover,html body #vpnSearchInput:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #0e0c18 inset !important;-webkit-text-fill-color:#f1f3fb !important;caret-color:#f1f3fb;transition:background-color 9999s;}
+html body #vpnSearchClear{position:absolute !important;right:10px !important;top:50% !important;transform:translateY(-50%) !important;width:30px;height:30px;border-radius:9px !important;border:1px solid rgba(255,255,255,0.14) !important;background:rgba(255,255,255,0.06) !important;color:#f1f3fb !important;font-size:0.8rem !important;cursor:pointer;box-shadow:none !important;}
+html[data-theme="light"] body #vpnSearchInput{background:#faf7f2 !important;border-color:rgba(124,58,237,0.25) !important;color:#14112a !important;-webkit-text-fill-color:#14112a !important;box-shadow:0 10px 28px -18px rgba(0,0,0,0.7) !important;}
+html[data-theme="light"] body #vpnSearchInput::placeholder{color:#8a84a8 !important;-webkit-text-fill-color:#8a84a8 !important;}
+html[data-theme="light"] body #vpnSearchIcon{filter:grayscale(1);opacity:0.6;}
+html[data-theme="light"] body #vpnSearchInput:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #faf7f2 inset !important;-webkit-text-fill-color:#14112a !important;}
+html[data-theme="light"] body #vpnSearchClear{background:#fff !important;color:#14112a !important;border-color:rgba(124,58,237,0.25) !important;}
+@media(max-width:600px){ html body #vpnSearchInput{height:48px !important;font-size:16px !important;} html body #hamburger-btn{width:44px !important;height:44px !important;} }
+
+ html body #site-hero > #vh2-current{order:1 !important;} html body #site-hero > #vh2-h-safety{order:2 !important;} html body #site-hero > #vpn-rules{order:3 !important;} html body #site-hero > #vh2-whyhere{order:4 !important;} html body #site-hero > #vh2-kcomp{order:5 !important;} html body #site-hero > #vh2-tools{order:6 !important;}
+ @media(max-width:700px){ #vh2-hero .hg{grid-template-columns:minmax(0,1fr) !important;} #vh2-hero .hg > *{min-width:0 !important;max-width:100% !important;} #vh2-hero h1,#vh2-hero .lead,#vh2-hero .kick{overflow-wrap:anywhere;} #vh2-hero .cta{flex-wrap:wrap !important;} #vh2-hero .cta > *{flex:1 1 100% !important;min-width:0 !important;} #vh2-hero .stats{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} #vh2-hero .kick{white-space:normal !important;max-width:100% !important;display:inline-flex;flex-wrap:wrap;line-height:1.3;} }
+
+html body .vh2-tools .vt-dev{grid-row:span 2;}
+html body .vh2-tools .vt-pfc,html body .vh2-tools .vt-lab{grid-column:auto;box-sizing:border-box;min-width:0;max-width:100%;overflow:hidden;}
+html body .vh2-tools .vt-pfc{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:12px;padding:14px;}
+html body .vh2-tools .vt-pfc .pfc-logo{width:52px;height:52px;}
+html body .vh2-tools .vt-pfc .pfc-txt{flex:1 1 auto;min-width:0;}
+html body .vh2-tools .vt-pfc .pfc-tag{font-size:.6rem;letter-spacing:.1em;}
+html body .vh2-tools .vt-pfc b{font-size:1.2rem;}
+html body .vh2-tools .vt-pfc small{display:none;}
+html body .vh2-tools .vt-pfc .pfc-go{width:auto;flex:0 0 auto;padding:8px 12px;font-size:.8rem;}
+html body .vh2-tools .vt-pfc .pfc-go em{display:none;}
+html body .vh2-tools .vt-lab .vt-lab-chips,html body .vh2-tools .vt-lab .vt-lab-row,html body .vh2-tools .vt-lab .vt-lab-scan{display:none;}
+@media(max-width:700px){
+html body .vh2-tools .vt-dev{grid-row:auto;}
+html body .vh2-tools .vt-pfc .pfc-go{display:none;}
+html body .vh2-tools .vt-pfc .pfc-logo{width:44px;height:44px;}
+}
+html body .vh2-tools .vt-pfc{display:grid !important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;column-gap:14px;row-gap:10px;align-items:center;padding:12px 14px 14px 8px;}
+html body .vh2-tools .vt-pfc .pfc-mascot{grid-row:1 / span 2;width:auto !important;height:150px !important;max-width:120px;object-fit:contain;align-self:end;margin-bottom:-14px;filter:drop-shadow(0 8px 18px rgba(43,200,255,0.45));}
+html body .vh2-tools .vt-pfc .pfc-txt{grid-column:2;align-self:end;}
+html body .vh2-tools .vt-pfc .pfc-tag{font-size:.62rem;letter-spacing:.08em;line-height:1.35;}
+html body .vh2-tools .vt-pfc b{font-size:1.35rem;margin-top:2px;}
+html body .vh2-tools .vt-pfc .pfc-go{display:inline-flex !important;grid-column:2;justify-self:start;align-self:start;width:auto;padding:8px 14px;font-size:.85rem;}
+@media(max-width:700px){
+html body .vh2-tools .vt-pfc .pfc-mascot{height:128px !important;max-width:102px;}
+html body .vh2-tools .vt-pfc small{display:block;font-size:.82rem;}
+}
+html body .vh2-tools .vt-dev-go{padding:7px 12px !important;font:800 13px/1 'Inter',system-ui,sans-serif !important;border-radius:10px;}
+html body .vh2-tools .vt-dpad{transform:scale(0.8);transform-origin:left center;}
+html body .vh2-tools .vt-lab-go{height:36px !important;font:800 13px/1 'Inter',system-ui,sans-serif !important;border-radius:10px;}
+html body .vh2-tools .vt-pfc .pfc-go{padding:7px 12px !important;font:800 13px/1 'Inter',system-ui,sans-serif !important;border-radius:10px;max-width:100%;}
+html body .vh2-tools .vt-pfc .pfc-tag{font:700 10px/1.35 'Inter',system-ui,sans-serif !important;letter-spacing:.08em;}
+html body .vh2-tools .vt-pfc b{font-size:clamp(17px,1.5vw,22px) !important;white-space:nowrap;}
+html body .vh2-tools .vt-pfc .pfc-txt, html body .vh2-tools .vt-pfc .pfc-go{min-width:0;}
+@media(min-width:701px) and (max-width:1400px){
+html body .vh2-tools .vt-pfc{column-gap:10px;padding:10px 12px 12px 6px;}
+html body .vh2-tools .vt-pfc .pfc-mascot{height:118px !important;max-width:90px;margin-bottom:-12px;}
+}
+html body .vh2-tools{max-width:1080px;margin-left:auto;margin-right:auto;gap:12px;align-items:stretch;}
+html body .vh2-tools .vt-dev{gap:8px;padding:12px;}
+html body .vh2-tools .vt-lens{width:24px;height:24px;}
+html body .vh2-tools .vt-dev-tag,html body .vh2-tools .vt-lab-tag{font:800 10px/1 'Inter',system-ui,sans-serif !important;padding:4px 8px;}
+html body .vh2-tools .vt-dev-screen{padding:9px 10px;gap:10px;border-width:4px;}
+html body .vh2-tools .vt-dev-screen img{width:46px;height:46px;}
+html body .vh2-tools .vt-dev-screen small{font:800 10px/1.2 'Inter',sans-serif !important;}
+html body .vh2-tools .vt-dev-screen b{font:900 15px/1.2 'Inter',sans-serif !important;margin:4px 0 3px;}
+html body .vh2-tools .vt-dev-screen span{font:600 12px/1.3 'Inter',sans-serif !important;}
+html body .vh2-tools .vt-dev-stats div{padding:7px 4px;}
+html body .vh2-tools .vt-dev-stats b{font:900 17px/1 'Inter',sans-serif !important;}
+html body .vh2-tools .vt-dev-stats small{font:700 11px/1.2 'Inter',sans-serif !important;margin-top:4px;white-space:nowrap;}
+html body .vh2-tools .vt-lab{gap:8px;padding:12px;}
+html body .vh2-tools .vt-lab-top{font:800 10.5px/1 'Inter',sans-serif !important;}
+html body .vh2-tools .vt-lab-core{padding:8px 10px;gap:10px;}
+html body .vh2-tools .vt-ring{width:54px;height:54px;}
+html body .vh2-tools .vt-ring > div{inset:5px;}
+html body .vh2-tools .vt-ring b{font:900 14px/1 'Inter',sans-serif !important;}
+html body .vh2-tools .vt-ring small{font:700 9px/1 'Inter',sans-serif !important;margin-top:2px;}
+html body .vh2-tools .vt-lab-best small{font:800 10px/1 'Inter',sans-serif !important;}
+html body .vh2-tools .vt-lab-best b{font:900 16px/1.1 'Inter',sans-serif !important;margin:4px 0 2px;}
+html body .vh2-tools .vt-lab-best span{font:500 11.5px/1.3 'Inter',sans-serif !important;}
+html body .vh2-tools .vt-lab-go{height:34px !important;}
+html body .vh2-tools .vt-pfc b{font-size:clamp(17px,1.4vw,20px) !important;}
+html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;}
+@media(max-width:700px){
+html body .vh2-tools{grid-template-columns:minmax(0,1fr) !important;gap:10px;}
+html body .vh2-tools .vt-dev{grid-row:auto;border-radius:16px 16px 16px 32px;}
+html body .vh2-tools .vt-pfc .pfc-mascot{height:96px !important;max-width:76px;margin-bottom:-12px;}
+html body .vh2-tools .vt-pfc small{display:none !important;}
+html body .vh2-tools .vt-pfc .pfc-go{display:inline-flex !important;}
+}
+@media(orientation:landscape) and (max-height:520px){
+html body .vh2-tools{grid-template-columns:repeat(3,minmax(0,1fr)) !important;max-width:none;gap:10px;}
+html body .vh2-tools .vt-dev{grid-row:auto;border-radius:16px 16px 16px 30px;}
+html body .vh2-tools .vt-dev-top,html body .vh2-tools .vt-dev-pad .vt-dpad{display:none;}
+html body .vh2-tools .vt-dev-screen img{width:38px;height:38px;}
+html body .vh2-tools .vt-dev-screen span{display:none;}
+html body .vh2-tools .vt-pfc{grid-template-columns:auto minmax(0,1fr);padding:8px 10px 10px 4px;}
+html body .vh2-tools .vt-pfc .pfc-mascot{height:84px !important;max-width:66px;margin-bottom:-10px;}
+html body .vh2-tools .vt-pfc small{display:none !important;}
+html body .vh2-tools .vt-pfc b{font-size:16px !important;}
+html body .vh2-tools .vt-lab-top{display:none;}
+html body .vh2-tools .vt-ring{width:46px;height:46px;}
+}
+
+
+html body #site-hero > #vh2-hero{order:0 !important;}
+html body #site-hero > #vh2-h-safety{order:1 !important;}
+html body #site-hero > section.vpn-rules.vpn-rules{order:2 !important;}
+html body #site-hero > #vh2-tools{order:3 !important;}
+html body #site-hero > #vh2-h-learn{order:4 !important;}
+html body #site-hero > #vh2-videos{order:5 !important;}
+html body #site-hero > #vh2-current{order:6 !important;}
+html body #site-hero > #vh2-mission-card{order:7 !important;}
+html body #vh2-tools .vh2-grid{grid-template-columns:repeat(5,minmax(0,1fr));}
+html body #vh2-tools .vh2-card.feat{grid-column:auto;}
+@media(max-width:1100px){ html body #vh2-tools .vh2-grid{grid-template-columns:repeat(2,minmax(0,1fr));} html body #vh2-tools .vh2-card.feat{grid-column:1 / -1;} }
+html body #site-hero > #vh2-whyhere{order:8 !important;}
+html body #site-hero > #vh2-why{order:9 !important;}
+html body #site-hero > #vh2-med{order:10 !important;}
+html body #site-hero > #vh2-explore{order:11 !important;}
+html body #site-hero > #vh2-kcomp{order:12 !important;}
+html body #site-hero > #vpn-learn-play{order:13 !important;}
+html body #site-hero > #vh2-community{order:14 !important;}
+html body #site-hero > #home-prayer{order:15 !important;}
+html body #site-hero > #vh2-foot{order:19 !important;}
+html body #site-hero > #vpn-getapp{order:20 !important;}
+html body #site-hero > #vh2-spike,
+html body #site-hero > #vpn-watch-first,
+html body #site-hero > #vh2-h-why{display:none !important;}
+html body #site-hero:not(.vh2-show-mission) > #vh2-whyhere,
+html body #site-hero:not(.vh2-show-mission) > #vh2-why,
+html body #site-hero:not(.vh2-show-mission) > #vh2-med,
+html body #site-hero:not(.vh2-show-kcomp) > #vh2-kcomp,
+html body #site-hero:not(.vh2-show-learn) > #vpn-learn-play,
+html body #site-hero:not(.vh2-show-community) > #vh2-community,
+html body #site-hero:not(.vh2-show-prayer) > #home-prayer{display:none !important;}
+html body #site-hero .vpn-musts .hero-btn-row{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px !important;align-items:start;}
+html body #site-hero .vpn-musts .hero-btn-row > *{margin:0 !important;min-width:0;width:auto !important;}
+html body #site-hero .vpn-musts .hero-btn-row > div:first-child,
+html body #site-hero .vpn-musts .hero-btn-row > .open,
+html body #site-hero .vpn-musts .hero-btn-row > .gl-panel,
+html body #site-hero .vpn-musts .hero-btn-row > div:has(details[open]),
+html body #site-hero .vpn-musts .hero-btn-row > #home-janoshik:has(#janoshik-body[style*="block"]){grid-column:1 / -1;}
+@media(max-width:700px){ html body #site-hero .vpn-musts .hero-btn-row{grid-template-columns:minmax(0,1fr);} }
+html body #site-hero .vpn-musts .qa-trigger,
+html body #site-hero .vpn-musts .sp-bar,
+html body #site-hero .vpn-musts summary,
+html body #site-hero .vpn-musts .sp-go,
+html body #site-hero .vpn-musts summary.sp-bar.vpn-unread{animation:none !important;text-shadow:none !important;}
+html body #site-hero .vpn-musts .sp-bar,html body #site-hero .vpn-musts .qa-trigger{box-shadow:none !important;}
+html body #site-hero > .vh2{margin-top:clamp(18px,3vw,34px);}
+.vh2-mc,.vh2-ex{box-sizing:border-box;width:100%;font-family:'Inter',system-ui,sans-serif;}
+.vh2-mc button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;padding:16px 18px;border-radius:16px;
+background:linear-gradient(135deg,rgba(255,63,128,0.10),rgba(154,92,255,0.08) 50%,rgba(47,180,255,0.08)),#0e0c18;border:1px solid rgba(255,255,255,0.12);color:#f4f5fb;transition:border-color .15s;}
+.vh2-mc button:hover{border-color:rgba(255,63,128,0.6);}
+.vh2-mc .ic{flex-shrink:0;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(255,63,128,0.15);}
+.vh2-mc .tx{flex:1;min-width:0;}
+.vh2-mc small.k{display:block;font:800 11px/1 'Inter',sans-serif !important;letter-spacing:0.12em;text-transform:uppercase;color:#ff7aa8;}
+.vh2-mc b{display:block;margin:5px 0 3px;font:800 18px/1.2 'Inter',sans-serif !important;color:#fff;}
+.vh2-mc span.d{display:block;font:500 13.5px/1.4 'Inter',sans-serif !important;color:rgba(214,220,240,0.75);}
+.vh2-mc .go{flex-shrink:0;padding:8px 12px;border-radius:10px;font:800 13px/1 'Inter',sans-serif !important;color:#fff;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);white-space:nowrap;}
+.vh2-ex h2,.vh2-ex > p{text-align:left !important;}
+.vh2-ex h2{margin:0 0 4px !important;font:800 20px/1.2 'Inter',sans-serif !important;color:#fff;}
+.vh2-ex > p{margin:0 0 12px !important;font:500 14px/1.45 'Inter',sans-serif !important;color:rgba(214,220,240,0.7);}
+.vh2-ex .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.vh2-ex .grid button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;cursor:pointer;padding:14px;border-radius:14px;
+background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#f4f5fb;transition:border-color .15s,transform .15s,background .15s;}
+.vh2-ex .grid button:hover,.vh2-ex .grid button[aria-expanded="true"]{border-color:var(--c);background:rgba(255,255,255,0.07);transform:translateY(-2px);}
+.vh2-ex .grid .ic{font-size:22px;line-height:1;}
+.vh2-ex .grid b{font:800 15px/1.2 'Inter',sans-serif !important;color:#fff;}
+.vh2-ex .grid small{font:500 12.5px/1.35 'Inter',sans-serif !important;color:rgba(214,220,240,0.7);}
+.vh2-ex .grid em{position:absolute;top:10px;right:10px;font-style:normal;padding:3px 7px;border-radius:99px;font:800 10px/1 'Inter',sans-serif !important;letter-spacing:0.06em;color:#03213a;background:#3ad8ff;}
+@media(max-width:900px){ .vh2-ex .grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:520px){ .vh2-mc .go{display:none;} .vh2-mc button{padding:14px;} }
+html[data-theme="light"] .vh2-mc button{background:#fff;color:#14112a;border-color:rgba(124,58,237,0.18);}
+html[data-theme="light"] .vh2-mc b,html[data-theme="light"] .vh2-ex h2,html[data-theme="light"] .vh2-ex .grid b{color:#14112a;}
+html[data-theme="light"] .vh2-mc span.d,html[data-theme="light"] .vh2-ex > p,html[data-theme="light"] .vh2-ex .grid small{color:#5a5575;}
+html[data-theme="light"] .vh2-mc .go{color:#14112a;background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.12);}
+html[data-theme="light"] .vh2-ex .grid button{background:#fff;color:#14112a;border-color:rgba(124,58,237,0.16);}
+html body #site-hero #home-flyers{order:18 !important;width:100%;box-sizing:border-box;margin:clamp(18px,3vw,34px) 0 0 !important;}
+html body #home-flyers > summary::after,html body #home-flyers > summary::before{display:none !important;content:none !important;}
+html body #site-hero > #vh2-foot.vh2-foot-bar{align-items:center;}
+body.vpn-v-home #site-hero > #vh2-foot.vh2-foot-bar{display:flex !important;}
+body:not(.vpn-v-home) #site-hero > #vh2-foot{display:none !important;}
+html body #site-hero > #vh2-foot.vh2-foot-bar{justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:14px !important;}
+#vh2-foot.vh2-foot-bar .vh2-foot-tx{flex:1 1 380px;min-width:0;}
+#vh2-foot.vh2-foot-bar .vh2-foot-tx p{margin:0 0 6px !important;}
+#vh2-foot.vh2-foot-bar #vpn-getapp{order:0 !important;flex:0 0 auto;margin:0 !important;width:auto !important;max-width:100%;}
+@media(max-width:640px){
+html body #site-hero > #vh2-foot.vh2-foot-bar{flex-direction:column;align-items:stretch;text-align:center;gap:12px;padding:16px !important;min-height:0 !important;contain-intrinsic-size:auto 160px !important;}
+#vh2-foot.vh2-foot-bar .vh2-foot-tx{flex:0 0 auto;}
+#vh2-foot.vh2-foot-bar .vh2-foot-tx p{font-size:13px !important;line-height:1.5 !important;}
+#vh2-foot.vh2-foot-bar .vh2-foot-tx .links{justify-content:center;}
+#vh2-foot.vh2-foot-bar #vpn-getapp{align-self:center;}
+}
+body.vpn-v-home .site-footer{display:none !important;}
+@media(max-width:640px){
+html body .site-footer{margin-top:16px !important;padding:14px 16px !important;}
+html body .site-footer .footer-text{font-size:11px !important;line-height:1.6 !important;letter-spacing:0.06em !important;}
+html body .site-footer .footer-glow{display:none !important;}
+}
+
+</style>
+<script>(function(){var b=document.getElementById('vpnSearchBar'),s=document.querySelector('.vpn-safety');if(b&&s&&s.parentElement!==b)b.appendChild(s);})(); /* READ ME FIRST goes under the search box before the page shows */
+if(window.vpnTopReady)vpnTopReady();document.addEventListener('DOMContentLoaded',function(){var s=document.getElementById('vpn-early');if(s)s.remove();});</script>
 
   <!-- KNOW THIS FIRST — the three must-reads + the site disclaimer, above the hero -->
   <style>
@@ -10098,7 +10386,7 @@ window.vpnBadgeGo = function(view, id){
         <span style="font-family:'Bebas Neue',sans-serif;font-size:0.75rem;letter-spacing:0.2em;padding:0.2rem 0.65rem;background:rgba(255,45,120,0.12);border:1px solid rgba(255,45,120,0.45);color:var(--neon-pink);">⭐ PLEASE WATCH</span>
         <div style="font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:0.1em;color:#fff;">🧪 How to Reconstitute a Research Peptide — Researcher Glowrilla · PIN &amp; PRAY</div>
       </div>
-      <video src="peptide-tutorial.mp4" poster="video-poster.jpg" controls playsinline preload="none" style="width:100%;display:block;max-height:540px;object-fit:contain;background:#000;"></video>
+      <video src="peptide-tutorial.mp4" poster="video-poster-800.webp?v=1" controls playsinline preload="none" style="width:100%;display:block;max-height:540px;object-fit:contain;background:#000;"></video>
       <div style="padding:0.6rem 1.4rem;background:rgba(255,45,120,0.04);font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,200,220,0.7);">For research use only · Not for human consumption · 21+ · Consult a licensed professional</div>
     </div>
 
@@ -16750,6 +17038,23 @@ function vpnFilterShopVault(){
      RUQYAH ISLAMIC HEALING VIEW
      ══════════════════════════════════════════════════════════ -->
 <div class="view" id="view-ruqyah">
+  <!-- Self Ruqyah site: pinned at the very top -->
+  <style>
+    #view-ruqyah > .rq-site{display:flex;align-items:center;gap:1rem;box-sizing:border-box;margin:0 0 1rem;padding:1rem 1.1rem;border-radius:18px;text-decoration:none !important;background:linear-gradient(120deg,rgba(0,200,83,0.2),rgba(255,214,0,0.1)),#07140d;border:1px solid rgba(0,200,83,0.55);box-shadow:0 14px 34px -20px rgba(0,200,83,0.9);transition:transform .15s,border-color .15s;}
+    #view-ruqyah > .rq-site:hover{transform:translateY(-2px);border-color:#ffd600;}
+    #view-ruqyah > .rq-site:focus-visible{outline:2px solid #ffd600;outline-offset:3px;}
+    .rq-site .rs-ic{flex:0 0 auto;display:grid;place-items:center;width:3rem;height:3rem;border-radius:14px;background:rgba(0,200,83,0.18);color:#ffd600;font-size:1.6rem;line-height:1;}
+    .rq-site .rs-tx{flex:1;min-width:0;font-family:'Inter',system-ui,sans-serif;}
+    .rq-site .rs-tx b{display:block;font-size:1.12rem;font-weight:800;line-height:1.25;color:#fff;}
+    .rq-site .rs-tx small{display:block;margin-top:0.25rem;font-size:0.88rem;font-weight:500;line-height:1.45;color:rgba(220,240,228,0.82);}
+    .rq-site .rs-go{flex:0 0 auto;padding:0.6rem 1rem;border-radius:999px;background:#00c853;color:#04130a;font:800 0.92rem/1.2 'Inter',system-ui,sans-serif;white-space:nowrap;}
+    @media(max-width:600px){ #view-ruqyah > .rq-site{flex-wrap:wrap;} .rq-site .rs-go{width:100%;box-sizing:border-box;text-align:center;} }
+  </style>
+  <a class="rq-site" href="https://selfruqyah.psik1435.workers.dev/#home" target="_blank" rel="noopener" data-vt-skip data-px-skip>
+    <span class="rs-ic" aria-hidden="true">☽</span>
+    <span class="rs-tx"><b>Self Ruqyah: the full guide</b><small>Guided sessions with a timer, the surahs in Arabic and English, and a daily protection routine. Free, and works offline.</small></span>
+    <span class="rs-go">Open Self Ruqyah ↗</span>
+  </a>
   <div class="view-hero" style="--vh1:#00c853;--vh2:#ffd600;background:#000;">
     <div class="vh-inner">
       <div class="vh-icon">☽</div>
@@ -16910,7 +17215,7 @@ function vpnFilterShopVault(){
     </summary>
     <div style="background:rgba(0,10,5,0.99);border:2px solid rgba(0,200,83,0.5);border-top:none;border-radius:0 0 8px 8px;overflow:hidden;">
       <div style="position:relative;background:#000;aspect-ratio:16/9;">
-        <video id="rq-vid-1" playsinline webkit-playsinline controls preload="metadata" style="width:100%;height:100%;object-fit:contain;display:block;">
+        <video id="rq-vid-1" playsinline webkit-playsinline controls preload="none" style="width:100%;height:100%;object-fit:contain;display:block;">
           <source src="whatisselfruqyah.mp4" type="video/mp4; codecs=avc1">
           <source src="whatisselfruqyah.mp4" type="video/mp4">
         </video>
@@ -17158,7 +17463,7 @@ function vpnFilterShopVault(){
       <!-- Video 2: Lost Due to Magic -->
       <div style="background:rgba(0,10,5,0.99);border:1px solid rgba(255,214,0,0.35);border-top:3px solid #ffd600;border-radius:8px;overflow:hidden;position:relative;">
         <div style="position:relative;background:#000;aspect-ratio:16/9;">
-          <video id="rq-vid-2" playsinline webkit-playsinline controls preload="metadata" style="width:100%;height:100%;object-fit:contain;display:block;">
+          <video id="rq-vid-2" playsinline webkit-playsinline controls preload="none" style="width:100%;height:100%;object-fit:contain;display:block;">
             <source src="lostduetomagic.mp4" type="video/mp4; codecs=avc1">
             <source src="lostduetomagic.mp4" type="video/mp4">
           </video>
@@ -17175,7 +17480,7 @@ function vpnFilterShopVault(){
       <!-- Video 3: Surah Falaq & Naas -->
       <div style="background:rgba(0,10,5,0.99);border:1px solid rgba(0,200,83,0.35);border-top:3px solid #00c853;border-radius:8px;overflow:hidden;position:relative;">
         <div style="position:relative;background:#000;aspect-ratio:16/9;">
-          <video id="rq-vid-3" playsinline webkit-playsinline controls preload="metadata" style="width:100%;height:100%;object-fit:contain;display:block;">
+          <video id="rq-vid-3" playsinline webkit-playsinline controls preload="none" style="width:100%;height:100%;object-fit:contain;display:block;">
             <source src="surahfalaqsurahnas.mp4" type="video/mp4; codecs=avc1">
             <source src="surahfalaqsurahnas.mp4" type="video/mp4">
           </video>
@@ -18117,11 +18422,14 @@ function csvFilter(cat, btn) {
     var newSrcs={}, seen={};
     var latest=document.getElementById('cs-sec-latest');
     if(latest){ [].forEach.call(latest.querySelectorAll('img'),function(im){ newSrcs[im.getAttribute('src')]=1; }); }
+    /* look up every grid before moving anything: checking styles between moves recalculated the whole page each time */
+    var gridEls=new Map();
+    [].forEach.call(view.querySelectorAll('details.csv-section div'),function(d){ var p=d.parentElement; if(p && !gridEls.has(p) && d.querySelector('img')) gridEls.set(p,(p.getAttribute('style')||'').indexOf('display:grid')!==-1 || getComputedStyle(p).display==='grid'); });
     secs.forEach(function(sec){
       // every card = an element holding exactly one zoomable image, sitting directly in a grid
       var items=[].slice.call(sec.querySelectorAll('div')).filter(function(d){
         var p=d.parentElement; if(!p) return false;
-        var g=(p.getAttribute('style')||'').indexOf('display:grid')!==-1 || getComputedStyle(p).display==='grid';
+        var g=gridEls.get(p);
         return g && d.querySelectorAll('img').length===1 && !d.closest('[data-vv]');
       });
       items.forEach(function(card){
@@ -28751,6 +29059,16 @@ const SUPA_URL = 'https://uyefbiupwwmcxsysztkf.supabase.co';
 const SUPA_KEY = 'sb_publishable_RkrTBUzQGd2UYcCIPASHSg_nBgn8qDL';
 
 let supaClient = null;
+/* The database library is fetched when first needed, not before the page can show */
+let _supaLib = null;
+function supaReady() {
+  if (window.supabase) return Promise.resolve();
+  if (!_supaLib) _supaLib = new Promise(function(done){
+    var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    s.onload = done; s.onerror = function(){ _supaLib = null; done(); }; document.head.appendChild(s);
+  });
+  return _supaLib;
+}
 function getSupaClient() {
   if (!supaClient && window.supabase && SUPA_URL && SUPA_KEY) {
     supaClient = window.supabase.createClient(SUPA_URL, SUPA_KEY);
@@ -28812,6 +29130,7 @@ function storeLocally(key, report) {
 
 // Load all reports from Supabase into reportStore on page load
 async function loadReportsFromDB() {
+  await supaReady();
   const client = getSupaClient();
   if (!client) return;
   (async function() {
@@ -28857,6 +29176,7 @@ async function loadReportsFromDB() {
 }
 
 async function saveReportToDB(vendorId, peptide, testType, reportObj) {
+  await supaReady();
   const client = getSupaClient();
   if (!client) return false;
   try {
@@ -30759,7 +31079,7 @@ function determineMetadataSource() {
 
 document.addEventListener('DOMContentLoaded', function() {
   renderPeptideIndex();
-  loadReportsFromDB();
+  window.addEventListener('load', function(){ setTimeout(loadReportsFromDB, 3000); });
   qgRender();
   studiesRender();
   initAdminUploadPanel();
@@ -34421,6 +34741,8 @@ body.vpnadmin-on [style*="cursor:zoom-in"]{position:relative;}
     var tap = document.getElementById(pair[1]);
     if(!vid||!tap) return;
     vid.muted=false;
+    // the first frame loads when the video comes into view, not when the site opens
+    if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); if(vid.paused) vid.preload='metadata'; } },{rootMargin:'300px'}); io.observe(vid); }
     vid.addEventListener('play', function(){ tap.style.display='none'; vid.muted=false; var bg=document.getElementById('vpn-bg-audio'); if(bg&&!bg.paused) bg.pause(); });
     // no autoplay: these sit on a hidden page, and playing them made every phone download ~16 MB of video
     vid.addEventListener('touchstart', function(){ vid.play(); }, {once:true, passive:true});
@@ -34616,7 +34938,8 @@ html[data-theme="light"] #vpn-mp-chip{background:#fff;border-color:#2e9e3f;} htm
 <script>
 // PWA service worker + install prompt
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  // after loading: saving the offline copy must not compete with opening the page
+  window.addEventListener('load', function(){ setTimeout(function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }, 4000); });
 }
 window._vpnDeferredInstall = null; var _vpnDeferredInstall = null;
 window.addEventListener('beforeinstallprompt', function(e){
@@ -35445,7 +35768,14 @@ window.addEventListener('appinstalled', function(){
     if(chips.length){ var jl=document.createElement('div'); jl.className='vh2-jl'; jl.textContent='JUMP TO ↓'; inner.appendChild(jl); inner.appendChild(badges); }
     if(extras.children.length){ extras.style.marginTop='0.9rem'; inner.appendChild(extras); }
   }
-  function run(){ [].forEach.call(document.querySelectorAll('.view .view-hero'), upgrade); }
+  function run(){
+    // the open page first; the closed ones in small slices so the phone stays responsive
+    var all=[].filter.call(document.querySelectorAll('.view .view-hero'),function(x){ return !x.classList.contains('vh2'); }), later=[];
+    all.forEach(function(x){ var v=x.closest('.view'); if(v && v.classList.contains('active')) upgrade(x); else later.push(x); });
+    (function slice(){ var t=performance.now(); while(later.length && performance.now()-t<14) upgrade(later.shift()); if(later.length) setTimeout(slice,30); })();
+  }
+  var _hsv=window.showView;
+  if(typeof _hsv==='function') window.showView=function(id){ var v=document.getElementById('view-'+id); if(v) [].forEach.call(v.querySelectorAll('.view-hero'),upgrade); return _hsv.apply(this,arguments); };
   window.vpnHeroV2 = run;
   function later(){ setTimeout(run, 150); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', later); else later();
@@ -35811,10 +36141,11 @@ window.addEventListener('appinstalled', function(){
   }
   var SKIP = '.view-hero, .vh2, #glp-avoid, svg, video, iframe, canvas, table, form, input, select, textarea, .b3-gal, [data-px-skip], .pm-calc, .calc-wrap';
   // collapsible bars: shared by the section pages and the home page extras
-  function bars(view){
+  function bars(view){ barList([].slice.call(view.querySelectorAll('details > summary:not(.px-sum)'))); }
+  function barList(all){
     /* Same result as before, done in phases (read → write → read → write) instead of per bar:
        alternating per bar forced a full-page style recalculation for every bar on the page. */
-    var list = [].filter.call(view.querySelectorAll('details > summary:not(.px-sum)'), function(s){ return !s.closest(SKIP); });
+    var list = all.filter(function(s, i){ return !s.closest(SKIP) && all.indexOf(s) === i; });
     if (!list.length) return;
     // 1. read: accent colours (before the new classes change any borders)
     var accents = list.map(function(s){ return accentOf(s.parentElement) || accentOf(s); });
@@ -35904,13 +36235,16 @@ window.addEventListener('appinstalled', function(){
   function run(){
     document.querySelectorAll('.view').forEach(function(v){ if (v.offsetParent || v.classList.contains('active')) skin(v); });
     // the home page and the news feed keep their own design, but their collapsible bars get the same clean style
+    var todo = []; // collected first, styled together: one bar at a time made the browser recalculate the whole page per bar
+    function take(root){ todo.push.apply(todo, root.querySelectorAll('details > summary:not(.px-sum)')); }
     document.querySelectorAll('details > summary:not(.px-sum)').forEach(function(s){
       if (s.classList.contains('sp-bar') || s.closest('.vpn-rules, #dg, [data-px-skip]')) return;
       var v = s.closest('.view'); if (v && v.id !== 'view-home') return; // section pages are handled by skin() when they open
-      var d = s.parentElement; if (d.closest('.px-on')) { bars(d.parentElement); return; }
+      var d = s.parentElement; if (d.closest('.px-on')) { take(d.parentElement); return; }
       var w = document.createElement('div'); w.className = 'px-on'; w.style.display = 'contents'; // invisible wrapper: scopes the style to this bar only
-      d.before(w); w.appendChild(d); bars(w);
+      d.before(w); w.appendChild(d); take(w);
     });
+    barList(todo);
   }
   var _sv = window.showView;
   if (typeof _sv === 'function') window.showView = function(){ var r = _sv.apply(this, arguments); setTimeout(run, 60); return r; };
