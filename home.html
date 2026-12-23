@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#0d0a1c"><style>html:not([data-theme=light]){background:#0d0a1c}</style>
 <link rel="icon" href="favicon.ico?v=19" sizes="48x48"><link rel="icon" href="icon-192.png?v=19" type="image/png" sizes="192x192"><link rel="icon" href="icon-32.png?v=19" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png?v=19">
 <meta charset="UTF-8">
+<script>/* Ruqyah has its own website now: old #ruqyah links go straight there */(function(){function r(){if(/^#ruqyah$/i.test(location.hash))location.replace('https://selfruqyah.org/');}r();window.addEventListener('hashchange',r);})();</script>
 <script>(function(){try{if(localStorage.getItem('vpn_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Animations only draw when someone can see them: not in a background tab, not on hidden or transparent canvases. Saves phone memory/battery (iOS reloads pages that use too much). */window.vpnAnimOK=function(c){if(document.hidden||!c)return false;var now=Date.now();if(c.__aokT&&now-c.__aokT<600)return c.__aok;c.__aokT=now;return(c.__aok=window.vpnAnimCheck(c));};window.vpnAnimCheck=function(c){try{if(!c.isConnected)return false;var r=c.getBoundingClientRect();if(!r.width||!r.height)return false;for(var x=c;x&&x.nodeType===1;x=x.parentElement){var s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<0.02)return false;}return true;}catch(e){return true;}};window.vpnTouch=matchMedia('(pointer:coarse)').matches;window.vpnOnWidth=function(fn){var w=window.innerWidth;window.addEventListener('resize',function(){if(window.vpnTouch&&window.innerWidth===w)return;w=window.innerWidth;fn();});};</script>
@@ -213,7 +214,7 @@ if(home)setTimeout(show,2500);else{setTimeout(window.vpnTopReady,2500);document.
     }
     /* Views that live OUTSIDE #site-hero — give them the sidebar offset */
     #view-about, #view-contact, #view-intel-feed,
-    #view-quick-guide, #view-workouts, #view-cheatsheets, #view-studies, #view-ruqyah {
+    #view-quick-guide, #view-workouts, #view-cheatsheets, #view-studies {
       margin-left: 272px !important;
       width: calc(100% - 272px) !important;
       box-sizing: border-box;
@@ -222,7 +223,7 @@ if(home)setTimeout(show,2500);else{setTimeout(window.vpnTopReady,2500);document.
   }
   @media(max-width:900px) {
     #view-about, #view-contact, #view-intel-feed,
-    #view-quick-guide, #view-workouts, #view-cheatsheets, #view-studies, #view-ruqyah {
+    #view-quick-guide, #view-workouts, #view-cheatsheets, #view-studies {
       margin-left: 0 !important;
       width: 100% !important;
       padding: 0 1rem 1.5rem !important;
@@ -4094,7 +4095,7 @@ document.addEventListener('keydown', function(e){
     <!-- FAITH -->
     <div class="mnav-section-label">☽ FAITH</div>
     <div class="mnav-grid">
-      <button class="mnav-card wide" style="color:#00ff64;border-color:rgba(0,255,100,0.4);" onclick="mobileNav('ruqyah')"><span class="mnav-icon">☽</span><span class="mnav-label">RUQYAH SPIRITUAL HEALING</span></button>
+      <a href="https://selfruqyah.org/" class="mnav-card wide" style="color:#00ff64;border-color:rgba(0,255,100,0.4);"><span class="mnav-icon">☽</span><span class="mnav-label">RUQYAH SPIRITUAL HEALING</span></a>
     </div>
 
     <!-- INFO -->
@@ -4460,7 +4461,7 @@ document.addEventListener('keydown', function(e){
     <button class="sb-item" data-view="cancer" onclick="showView('cancer');setSbActive(this)"><span class="sb-icon">🎗️</span>Cancer &amp; Peptides</button>
     <button class="sb-item" data-view="studies" onclick="showView('studies');setSbActive(this)"><span class="sb-icon">📊</span>Research Studies</button>
     <button class="sb-item" data-view="videos" onclick="showView('videos');setSbActive(this)"><span class="sb-icon">▶️</span>Doctor Videos</button>
-    <button class="sb-item" data-view="ruqyah" onclick="showView('ruqyah');setSbActive(this)"><span class="sb-icon">☽</span>Ruqyah Spiritual Healing</button>
+    <a href="https://selfruqyah.org/" class="sb-item" data-view="ruqyah"><span class="sb-icon">☽</span>Ruqyah Spiritual Healing</a>
   </details>
 
   <details class="sb-grp" open>
@@ -9012,22 +9013,6 @@ window.vpnBadgeGo = function(view, id){
               <a class="vtx-go" href="https://pepfitcoach.com/" target="_blank" rel="noopener" aria-label="Open PepFitCoach (opens in a new tab)">Get your plan <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-
-          <div class="vtx-card" style="--c:#b45cff;--c2:#ff4fc0">
-            <button type="button" class="vtx-head" aria-expanded="false">
-              <img class="vtx-ico" src="pm-icon-192.png?v=8" alt="" width="48" height="48">
-              <span class="vtx-name"><small>Peptide match</small><b>Match Lab</b></span>
-              <span class="vtx-chev" aria-hidden="true"></span>
-            </button>
-            <div class="vtx-body">
-              <p class="vtx-desc">Pick your goals and get a ranked list of research peptides, why each matches, and a printable report.</p>
-              <div class="vtx-hl vtx-hl-row">
-                <span class="vtx-ring"><b>3/3</b><small>goals</small></span>
-                <span class="vtx-match"><small>Top match</small><b>BPC-157</b><em>Gut · Skin · Inflammation</em></span>
-              </div>
-              <a class="vtx-go" href="https://pepmatchme.psik1435.workers.dev/" aria-label="Open Peptide Match">Find my match <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
         </div>
         <style id="vtx-style">
           /* Home tool cards: one shared design, an accent colour per tool. Phones: tap a row to open it. */
@@ -9071,9 +9056,9 @@ window.vpnBadgeGo = function(view, id){
           #vtx-tools .vtx-go span{transition:transform .15s;}
           #vtx-tools .vtx-go:hover span{transform:translateX(3px);}
 
-          /* tablet + desktop: three matching cards, always open, buttons lined up at the bottom */
+          /* tablet + desktop: two matching cards, always open, buttons lined up at the bottom */
           @media(min-width:700px){
-            #vtx-tools{grid-template-columns:repeat(3,1fr);gap:14px;}
+            #vtx-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
             #vtx-tools .vtx-card{display:flex;flex-direction:column;}
             #vtx-tools .vtx-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 20px 40px -24px var(--c);}
             #vtx-tools .vtx-head{cursor:default;padding:18px 18px 14px;}
@@ -9314,6 +9299,41 @@ window.vpnBadgeGo = function(view, id){
 })();
 </script>
 
+
+  <!-- PepMatchMe: sits after the Must Read safety guides, so people meet the GLP warning first -->
+  <style id="vpm-style">
+    html body #site-hero > #vh2-match{order:2 !important;} /* same number as the safety guides, and later in the page = right below them */
+    #vh2-match .vpm{--c:#b45cff;--c2:#ff4fc0;position:relative;overflow:hidden;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 16px 16px;border-radius:20px;
+      font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:left;border:1px solid rgba(180,92,255,0.3);background:radial-gradient(90% 140% at 100% 0%,rgba(255,79,192,0.14),transparent 60%),linear-gradient(180deg,#1a1229,#0e0c17 75%);}
+    #vh2-match .vpm::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c),var(--c2));}
+    #vh2-match .vpm *{box-sizing:border-box;letter-spacing:0;text-shadow:none;}
+    #vh2-match .vpm-main{display:flex;align-items:flex-start;gap:14px;min-width:0;}
+    #vh2-match .vpm-ico{width:56px;height:56px;flex-shrink:0;border-radius:14px;box-shadow:0 0 0 1px rgba(180,92,255,0.45),0 8px 20px -10px var(--c);}
+    #vh2-match .vpm-tx{min-width:0;}
+    #vh2-match .vpm-tx small{display:block;font-size:11.5px !important;line-height:1.3 !important;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#cf93ff;}
+    #vh2-match .vpm-tx b{display:block;margin-top:2px;font-size:20px !important;line-height:1.25 !important;font-weight:800;color:#fff;}
+    #vh2-match .vpm-tx p{margin:6px 0 0;font-size:14.5px !important;line-height:1.5 !important;font-weight:500;color:rgba(235,232,255,0.78);}
+    #vh2-match .vpm-go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 24px;border-radius:12px;text-decoration:none;white-space:nowrap;
+      font-size:15px !important;line-height:1 !important;font-weight:800;color:#fff !important;background:linear-gradient(90deg,#9a3df0,#d92a9c);box-shadow:0 12px 26px -14px var(--c);transition:transform .15s,filter .15s;}
+    #vh2-match .vpm-go:hover{transform:translateY(-1px);filter:brightness(1.1);}
+    #vh2-match .vpm-go:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+    @media(min-width:700px){ #vh2-match .vpm{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:22px 24px;} #vh2-match .vpm-main{align-items:center;gap:18px;} #vh2-match .vpm-ico{width:68px;height:68px;border-radius:16px;} }
+    @media(min-width:1200px){ #vh2-match .vpm{padding:26px 30px;} #vh2-match .vpm-ico{width:76px;height:76px;} #vh2-match .vpm-tx b{font-size:23px !important;} #vh2-match .vpm-tx p{font-size:16px !important;} #vh2-match .vpm-go{min-height:52px;padding:0 32px;} }
+    html[data-theme="light"] #vh2-match .vpm{background:radial-gradient(90% 140% at 100% 0%,rgba(255,79,192,0.12),transparent 60%),#fff;border-color:rgba(140,60,220,0.28);}
+    html[data-theme="light"] #vh2-match .vpm-tx small{color:#8427c9;}
+    html[data-theme="light"] #vh2-match .vpm-tx b{color:#16131f;}
+    html[data-theme="light"] #vh2-match .vpm-tx p{color:rgba(22,19,31,0.76);}
+    @media(prefers-reduced-motion:reduce){ #vh2-match .vpm-go{transition:none;} }
+  </style>
+  <section id="vh2-match" class="vh2" data-vt-skip data-px-skip aria-label="PepMatchMe peptide match">
+    <div class="vpm">
+      <div class="vpm-main">
+        <img class="vpm-ico" src="pm-icon-192.png?v=8" alt="" width="76" height="76" loading="lazy">
+        <div class="vpm-tx"><small>Read the safety guides first, then</small><b>PepMatchMe</b><p>Pick your goals and get a ranked list of research peptides, why each matches, and a printable report.</p></div>
+      </div>
+      <a class="vpm-go" href="https://pepmatchme.psik1435.workers.dev/" aria-label="Open PepMatchMe, the peptide match tool">Find my match <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 
   <section id="vh2-tools" class="vh2" data-vt-skip aria-label="Tools">
     <div class="vh2-h"><div><div class="k">Tools</div><h2>Research tools</h2></div></div>
@@ -9635,7 +9655,7 @@ details > summary .vpn-copy-btn { margin-left: auto; }
 .view a[style*="display:flex"] span[style*="white-space:nowrap"], .view div[style*="justify-content:space-between"] > span[style*="white-space:nowrap"] { white-space: normal !important; }
 .vh-badge { font-size: 0.7rem !important; }
 .vh-eyebrow, .ms-badge, .ms-stat-lbl, .if-stat-label { font-size: 0.7rem !important; }
-#view-shops span, #view-ruqyah span { font-size: max(0.7rem, 1em); }
+#view-shops span { font-size: max(0.7rem, 1em); }
 .vh-title { font-size: clamp(1.6rem, 8.5vw, 2.4rem) !important; line-height: 1.05; overflow-wrap: anywhere; }
 .vh-sub { font-size: 0.95rem !important; line-height: 1.5; }
 .section-title { overflow-wrap: anywhere; }
@@ -17031,810 +17051,6 @@ function vpnFilterShopVault(){
       🛡️ Everything listed here is strictly for <strong style="color:rgba(255,200,180,0.9);">research and educational purposes only.</strong> Not for human or veterinary use. This community, its administrators, and its members accept no responsibility for purchases, products, or outcomes. Always consult a licensed medical professional. 21+ only. Always ask for COAs.
     </div>
 
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════════════════════
-     RUQYAH ISLAMIC HEALING VIEW
-     ══════════════════════════════════════════════════════════ -->
-<div class="view" id="view-ruqyah">
-  <!-- Self Ruqyah site: pinned at the very top -->
-  <style>
-    #view-ruqyah > .rq-site{display:flex;align-items:center;gap:1rem;box-sizing:border-box;margin:0 0 1rem;padding:1rem 1.1rem;border-radius:18px;text-decoration:none !important;background:linear-gradient(120deg,rgba(0,200,83,0.2),rgba(255,214,0,0.1)),#07140d;border:1px solid rgba(0,200,83,0.55);box-shadow:0 14px 34px -20px rgba(0,200,83,0.9);transition:transform .15s,border-color .15s;}
-    #view-ruqyah > .rq-site:hover{transform:translateY(-2px);border-color:#ffd600;}
-    #view-ruqyah > .rq-site:focus-visible{outline:2px solid #ffd600;outline-offset:3px;}
-    .rq-site .rs-ic{flex:0 0 auto;display:grid;place-items:center;width:3rem;height:3rem;border-radius:14px;background:rgba(0,200,83,0.18);color:#ffd600;font-size:1.6rem;line-height:1;}
-    .rq-site .rs-tx{flex:1;min-width:0;font-family:'Inter',system-ui,sans-serif;}
-    .rq-site .rs-tx b{display:block;font-size:1.12rem;font-weight:800;line-height:1.25;color:#fff;}
-    .rq-site .rs-tx small{display:block;margin-top:0.25rem;font-size:0.88rem;font-weight:500;line-height:1.45;color:rgba(220,240,228,0.82);}
-    .rq-site .rs-go{flex:0 0 auto;padding:0.6rem 1rem;border-radius:999px;background:#00c853;color:#04130a;font:800 0.92rem/1.2 'Inter',system-ui,sans-serif;white-space:nowrap;}
-    @media(max-width:600px){ #view-ruqyah > .rq-site{flex-wrap:wrap;} .rq-site .rs-go{width:100%;box-sizing:border-box;text-align:center;} }
-  </style>
-  <a class="rq-site" href="https://selfruqyah.psik1435.workers.dev/#home" target="_blank" rel="noopener" data-vt-skip data-px-skip>
-    <span class="rs-ic" aria-hidden="true">☽</span>
-    <span class="rs-tx"><b>Self Ruqyah: the full guide</b><small>Guided sessions with a timer, the surahs in Arabic and English, and a daily protection routine. Free, and works offline.</small></span>
-    <span class="rs-go">Open Self Ruqyah ↗</span>
-  </a>
-  <div class="view-hero" style="--vh1:#00c853;--vh2:#ffd600;background:#000;">
-    <div class="vh-inner">
-      <div class="vh-icon">☽</div>
-      <div>
-        <div class="vh-title" style="color:#00c853;">RUQYAH SPIRITUAL HEALING</div>
-        <div class="vh-sub">Quranic healing for spiritual affliction: witchcraft and black magic (sihr), jinn possession and the evil eye · Dua · Sidr · Self-ruqyah you can do at home</div>
-        <div class="vh-badges"><span class="vh-badge" style="border-color:rgba(0,200,83,0.5);color:#00c853;">QURAN</span><span class="vh-badge" style="border-color:rgba(0,200,83,0.5);color:#00c853;">SUNNAH</span><span class="vh-badge" style="border-color:rgba(255,214,0,0.4);color:#ffd600;">SIDR</span><span class="vh-badge" style="border-color:rgba(255,214,0,0.4);color:#ffd600;">DUA</span></div>
-      </div>
-    </div>
-    <div class="vh-accent-line" style="background:linear-gradient(90deg,transparent,#00c853,#ffd600,transparent);"></div>
-  </div>
-
-  <!-- START HERE: what ruqyah is, explained for every reader -->
-  <section class="rq-intro" data-vt-skip aria-labelledby="rq-intro-h">
-    <div class="rq-kick">☽ New to ruqyah? Start here</div>
-    <h2 id="rq-intro-h">Healing through prayer, explained for everyone</h2>
-    <p class="rq-lead"><b>Ruqyah</b> is the Islamic practice of reciting verses of the Quran and prayers of the Prophet ﷺ over yourself or someone else, asking God for healing. There are no charms, potions or secret rituals: it is prayer, often with water or oil that has been prayed over. Muslims use it for illness and anxiety, and for what Islamic tradition calls <b>spiritual afflictions</b>: the <b>evil eye</b> (harm from envy), <b>sihr</b> (witchcraft or black magic) and <b>harm from jinn</b>, including possession.</p>
-    <div class="rq-ways">
-      <div class="rq-way">
-        <div class="rq-ic">☪️</div>
-        <b>If you're Muslim</b>
-        <p>Ruqyah is a Sunnah practice you can do yourself: recite Al-Fatiha, Ayat al-Kursi and the last three surahs (Al-Ikhlas, Al-Falaq, An-Nas) with sincere intention and trust that healing comes only from Allah.</p>
-      </div>
-      <div class="rq-way">
-        <div class="rq-ic">✝️</div>
-        <b>If you're Christian</b>
-        <p>It's close to praying over the sick and anointing with oil (James 5:14–15), and to deliverance prayer. It's prayer to the one God of Abraham, and Islam honors Jesus (Isa) as a prophet who healed the sick by God's permission.</p>
-      </div>
-      <div class="rq-way">
-        <div class="rq-ic">🧠</div>
-        <b>If you're agnostic or atheist</b>
-        <p>You don't have to share the belief to understand it. Think of it as a structured practice of calm recitation, slow breathing, focus and support from others. Studies on prayer and religious coping link them with lower stress for people who practice them. Whether there's more to it than that is a question of faith, not something science can test.</p>
-      </div>
-    </div>
-    <div class="rq-safe"><b>Stay safe:</b> real ruqyah is free and never involves harm, isolation, being touched inappropriately, amulets, or paying large sums. Be wary of any "healer" who asks for those. Always see a doctor or mental-health professional for physical or emotional symptoms too; ruqyah is meant to go alongside care, not replace it.</div>
-  </section>
-  <style>
-    .rq-intro{margin:0 0 1.25rem;padding:1.25rem 1.3rem;border-radius:14px;background:linear-gradient(160deg,rgba(0,200,83,0.10),rgba(0,0,0,0.6) 55%),#05110a;border:1px solid rgba(0,200,83,0.35);}
-    .rq-kick{font:800 12px/1 'Inter',system-ui,sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#00c853;}
-    .rq-intro h2{margin:0.45rem 0 0.6rem !important;font:800 clamp(20px,3.2vw,26px)/1.2 'Inter',system-ui,sans-serif !important;letter-spacing:-0.01em !important;color:#f2fff6 !important;-webkit-text-fill-color:#f2fff6 !important;text-transform:none !important;text-shadow:none !important;}
-    .rq-lead{margin:0 0 1rem !important;font:500 16px/1.6 'Inter',system-ui,sans-serif !important;color:rgba(225,245,232,0.88) !important;}
-    .rq-lead b{color:#fff;}
-    .rq-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem;}
-    .rq-way{padding:0.95rem 1rem;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);}
-    .rq-way .rq-ic{font-size:22px;margin-bottom:0.35rem;}
-    .rq-way > b{display:block;font:800 15.5px/1.3 'Inter',system-ui,sans-serif;color:#ffd600;margin-bottom:0.35rem;}
-    .rq-way p{margin:0 !important;font:500 14.5px/1.55 'Inter',system-ui,sans-serif !important;color:rgba(225,245,232,0.85) !important;}
-    .rq-safe{margin-top:0.9rem;padding:0.75rem 0.95rem;border-radius:10px;border-left:4px solid #ffb300;background:rgba(255,179,0,0.08);font:500 14.5px/1.55 'Inter',system-ui,sans-serif;color:rgba(255,240,215,0.9);}
-    .rq-safe b{color:#ffd27a;}
-    @media(max-width:860px){ .rq-ways{grid-template-columns:1fr;} }
-    html[data-theme="light"] .rq-intro{background:#f3fbf5;border-color:rgba(0,140,60,0.25);}
-    html[data-theme="light"] .rq-intro h2{color:#0f2a18 !important;-webkit-text-fill-color:#0f2a18 !important;}
-    html[data-theme="light"] .rq-lead,html[data-theme="light"] .rq-way p{color:#2c3d31 !important;}
-    html[data-theme="light"] .rq-lead b{color:#0f2a18;}
-    html[data-theme="light"] .rq-way{background:#fff;border-color:rgba(0,0,0,0.08);}
-    html[data-theme="light"] .rq-way > b{color:#8a6a00;}
-    html[data-theme="light"] .rq-safe{color:#5a4100;}
-    html[data-theme="light"] .rq-safe b{color:#7a5200;}
-  </style>
-
-  <!-- HOW SIHR IS DESCRIBED: animated pathway -->
-  <section class="sx" data-vt-skip data-px-skip aria-labelledby="sx-h">
-    <div class="sx-kick">🪢 The pathway of sihr</div>
-    <h2 id="sx-h">How sihr is described, and how ruqyah cuts the link</h2>
-    <p class="sx-lead">This is how Islamic scholars describe sihr (black magic) reaching a person, step by step. It's a matter of faith, not a medical diagnosis: physical or mental symptoms always need a doctor too.</p>
-    <div class="sx-flow" role="list">
-      <div class="sx-node" role="listitem"><span class="sx-ic">🧙</span><b>1 · The sorcerer</b><p>Seeks help from devils among the jinn, often through acts of disbelief <em>(Quran 2:102)</em>.</p></div>
-      <div class="sx-link" aria-hidden="true"><i class="sx-dot" style="--d:0s"></i></div>
-      <div class="sx-node" role="listitem"><span class="sx-ic">🪢</span><b>2 · The talisman</b><p>Knots blown on <em>(113:4)</em>, writings or buried objects. Often made with something of the target: hair, nails, clothing, a photo, or their name and mother's name. Sometimes put in food or drink.</p></div>
-      <div class="sx-link" aria-hidden="true"><i class="sx-dot" style="--d:1.2s"></i></div>
-      <div class="sx-node" role="listitem"><span class="sx-ic">👁️‍🗨️</span><b>3 · The jinn link</b><p>A jinn is assigned to carry out the harm and keep the connection to the person, unseen.</p></div>
-      <div class="sx-link sx-last" aria-hidden="true"><i class="sx-dot" style="--d:2.4s"></i><span class="sx-heal"></span><span class="sx-cut">✂</span></div>
-      <div class="sx-node sx-target" role="listitem"><span class="sx-ic">🧍</span><b>4 · The target</b><p>Tradition describes signs like sudden aversion to a spouse or family, heavy anxiety, nightmares, or aches that don't respond to treatment.</p></div>
-    </div>
-    <div class="sx-fix">
-      <span class="sx-fix-ic">📖</span>
-      <div>
-        <b>Ruqyah cuts the link</b>
-        <p>Recite <b>Al-Fatiha</b>, <b>Ayat al-Kursi</b>, the last verses of <b>Al-Baqarah</b> and the last three surahs (<b>Al-Ikhlas, Al-Falaq, An-Nas</b>) with full trust that only Allah heals. Keep the morning and evening adhkar. If a sihr object is found, it's undone and destroyed while reciting. <b>Never</b> go to another sorcerer to undo it.</p>
-      </div>
-    </div>
-    <button type="button" class="sx-replay" onclick="var f=this.closest('.sx');f.classList.remove('sx-run');void f.offsetWidth;f.classList.add('sx-run');">↻ Replay animation</button>
-  </section>
-  <style>
-    .sx{--cycle:9s;margin:0 0 1.25rem;padding:1.2rem 1.25rem;border-radius:16px;background:radial-gradient(500px 220px at 0% 0%,rgba(255,60,80,0.10),transparent 60%),radial-gradient(500px 220px at 100% 100%,rgba(0,200,83,0.12),transparent 60%),#07100b;border:1px solid rgba(0,200,83,0.3);font-family:'Inter',system-ui,sans-serif;color:#e8f6ec;}
-    .sx-kick{font:800 12px/1 'Inter',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#ff7a7a;}
-    html body .sx h2{margin:0.45rem 0 0.5rem !important;font:800 clamp(19px,3vw,25px)/1.25 'Inter',sans-serif !important;color:#f2fff6 !important;-webkit-text-fill-color:#f2fff6 !important;text-transform:none !important;letter-spacing:-0.01em !important;text-shadow:none !important;}
-    html body .sx .sx-lead{margin:0 0 1rem !important;font:500 15px/1.55 'Inter',sans-serif !important;color:rgba(225,245,232,0.82) !important;}
-    .sx-flow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;}
-    .sx-node{position:relative;padding:0.85rem 0.85rem 0.9rem;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,90,90,0.28);}
-    .sx-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-size:21px;background:rgba(255,60,80,0.14);border:1px solid rgba(255,90,90,0.45);margin-bottom:0.5rem;}
-    .sx-node b{display:block;font:800 14.5px/1.25 'Inter',sans-serif;color:#fff;margin-bottom:0.3rem;}
-    html body .sx-node p{margin:0 !important;font:500 13.5px/1.5 'Inter',sans-serif !important;color:rgba(225,245,232,0.8) !important;}
-    .sx-node em{font-style:normal;color:#ffd27a;}
-    .sx-link{position:relative;}
-    .sx-link::before{content:'';position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(255,90,90,0.75) 0 6px,transparent 6px 11px);}
-    .sx-dot{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 12px 3px rgba(255,77,94,0.8);opacity:0;}
-    .sx-heal{position:absolute;left:4px;right:4px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:#2ee6a0;box-shadow:0 0 10px rgba(46,230,160,0.8);opacity:0;}
-    .sx-cut{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0.4);font-size:20px;opacity:0;filter:drop-shadow(0 0 6px rgba(46,230,160,0.9));}
-    .sx-fix{display:flex;gap:0.8rem;align-items:flex-start;margin-top:1rem;padding:0.95rem 1rem;border-radius:14px;background:rgba(0,200,83,0.08);border:1px solid rgba(0,200,83,0.4);}
-    .sx-fix-ic{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border-radius:50%;font-size:22px;background:rgba(0,200,83,0.18);border:1px solid rgba(0,200,83,0.55);}
-    .sx-fix > div > b{display:block;font:800 16px/1.25 'Inter',sans-serif;color:#7dffb0;margin-bottom:0.3rem;}
-    html body .sx-fix p{margin:0 !important;font:500 14px/1.55 'Inter',sans-serif !important;color:rgba(225,245,232,0.88) !important;}
-    .sx-fix p b{color:#fff;}
-    .sx-replay{margin-top:0.8rem;padding:0.55rem 0.9rem;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.04);color:#e8f6ec;font:700 13px/1 'Inter',sans-serif;cursor:pointer;}
-    /* the animation: red pulses travel the chain, then ruqyah cuts the last link and the person turns green */
-    .sx.sx-run .sx-dot{animation:sxMove var(--cycle) linear infinite;animation-delay:var(--d);}
-    .sx.sx-run .sx-heal{animation:sxHeal var(--cycle) ease infinite;}
-    .sx.sx-run .sx-cut{animation:sxCut var(--cycle) ease infinite;}
-    .sx.sx-run .sx-target{animation:sxTarget var(--cycle) ease infinite;}
-    .sx.sx-run .sx-fix{animation:sxFix var(--cycle) ease infinite;}
-    @keyframes sxMove{0%{left:0;opacity:0;}2%{opacity:1;}12%{left:100%;opacity:1;}14%,100%{left:100%;opacity:0;}}
-    @keyframes sxTarget{0%,36%{border-color:rgba(255,90,90,0.28);box-shadow:none;}42%,56%{border-color:#ff4d5e;box-shadow:0 0 0 2px rgba(255,77,94,0.35),0 0 26px -4px rgba(255,77,94,0.8);}66%,92%{border-color:#2ee6a0;box-shadow:0 0 0 2px rgba(46,230,160,0.3),0 0 26px -4px rgba(46,230,160,0.8);}100%{border-color:rgba(255,90,90,0.28);box-shadow:none;}}
-    @keyframes sxCut{0%,52%{opacity:0;transform:translate(-50%,-50%) scale(0.4);}58%{opacity:1;transform:translate(-50%,-50%) scale(1.25);}64%,90%{opacity:1;transform:translate(-50%,-50%) scale(1);}100%{opacity:0;}}
-    @keyframes sxHeal{0%,58%{opacity:0;}66%,92%{opacity:1;}100%{opacity:0;}}
-    @keyframes sxFix{0%,50%{box-shadow:none;}58%,92%{box-shadow:0 0 0 1px rgba(0,200,83,0.45),0 0 30px -8px rgba(0,230,120,0.9);}100%{box-shadow:none;}}
-    @media(max-width:900px){
-      .sx-flow{grid-template-columns:minmax(0,1fr);grid-template-rows:none;}
-      .sx-link{height:34px;}
-      .sx-link::before{left:50%;right:auto;top:3px;bottom:3px;width:2px;height:auto;margin:0 0 0 -1px;background:repeating-linear-gradient(180deg,rgba(255,90,90,0.75) 0 6px,transparent 6px 11px);}
-      .sx-dot{left:50%;top:0;margin:-6px 0 0 -6px;}
-      .sx-heal{left:50%;right:auto;top:3px;bottom:3px;width:3px;height:auto;margin:0 0 0 -1.5px;}
-      @keyframes sxMove{0%{top:0;opacity:0;}2%{opacity:1;}12%{top:100%;opacity:1;}14%,100%{top:100%;opacity:0;}}
-      .sx-node{display:grid;grid-template-columns:42px 1fr;column-gap:0.75rem;}
-      .sx-ic{grid-row:1 / span 2;margin:0;}
-    }
-    @media(prefers-reduced-motion:reduce){ .sx.sx-run *{animation:none !important;} .sx .sx-heal,.sx .sx-cut{opacity:1;} .sx-replay{display:none;} }
-    html[data-theme="light"] .sx{background:#f6fbf7;border-color:rgba(0,140,60,0.25);color:#14261a;}
-    html[data-theme="light"] body .sx h2{color:#0f2a18 !important;-webkit-text-fill-color:#0f2a18 !important;}
-    html[data-theme="light"] body .sx .sx-lead,html[data-theme="light"] body .sx-node p,html[data-theme="light"] body .sx-fix p{color:#2c3d31 !important;}
-    html[data-theme="light"] .sx-node{background:#fff;}
-    html[data-theme="light"] .sx-node b,html[data-theme="light"] .sx-fix p b{color:#14261a;}
-    html[data-theme="light"] .sx-node em{color:#8a5a00;}
-    html[data-theme="light"] .sx-fix > div > b{color:#0f7a42;}
-    html[data-theme="light"] .sx-replay{color:#14261a;border-color:rgba(0,0,0,0.15);}
-  </style>
-
-  <!-- TAHAJJUD APP LINK -->
-  <a href="https://tahjudprayerapp.psik1435.workers.dev/" target="_blank" rel="noopener"
-     style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding:0.9rem 1.2rem;background:rgba(0,10,5,0.99);border:2px solid rgba(0,200,83,0.45);border-left:4px solid #00c853;border-radius:8px;text-decoration:none;transition:border-color 0.2s;">
-    <span style="font-size:1.6rem;flex-shrink:0;">☽</span>
-    <div style="flex:1;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.16em;color:#00c853;margin-bottom:0.1rem;">TAHAJJUD PRAYER APP</div>
-      <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(200,230,215,0.65);">Calculate the last third of the night · Prayer times · Alarm · Works offline</div>
-    </div>
-    <span style="font-family:'Bebas Neue',sans-serif;font-size:0.65rem;letter-spacing:0.12em;padding:4px 11px;border:1.5px solid #00c853;color:#00c853;border-radius:3px;white-space:nowrap;flex-shrink:0;">OPEN APP ↗</span>
-  </a>
-
-  <!-- WHAT IS SELF RUQYAH — pinned first under hero -->
-  <details style="margin-bottom:1.25rem;">
-    <summary style="list-style:none;background:rgba(0,10,5,0.99);border:2px solid rgba(0,200,83,0.5);border-top:4px solid #00c853;border-radius:8px;padding:0.85rem 1.1rem;cursor:pointer;user-select:none;display:flex;align-items:center;gap:0.75rem;">
-      <span style="font-size:1.4rem;">☽</span>
-      <div style="flex:1;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.15em;color:#00c853;margin-bottom:0.15rem;">WHAT IS SELF RUQYAH?</div>
-        <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,230,215,0.65);">Introduction to Quranic healing, who it's for, and how to start your own ruqyah practice.</div>
-      </div>
-      <span style="font-family:'Bebas Neue',sans-serif;font-size:0.65rem;letter-spacing:0.12em;padding:3px 9px;border:1.5px solid #00c853;color:#00c853;border-radius:3px;white-space:nowrap;flex-shrink:0;">▶ WATCH</span>
-    </summary>
-    <div style="background:rgba(0,10,5,0.99);border:2px solid rgba(0,200,83,0.5);border-top:none;border-radius:0 0 8px 8px;overflow:hidden;">
-      <div style="position:relative;background:#000;aspect-ratio:16/9;">
-        <video id="rq-vid-1" playsinline webkit-playsinline controls preload="none" style="width:100%;height:100%;object-fit:contain;display:block;">
-          <source src="whatisselfruqyah.mp4" type="video/mp4; codecs=avc1">
-          <source src="whatisselfruqyah.mp4" type="video/mp4">
-        </video>
-        <div id="rq-tap-1" onclick="var v=document.getElementById('rq-vid-1');v.muted=false;v.volume=1;v.play();this.style.display='none';" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);cursor:pointer;">
-          <div style="width:64px;height:64px;border-radius:50%;background:rgba(0,200,83,0.9);display:flex;align-items:center;justify-content:center;"><span style="color:#000;font-size:1.8rem;margin-left:5px;">▶</span></div>
-        </div>
-      </div>
-    </div>
-  </details>
-
-  <!-- Quran verse banner -->
-  <div style="background:linear-gradient(135deg,rgba(0,12,6,0.98),rgba(0,18,8,0.98));border:1px solid rgba(0,200,83,0.4);border-left:4px solid #00c853;border-radius:8px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden;">
-    <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,200,83,0.6),rgba(255,214,0,0.4),transparent);"></div>
-    <div style="text-align:center;margin-bottom:0.65rem;">
-      <span style="font-size:1.7rem;line-height:1.8;color:#00c853;font-weight:400;display:block;">وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ</span>
-    </div>
-    <div style="text-align:center;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,0.9);margin-bottom:0.3rem;">"And when I am ill, it is He who cures me."</div>
-    <div style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:0.72rem;letter-spacing:0.25em;color:rgba(0,200,83,0.55);">SURAH ASH-SHU'ARA · QURAN 26:80</div>
-    <!-- God Cures image dropdown -->
-    <details style="margin-top:0.9rem;text-align:center;">
-      <summary style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;list-style:none;font-family:'Bebas Neue',sans-serif;font-size:0.72rem;letter-spacing:0.18em;color:rgba(0,200,83,0.8);padding:4px 12px;border:1px solid rgba(0,200,83,0.45);border-radius:4px;user-select:none;">
-        ☽ GOD IS WHO CURES · TAP TO SEE
-      </summary>
-      <div style="margin-top:0.65rem;border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.35);max-width:520px;margin-inline:auto;">
-        <img src="godcures.jpg" alt="God is the Curer — Quran 26:80" style="width:100%;display:block;" loading="lazy" onclick="openLightbox('godcures.jpg','God is the Curer — Quran 26:80')">
-      </div>
-    </details>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       7 INTENTIONS IN YOUR HEART — FULL PROTOCOL
-       ══════════════════════════════════════════════ -->
-  <div id="rq-intentions-card" style="background:linear-gradient(160deg,rgba(0,8,4,0.99),rgba(0,18,8,0.99));border:2px solid rgba(0,200,83,0.55);border-radius:10px;overflow:hidden;margin-bottom:1.25rem;box-shadow:0 0 40px rgba(0,200,83,0.1);">
-
-    <!-- header -->
-    <div style="background:linear-gradient(90deg,rgba(0,200,83,0.18),rgba(255,214,0,0.06));padding:1rem 1.3rem;border-bottom:1px solid rgba(0,200,83,0.25);display:flex;align-items:center;gap:0.75rem;">
-      <span style="font-size:1.8rem;line-height:1;">☽</span>
-      <div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:0.2em;color:#00c853;text-shadow:0 0 18px rgba(0,200,83,0.5);">7 INTENTIONS IN YOUR HEART</div>
-        <div style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:700;color:rgba(255,214,0,0.65);letter-spacing:0.08em;">WHEN DOING RUQYAH FOR A CURE</div>
-      </div>
-    </div>
-
-    <div style="padding:1.2rem 1.3rem;">
-
-      <!-- ASK ALLAH TO CURE YOU -->
-      <div style="margin-bottom:1.1rem;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.18em;color:#ffd600;margin-bottom:0.65rem;display:flex;align-items:center;gap:0.5rem;"><span>🤲</span> O ALLAH CURE ME FROM:</div>
-        <div style="display:flex;flex-direction:column;gap:0.45rem;">
-          <div style="display:flex;align-items:flex-start;gap:0.65rem;background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.22);border-radius:5px;padding:0.6rem 0.85rem;">
-            <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#00c853;min-width:1.5rem;text-align:center;line-height:1.25;">1</span>
-            <span style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(200,240,215,0.9);line-height:1.5;">Every <strong style="color:#00c853;">SIHR</strong> (black magic) that affects me</span>
-          </div>
-          <div style="display:flex;align-items:flex-start;gap:0.65rem;background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.22);border-radius:5px;padding:0.6rem 0.85rem;">
-            <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#00c853;min-width:1.5rem;text-align:center;line-height:1.25;">2</span>
-            <span style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(200,240,215,0.9);line-height:1.5;">Every <strong style="color:#00c853;">AYN</strong> (evil eye) that affects me</span>
-          </div>
-          <div style="display:flex;align-items:flex-start;gap:0.65rem;background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.22);border-radius:5px;padding:0.6rem 0.85rem;">
-            <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#00c853;min-width:1.5rem;text-align:center;line-height:1.25;">3</span>
-            <span style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(200,240,215,0.9);line-height:1.5;">Every <strong style="color:#00c853;">MASS</strong> (jinn possession) inside me</span>
-          </div>
-          <div style="display:flex;align-items:flex-start;gap:0.65rem;background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.22);border-radius:5px;padding:0.6rem 0.85rem;">
-            <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#00c853;min-width:1.5rem;text-align:center;line-height:1.25;">4</span>
-            <span style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(200,240,215,0.9);line-height:1.5;">Every <strong style="color:#00c853;">WASWAAS</strong> conditioning — evil whispers from jinn or men — that affects me</span>
-          </div>
-          <div style="display:flex;align-items:flex-start;gap:0.65rem;background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.22);border-radius:5px;padding:0.6rem 0.85rem;">
-            <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#00c853;min-width:1.5rem;text-align:center;line-height:1.25;">5</span>
-            <span style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(200,240,215,0.9);line-height:1.5;">Any other illness that I am suffering from</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ALSO ASK ALLAH TO BURN / DESTROY -->
-      <div style="background:rgba(255,80,0,0.06);border:1px solid rgba(255,140,0,0.3);border-left:3px solid #ff8c00;border-radius:7px;padding:0.9rem 1rem;margin-bottom:1.1rem;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.16em;color:#ff8c00;margin-bottom:0.65rem;">🔥 ALSO ASK ALLAH TO BURN AND DESTROY:</div>
-        <div style="display:flex;flex-direction:column;gap:0.4rem;">
-          <div style="display:flex;align-items:flex-start;gap:0.65rem;background:rgba(255,100,0,0.06);border:1px solid rgba(255,140,0,0.2);border-radius:5px;padding:0.55rem 0.8rem;">
-            <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#ff8c00;min-width:1.5rem;text-align:center;line-height:1.25;">6</span>
-            <span style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(255,230,190,0.9);line-height:1.5;"><strong style="color:#ff8c00;">BURN, DESTROY or KILL</strong> every jinnee inside my body that affects me</span>
-          </div>
-          <div style="display:flex;align-items:flex-start;gap:0.65rem;background:rgba(255,100,0,0.06);border:1px solid rgba(255,140,0,0.2);border-radius:5px;padding:0.55rem 0.8rem;">
-            <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#ff8c00;min-width:1.5rem;text-align:center;line-height:1.25;">7</span>
-            <span style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(255,230,190,0.9);line-height:1.5;"><strong style="color:#ff8c00;">BURN or DESTROY</strong> every external Sihr Network — and every external Hasd Network — that I'm connected to, <strong style="color:#fff;">so that I can worship You properly again</strong></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- RECITATION METHOD -->
-      <div style="background:rgba(255,214,0,0.05);border:1px solid rgba(255,214,0,0.25);border-radius:7px;padding:0.9rem 1rem;margin-bottom:1rem;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.16em;color:#ffd600;margin-bottom:0.55rem;">📿 HOW TO RECITE</div>
-        <p style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(230,225,195,0.9);line-height:1.75;margin:0;">Recite <strong style="color:#fff;">Surah Al-Falaq and Surah An-Naas in pairs of 7</strong> — holding these intentions in your heart. After every 7 pairs, <strong style="color:#ffd600;">blow into your hands</strong> and wipe your face, your body, or both. These intentions are for the purpose of cure — to get back to worshipping Allah properly.</p>
-      </div>
-
-      <!-- RUQYAH AUDIO VIDEO -->
-      <div style="background:rgba(0,200,83,0.05);border:2px solid rgba(0,200,83,0.4);border-radius:8px;overflow:hidden;margin-bottom:1rem;">
-        <div style="background:linear-gradient(90deg,rgba(0,200,83,0.15),rgba(255,214,0,0.05));padding:0.75rem 1rem;border-bottom:1px solid rgba(0,200,83,0.2);">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.16em;color:#00c853;margin-bottom:0.3rem;">▶ LISTEN TO THIS WITH THE 7 INTENTIONS IN YOUR HEART</div>
-          <p style="font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:700;color:rgba(200,240,215,0.8);line-height:1.6;margin:0;">Recite along — if you know it. If you don't, recite what you do know of <strong style="color:#fff;">Surah Al-Fatiha</strong>, <strong style="color:#fff;">Surah An-Naas</strong>, and <strong style="color:#fff;">Surah Al-Falaq</strong>.</p>
-        </div>
-        <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;">
-          <iframe loading="lazy" data-src="https://www.youtube.com/embed/Fw_voxis4vQ" title="Ruqyah — Listen with 7 Intentions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:none;"></iframe>
-        </div>
-      </div>
-
-      <!-- DAILY SCHEDULE -->
-      <div style="background:rgba(0,200,83,0.06);border:1px solid rgba(0,200,83,0.22);border-radius:7px;padding:0.9rem 1rem;margin-bottom:1rem;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.16em;color:#00c853;margin-bottom:0.55rem;">📅 DAILY RUQYAH PROGRAMME</div>
-        <p style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(200,240,215,0.88);line-height:1.75;margin:0 0 0.55rem;">Do this <strong style="color:#fff;">every day — 1 hour a day</strong> broken down into:</p>
-        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.6rem;">
-          <div style="background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.3);border-radius:5px;padding:0.45rem 0.8rem;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#00c853;">Three 20-minute sessions</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:rgba(200,240,215,0.4);padding:0.45rem 0;">or</div>
-          <div style="background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.3);border-radius:5px;padding:0.45rem 0.8rem;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#00c853;">Two 30-minute sessions</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:rgba(200,240,215,0.4);padding:0.45rem 0;">or</div>
-          <div style="background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.3);border-radius:5px;padding:0.45rem 0.8rem;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:#00c853;">One full hour session</div>
-        </div>
-        <p style="font-family:'Rajdhani',sans-serif;font-size:0.86rem;font-weight:600;color:rgba(200,240,215,0.65);line-height:1.65;margin:0;"><strong style="color:#ffd600;">You'll know you're cured</strong> when you stop reacting to ruqyah diagnosis — check each month by making those intentions to diagnose yourself.</p>
-      </div>
-
-      <!-- RUQYAH WATER & OILS -->
-      <div style="background:rgba(0,200,83,0.05);border:1px solid rgba(0,200,83,0.2);border-radius:7px;padding:0.9rem 1rem;margin-bottom:1rem;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.16em;color:#00c853;margin-bottom:0.55rem;">💧 RECITE INTO WATER, HONEY, OLIVE OIL &amp; BLACK SEED OIL</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:0.6rem;margin-bottom:0.75rem;">
-          <div style="background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.18);border-radius:5px;padding:0.55rem 0.75rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;color:rgba(200,240,215,0.85);line-height:1.6;">💧 <strong style="color:#fff;">Water</strong> — drink daily &amp; pour into bath</div>
-          <div style="background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.18);border-radius:5px;padding:0.55rem 0.75rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;color:rgba(200,240,215,0.85);line-height:1.6;">🍯 <strong style="color:#fff;">Honey</strong> — consume with the water</div>
-          <div style="background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.18);border-radius:5px;padding:0.55rem 0.75rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;color:rgba(200,240,215,0.85);line-height:1.6;">🫒 <strong style="color:#fff;">Olive Oil</strong> — rub on body before bed (Quran works on you through the night)</div>
-          <div style="background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.18);border-radius:5px;padding:0.55rem 0.75rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;color:rgba(200,240,215,0.85);line-height:1.6;">🌿 <strong style="color:#fff;">Black Seed Oil</strong> — ingest with water/honey</div>
-        </div>
-        <div style="background:rgba(255,60,60,0.07);border:1px solid rgba(255,100,100,0.25);border-left:3px solid #ff6464;border-radius:5px;padding:0.6rem 0.85rem;font-family:'Rajdhani',sans-serif;font-size:0.83rem;font-weight:700;color:rgba(255,200,200,0.85);line-height:1.6;">⚠️ <strong>DISCLAIMER:</strong> If you suffer from low blood pressure, do <strong>NOT</strong> ingest the black seed oil as it lowers your blood pressure. Simply drink the olive oil instead.</div>
-      </div>
-
-      <!-- RUQYAH BATH -->
-      <div style="background:rgba(0,150,200,0.05);border:1px solid rgba(0,180,230,0.2);border-radius:7px;padding:0.9rem 1rem;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.16em;color:#00b8e6;margin-bottom:0.55rem;">🛁 THE RUQYAH BATH</div>
-        <p style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;color:rgba(190,230,245,0.88);line-height:1.75;margin:0;">You will drink the recited water daily. Pour some of the ruqyah water into a bath and wash yourself — or simply pour it over your body in your bedroom. <strong style="color:#fff;">Lock your door</strong> and bathe yourself with the intention of cleaning off the sihr traces, the evil eye traces, and the external networks connecting you to the perpetrator. Rub the olive oil on your body before bed so the Quran is working on you throughout the night.</p>
-      </div>
-
-    </div><!-- end padding -->
-  </div><!-- end intentions card -->
-
-  <!-- 3 healing images -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:1rem;margin-bottom:1.5rem;">
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.3);cursor:zoom-in;" onclick="openLightbox('ruqyah.jpg','Ruqyah — Islamic Healing')">
-      <img loading="lazy" decoding="async" src="ruqyah.jpg" alt="Ruqyah Islamic Healing" style="width:100%;display:block;object-fit:cover;max-height:220px;">
-      <div style="padding:0.6rem 0.75rem;background:rgba(0,8,4,0.95);font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.12em;color:#00c853;">Ruqyah — Quranic Healing</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,214,0,0.3);cursor:zoom-in;" onclick="openLightbox('sidrwitchcraft.jpg','Sidr — Protection from Witchcraft')">
-      <img loading="lazy" decoding="async" src="sidrwitchcraft.jpg" alt="Sidr — Protection from Witchcraft" style="width:100%;display:block;object-fit:cover;max-height:220px;">
-      <div style="padding:0.6rem 0.75rem;background:rgba(0,8,4,0.95);font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.12em;color:#ffd600;">Sidr — Witchcraft & Evil Eye</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.3);cursor:zoom-in;" onclick="openLightbox('duaprotectionfromsatan.jpg','Dua — Protection from Satan')">
-      <img loading="lazy" decoding="async" src="duaprotectionfromsatan.jpg" alt="Dua — Protection from Satan" style="width:100%;display:block;object-fit:cover;max-height:220px;">
-      <div style="padding:0.6rem 0.75rem;background:rgba(0,8,4,0.95);font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.12em;color:#00c853;">Dua — Protection from Satan</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,214,0,0.4);cursor:zoom-in;" onclick="openLightbox('evileyeruqya.jpg','Evil Eye — Ruqyah &amp; Protection')">
-      <img loading="lazy" decoding="async" src="evileyeruqya.jpg" alt="Evil Eye — Ruqyah &amp; Protection" style="width:100%;display:block;object-fit:cover;max-height:220px;">
-      <div style="padding:0.6rem 0.75rem;background:rgba(0,8,4,0.95);font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.12em;color:#ffd600;">Evil Eye — Ruqyah &amp; Protection</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.3);cursor:zoom-in;" onclick="openLightbox('magicandjinn.jpg','Magic &amp; Jinn — Islamic Healing &amp; Ruqyah')">
-      <img loading="lazy" decoding="async" src="magicandjinn.jpg" alt="Magic and Jinn — Islamic Ruqyah" style="width:100%;display:block;object-fit:cover;max-height:220px;">
-      <div style="padding:0.6rem 0.75rem;background:#000;font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.12em;color:#00c853;">Magic &amp; Jinn — Ruqyah &amp; Islamic Healing</div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       RELIEF IMAGES — reliefruqya1/2/3
-       ══════════════════════════════════════════════ -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:1rem;margin-bottom:1.5rem;">
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.35);cursor:zoom-in;" onclick="openLightbox('reliefruqya1.jpg','Ruqyah Relief — Part 1')">
-      <img loading="lazy" decoding="async" src="reliefruqya1.jpg" alt="Ruqyah Relief 1" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#00c853;">Relief Through Ruqyah · Part 1</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,214,0,0.35);cursor:zoom-in;" onclick="openLightbox('reliefruqya2.jpg','Ruqyah Relief — Part 2')">
-      <img loading="lazy" decoding="async" src="reliefruqya2.jpg" alt="Ruqyah Relief 2" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#ffd600;">Relief Through Ruqyah · Part 2</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.35);cursor:zoom-in;" onclick="openLightbox('reliefruqya3.jpg','Ruqyah Relief — Part 3')">
-      <img loading="lazy" decoding="async" src="reliefruqya3.jpg" alt="Ruqyah Relief 3" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#00c853;">Relief Through Ruqyah · Part 3</div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       SELF-DIAGNOSIS & PROTECTION GUIDES — ruqya1-5, du'a
-       ══════════════════════════════════════════════ -->
-  <div style="font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:0.18em;color:#00c853;text-shadow:0 0 18px rgba(0,200,83,0.45);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;">
-    <span>☽</span> SELF-DIAGNOSIS &amp; PROTECTION GUIDES
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:1rem;margin-bottom:1.5rem;">
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,214,0,0.35);cursor:zoom-in;" onclick="openLightbox('ruqya1.jpg','How To Determine If You\'re Afflicted By A Spiritual Disease')">
-      <img loading="lazy" decoding="async" src="ruqya1.jpg" alt="How To Determine If You're Afflicted By A Spiritual Disease" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#ffd600;">How To Determine If You're Afflicted — Part 1</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.35);cursor:zoom-in;" onclick="openLightbox('ruqya3.jpg','How To Determine What Spiritual Disease You Have — Part 2')">
-      <img loading="lazy" decoding="async" src="ruqya3.jpg" alt="How To Determine What Spiritual Disease You Have" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#00c853;">What Spiritual Disease Do You Have? — Part 2</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,214,0,0.35);cursor:zoom-in;" onclick="openLightbox('ruqya2.jpg','Surah An-Nas &amp; Surah Al-Falaq — Exact Words From The Quran')">
-      <img loading="lazy" decoding="async" src="ruqya2.jpg" alt="Surah An-Nas and Surah Al-Falaq — Exact Words From The Quran" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#ffd600;">Surah An-Nas &amp; Al-Falaq — Reference Card</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.35);cursor:zoom-in;" onclick="openLightbox('ruqya4.jpg','Healing Session (Cure) — 7 Intentions Visual Reference')">
-      <img loading="lazy" decoding="async" src="ruqya4.jpg" alt="Healing Session Cure 7 Intentions Visual Reference" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#00c853;">Healing Session (Cure) — Visual Reference Card</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,214,0,0.35);cursor:zoom-in;" onclick="openLightbox('ruqya5.jpg','The Ruqyah That Exposes Who Did Sihr On You And Cancels It — Part 4')">
-      <img loading="lazy" decoding="async" src="ruqya5.jpg" alt="The Ruqyah That Exposes Who Did Sihr On You And Cancels It Part 4" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#ffd600;">Exposing Who Did Sihr &amp; Cancelling It — Part 4</div>
-    </div>
-    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.35);cursor:zoom-in;" onclick="openLightbox('breakhiddenmagic.jpg','Du\'a To Break Hidden Magic — Uncover, Destroy, Be Free')">
-      <img loading="lazy" decoding="async" src="breakhiddenmagic.jpg" alt="Dua To Break Hidden Magic" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#00c853;">Du'a To Break Hidden Magic — Full Protection Du'as</div>
-    </div>
-    <div data-search="evil eye is real allah permission qadr protection ruqyah dua" style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,214,0,0.35);cursor:zoom-in;" onclick="openLightbox('evileye1.jpg','The Evil Eye Is Real')">
-      <img loading="lazy" decoding="async" src="evileye1.jpg" alt="The Evil Eye Is Real But Only By Allahs Permission" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#ffd600;">The Evil Eye Is Real — But Only By Allah's Permission</div>
-        <div style="font-family:'Rajdhani',sans-serif;font-size:0.72rem;font-weight:600;color:rgba(200,255,220,0.55);margin-top:3px;line-height:1.5;">Hadith references (Sahih Muslim 2187/2188) on the reality of the evil eye, why protection through du'a and ruqyah is also part of Allah's decree, and practical daily steps to protect yourself.</div>
-      </div>
-    </div>
-    <div data-search="keep your plans private envy hasad hadith quran jacob yusuf protection" style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,200,83,0.35);cursor:zoom-in;" onclick="openLightbox('evileye2.jpg','Keep Your Plans Private')">
-      <img loading="lazy" decoding="async" src="evileye2.jpg" alt="Keep Your Plans Private Not Everyone Wishes You Well" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#00c853;">Keep Your Plans Private — Not Everyone Wishes You Well</div>
-        <div style="font-family:'Rajdhani',sans-serif;font-size:0.72rem;font-weight:600;color:rgba(200,255,220,0.55);margin-top:3px;line-height:1.5;">Why concealing blessings and plans (per the hadith on Mu'adh ibn Jabal and the story of Yusuf/Ya'qub in Qur'an 12:5) is itself a form of protection — envy can come from anyone, including those closest to you.</div>
-      </div>
-    </div>
-    <div data-search="unseen world black magic sihr evil eye envy hatred allah qadr protection" style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,214,0,0.35);cursor:zoom-in;" onclick="openLightbox('evileye3.jpg','The Unseen World')">
-      <img loading="lazy" decoding="async" src="evileye3.jpg" alt="The Unseen World Black Magic Evil Eye and Envy" style="width:100%;display:block;object-fit:cover;max-height:200px;">
-      <div style="padding:0.55rem 0.75rem;background:rgba(0,8,4,0.97);">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:#ffd600;">The Unseen World — Black Magic, The Evil Eye &amp; Envy</div>
-        <div style="font-family:'Rajdhani',sans-serif;font-size:0.72rem;font-weight:600;color:rgba(200,255,220,0.55);margin-top:3px;line-height:1.5;">Ties together sihr, the evil eye, and envy from those close to you — and why both being harmed and being protected are equally part of Allah's qadr, so seeking refuge is never wasted effort.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       VIDEO SECTION — 3 Local Ruqyah Videos
-       ══════════════════════════════════════════════ -->
-  <div style="margin-bottom:1.75rem;">
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:0.18em;color:#00c853;text-shadow:0 0 18px rgba(0,200,83,0.45);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;">
-      <span>▶</span> RUQYAH VIDEO GUIDES
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1.1rem;">
-
-      <!-- Video 2: Lost Due to Magic -->
-      <div style="background:rgba(0,10,5,0.99);border:1px solid rgba(255,214,0,0.35);border-top:3px solid #ffd600;border-radius:8px;overflow:hidden;position:relative;">
-        <div style="position:relative;background:#000;aspect-ratio:16/9;">
-          <video id="rq-vid-2" playsinline webkit-playsinline controls preload="none" style="width:100%;height:100%;object-fit:contain;display:block;">
-            <source src="lostduetomagic.mp4" type="video/mp4; codecs=avc1">
-            <source src="lostduetomagic.mp4" type="video/mp4">
-          </video>
-          <div id="rq-tap-2" onclick="var v=document.getElementById('rq-vid-2');v.muted=false;v.volume=1;v.play();this.style.display='none';" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);cursor:pointer;">
-            <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,214,0,0.85);display:flex;align-items:center;justify-content:center;"><span style="color:#000;font-size:1.6rem;margin-left:4px;">▶</span></div>
-          </div>
-        </div>
-        <div style="padding:0.75rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;color:#ffd600;margin-bottom:0.2rem;">LOST DUE TO MAGIC</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.83rem;font-weight:600;color:rgba(230,225,195,0.65);">Signs, symptoms, and recovery guidance for those affected by sihr (black magic) and witchcraft.</div>
-        </div>
-      </div>
-
-      <!-- Video 3: Surah Falaq & Naas -->
-      <div style="background:rgba(0,10,5,0.99);border:1px solid rgba(0,200,83,0.35);border-top:3px solid #00c853;border-radius:8px;overflow:hidden;position:relative;">
-        <div style="position:relative;background:#000;aspect-ratio:16/9;">
-          <video id="rq-vid-3" playsinline webkit-playsinline controls preload="none" style="width:100%;height:100%;object-fit:contain;display:block;">
-            <source src="surahfalaqsurahnas.mp4" type="video/mp4; codecs=avc1">
-            <source src="surahfalaqsurahnas.mp4" type="video/mp4">
-          </video>
-          <div id="rq-tap-3" onclick="var v=document.getElementById('rq-vid-3');v.muted=false;v.volume=1;v.play();this.style.display='none';" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);cursor:pointer;">
-            <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,200,83,0.85);display:flex;align-items:center;justify-content:center;"><span style="color:#000;font-size:1.6rem;margin-left:4px;">▶</span></div>
-          </div>
-        </div>
-        <div style="padding:0.75rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;color:#00c853;margin-bottom:0.2rem;">SURAH FALAQ & SURAH NAAS</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.83rem;font-weight:600;color:rgba(200,230,215,0.65);">Recitation and explanation of the two surahs of protection — the most powerful ruqyah against evil eye and jinn.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 7 TYPES OF SIHR -->
-  <div data-search="sihr 7 types seven black magic witchcraft sorcery ruqyah types of sihr categories magic" style="background:rgba(0,8,4,0.98);border:2px solid rgba(0,200,83,0.4);border-left:5px solid #00c853;border-radius:8px;overflow:hidden;margin:0 0 1.5rem;">
-    <div style="padding:0.75rem 1.1rem;border-bottom:1px solid rgba(0,200,83,0.2);display:flex;align-items:center;gap:0.75rem;">
-      <span style="font-size:1.4rem;">☽</span>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.14em;color:#00c853;">7 TYPES OF SIHR — BLACK MAGIC CATEGORIES</div>
-    </div>
-    <div style="cursor:zoom-in;padding:0.5rem;" onclick="openLightbox('7typesofsihnr.jpg','7 Types of Sihr — Black Magic Categories')">
-      <img loading="lazy" src="7typesofsihnr.jpg" alt="7 Types of Sihr" style="width:100%;border-radius:5px;display:block;">
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       DIAGNOSIS + TREATMENT SCHEDULE + JINN TYPES — 3-column grid
-       ══════════════════════════════════════════════ -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:1.1rem;margin-bottom:1.25rem;">
-
-    <!-- DIAGNOSIS CARD -->
-    <div style="background:rgba(0,10,5,0.99);border:1px solid rgba(255,214,0,0.4);border-top:3px solid #ffd600;border-radius:8px;padding:1.1rem 1.2rem;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.14em;color:#ffd600;margin-bottom:0.75rem;">🔍 DIAGNOSIS PROTOCOL</div>
-      <p style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(230,225,195,0.8);line-height:1.65;margin:0 0 0.75rem;">Recite the following verses slowly while placing your right hand on the area of pain or discomfort. Pay attention to reactions — twitching, yawning, crying, pain shifting — these indicate affliction:</p>
-      <ul style="font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;color:rgba(255,214,0,0.85);line-height:2;margin:0 0 0.75rem 1rem;padding:0;">
-        <li>Surah Al-Fatiha (1:1–7)</li>
-        <li>Ayatul Kursi (2:255)</li>
-        <li>Surah Al-Falaq (113)</li>
-        <li>Surah An-Naas (114)</li>
-        <li>Surah Al-Ikhlas (112) × 3</li>
-        <li>2:102 — sihr detection verse</li>
-        <li>7:117–122 — Musa &amp; the magicians</li>
-      </ul>
-      <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;color:rgba(230,225,195,0.55);line-height:1.5;border-top:1px solid rgba(255,214,0,0.15);padding-top:0.6rem;">If you feel nothing after a calm, focused recitation, repeat on separate days before concluding no affliction is present.</div>
-    </div>
-
-    <!-- TREATMENT SCHEDULE -->
-    <div style="background:rgba(0,10,5,0.99);border:1px solid rgba(0,200,83,0.4);border-top:3px solid #00c853;border-radius:8px;padding:1.1rem 1.2rem;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.14em;color:#00c853;margin-bottom:0.75rem;">📅 TREATMENT SCHEDULE</div>
-      <div style="font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:700;color:#00c853;margin-bottom:0.35rem;">Minimum 1 Hour Per Day</div>
-      <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.8rem;">
-        <div style="background:rgba(0,200,83,0.08);border:1px solid rgba(0,200,83,0.2);border-radius:5px;padding:0.5rem 0.7rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;color:rgba(200,240,215,0.85);">
-          <span style="color:#00c853;">Option A:</span> 3 × 20-minute sessions (morning, afternoon, evening)
-        </div>
-        <div style="background:rgba(0,200,83,0.08);border:1px solid rgba(0,200,83,0.2);border-radius:5px;padding:0.5rem 0.7rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;color:rgba(200,240,215,0.85);">
-          <span style="color:#00c853;">Option B:</span> 2 × 30-minute sessions (morning &amp; evening)
-        </div>
-      </div>
-      <ul style="font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:600;color:rgba(200,240,215,0.75);line-height:1.9;margin:0 0 0 1rem;padding:0;">
-        <li>Recite with headphones or speaker directly on body</li>
-        <li>Listen to ruqyah audio while reciting yourself</li>
-        <li>Do sidr bath weekly (see below)</li>
-        <li>Black seed oil — 3 teaspoons daily in honey/water</li>
-        <li>Zamzam water if available — recite over &amp; drink</li>
-        <li>Read morning &amp; evening adhkar without fail</li>
-        <li>Minimum 40-day consistent programme</li>
-      </ul>
-    </div>
-
-    <!-- 5 WAYS JINN POSSESS -->
-    <div style="background:rgba(0,10,5,0.99);border:1px solid rgba(0,200,83,0.3);border-top:3px solid rgba(0,200,83,0.6);border-radius:8px;padding:1.1rem 1.2rem;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.14em;color:#00c853;margin-bottom:0.75rem;">👁 5 WAYS JINN POSSESS HUMANS</div>
-      <div style="display:flex;flex-direction:column;gap:0.55rem;">
-        <div style="display:flex;gap:0.6rem;align-items:flex-start;">
-          <span style="font-family:'Bebas Neue',sans-serif;color:#ffd600;font-size:1.1rem;min-width:1.4rem;text-align:center;line-height:1.3;">1</span>
-          <div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:700;color:rgba(255,220,100,0.9);">Through Sihr (Black Magic)</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:600;color:rgba(200,230,215,0.55);">A jinn is sent by a sorcerer (sahir) to afflict a specific person via magic spell</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:0.6rem;align-items:flex-start;">
-          <span style="font-family:'Bebas Neue',sans-serif;color:#ffd600;font-size:1.1rem;min-width:1.4rem;text-align:center;line-height:1.3;">2</span>
-          <div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:700;color:rgba(255,220,100,0.9);">Through the Evil Eye (Ayn)</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:600;color:rgba(200,230,215,0.55);">The envious gaze from a person weakens the victim, opening a door for jinn entry</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:0.6rem;align-items:flex-start;">
-          <span style="font-family:'Bebas Neue',sans-serif;color:#ffd600;font-size:1.1rem;min-width:1.4rem;text-align:center;line-height:1.3;">3</span>
-          <div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:700;color:rgba(255,220,100,0.9);">Through Love/Obsession (Jinn Love)</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:600;color:rgba(200,230,215,0.55);">A jinn becomes obsessed with a human and enters out of desire or jealousy</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:0.6rem;align-items:flex-start;">
-          <span style="font-family:'Bebas Neue',sans-serif;color:#ffd600;font-size:1.1rem;min-width:1.4rem;text-align:center;line-height:1.3;">4</span>
-          <div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:700;color:rgba(255,220,100,0.9);">Through Harm / Revenge</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:600;color:rgba(200,230,215,0.55);">Jinn enter to take revenge — e.g. after accidentally harming or angering a jinn (pouring hot water, stepping on them)</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:0.6rem;align-items:flex-start;">
-          <span style="font-family:'Bebas Neue',sans-serif;color:#ffd600;font-size:1.1rem;min-width:1.4rem;text-align:center;line-height:1.3;">5</span>
-          <div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:700;color:rgba(255,220,100,0.9);">Through Extreme Emotional States</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:600;color:rgba(200,230,215,0.55);">Intense fear, grief, or rage can weaken spiritual defences, allowing jinn to enter during vulnerable moments</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       QURAN VERSES FOR RUQYAH — COLLAPSIBLE
-       ══════════════════════════════════════════════ -->
-  <div style="background:rgba(0,10,5,0.99);border:2px solid rgba(0,200,83,0.4);border-radius:8px;overflow:hidden;margin-bottom:1.25rem;">
-    <div onclick="var b=document.getElementById('rq-verses-body');var a=document.getElementById('rq-verses-arr');var o=b.style.display!=='none';b.style.display=o?'none':'block';a.textContent=o?'▼ EXPAND':'▲ COLLAPSE';"
-         style="cursor:pointer;background:linear-gradient(90deg,rgba(0,200,83,0.12),rgba(255,214,0,0.05));padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;user-select:none;">
-      <div style="display:flex;align-items:center;gap:0.7rem;">
-        <span style="font-size:1.5rem;">📖</span>
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.15em;color:#00c853;">QURANIC VERSES FOR RUQYAH</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;color:rgba(200,240,215,0.55);">Al-Fatiha · Ayatul Kursi · 2:102 · 7:54–56 · 7:117–122 · 10:79–82 · 72:1–9 · Surah 112–114 &amp; more</div>
-        </div>
-      </div>
-      <span id="rq-verses-arr" style="font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.12em;color:rgba(0,200,83,0.7);white-space:nowrap;">▼ EXPAND</span>
-    </div>
-
-    <div id="rq-verses-body" style="display:none;padding:1.2rem 1.25rem;border-top:1px solid rgba(0,200,83,0.2);">
-      <div style="display:flex;flex-direction:column;gap:1.1rem;">
-
-        <!-- Al-Fatiha -->
-        <div style="background:rgba(0,200,83,0.05);border:1px solid rgba(0,200,83,0.2);border-left:3px solid #00c853;border-radius:6px;padding:0.85rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.15em;color:#00c853;margin-bottom:0.5rem;">SURAH AL-FATIHA · 1:1–7</div>
-          <div style="font-size:1.2rem;color:#fff;line-height:2;text-align:right;direction:rtl;margin-bottom:0.5rem;">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِيمِ ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَـٰلَمِينَ ٱلرَّحۡمَـٰنِ ٱلرَّحِيمِ مَـٰلِكِ يَوۡمِ ٱلدِّينِ إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;color:rgba(200,240,215,0.6);line-height:1.6;">In the name of Allah, the Entirely Merciful, the Especially Merciful. All praise is due to Allah, Lord of the worlds — the Entirely Merciful, the Especially Merciful, Sovereign of the Day of Recompense. It is You we worship and You we ask for help. Guide us to the straight path — the path of those upon whom You have bestowed favour, not of those who have evoked anger, nor of those who are astray.</div>
-        </div>
-
-        <!-- Ayatul Kursi -->
-        <div style="background:rgba(255,214,0,0.04);border:1px solid rgba(255,214,0,0.2);border-left:3px solid #ffd600;border-radius:6px;padding:0.85rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.15em;color:#ffd600;margin-bottom:0.5rem;">AYATUL KURSI · 2:255 — THE GREATEST VERSE</div>
-          <div style="font-size:1.15rem;color:#fff;line-height:2;text-align:right;direction:rtl;margin-bottom:0.5rem;">ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلۡحَىُّ ٱلۡقَيُّومُ ۚ لَا تَأۡخُذُهُۥ سِنَةٌ وَلَا نَوۡمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلۡأَرۡضِ ۗ مَن ذَا ٱلَّذِى يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦ ۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡ ۖ وَلَا يُحِيطُونَ بِشَىۡءٍ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلۡأَرۡضَ ۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَا ۚ وَهُوَ ٱلۡعَلِىُّ ٱلۡعَظِيمُ</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;color:rgba(230,225,195,0.6);line-height:1.6;">Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Throne extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.</div>
-        </div>
-
-        <!-- 2:102 -->
-        <div style="background:rgba(0,200,83,0.05);border:1px solid rgba(0,200,83,0.2);border-left:3px solid #00c853;border-radius:6px;padding:0.85rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.15em;color:#00c853;margin-bottom:0.5rem;">SURAH AL-BAQARAH · 2:102 — SIHR VERSE</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:600;color:rgba(200,240,215,0.75);line-height:1.7;">"And they followed what the devils had recited during the reign of Solomon. It was not Solomon who disbelieved, but the devils disbelieved, teaching people magic and that which was revealed to the two angels at Babylon, Harut and Marut. But the two angels do not teach anyone unless they say, 'We are a trial, so do not disbelieve [by practicing magic].' And yet people learn from them that by which they cause separation between a man and his wife. But they do not harm anyone through it except by permission of Allah…" [Quran 2:102]</div>
-        </div>
-
-        <!-- 2:284-286 -->
-        <div style="background:rgba(255,214,0,0.04);border:1px solid rgba(255,214,0,0.2);border-left:3px solid #ffd600;border-radius:6px;padding:0.85rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.15em;color:#ffd600;margin-bottom:0.5rem;">SURAH AL-BAQARAH · 2:284–286</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:600;color:rgba(230,225,195,0.75);line-height:1.7;">"To Allah belongs whatever is in the heavens and whatever is in the earth… Allah does not burden a soul beyond that it can bear. It will have [the consequence of] what [good] it has gained, and it will bear [the consequence of] what [evil] it has earned. 'Our Lord, do not impose blame upon us if we forget or make an error. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our protector, so give us victory over the disbelieving people.'" [Quran 2:284–286]</div>
-        </div>
-
-        <!-- 7:117-122 -->
-        <div style="background:rgba(0,200,83,0.05);border:1px solid rgba(0,200,83,0.2);border-left:3px solid #00c853;border-radius:6px;padding:0.85rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.15em;color:#00c853;margin-bottom:0.5rem;">SURAH AL-A'RAF · 7:117–122 — MUSA &amp; THE MAGICIANS</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:600;color:rgba(200,240,215,0.75);line-height:1.7;">"And We inspired to Moses, 'Throw your staff,' and at once it devoured what they were falsifying. So the truth was established, and abolished was what they were doing. And Pharaoh and his people were overcome right there and became debased. And the magicians fell down in prostration [to Allah]. They said, 'We have believed in the Lord of the worlds — the Lord of Moses and Aaron.'" [Quran 7:117–122]</div>
-        </div>
-
-        <!-- 10:79-82 -->
-        <div style="background:rgba(255,214,0,0.04);border:1px solid rgba(255,214,0,0.2);border-left:3px solid #ffd600;border-radius:6px;padding:0.85rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.15em;color:#ffd600;margin-bottom:0.5rem;">SURAH YUNUS · 10:79–82 — TRUTH OVER MAGIC</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:600;color:rgba(230,225,195,0.75);line-height:1.7;">"And Pharaoh said, 'Bring to me every learned magician.' So when the magicians came, Moses said to them, 'Throw down whatever you will throw.' And when they had thrown, Moses said, 'What you have brought is [only] magic. Indeed, Allah will expose its worthlessness. Indeed, Allah does not amend the work of corrupters. And Allah will establish the truth by His words, even if the criminals dislike it.'" [Quran 10:79–82]</div>
-        </div>
-
-        <!-- 72:1-9 -->
-        <div style="background:rgba(0,200,83,0.05);border:1px solid rgba(0,200,83,0.2);border-left:3px solid #00c853;border-radius:6px;padding:0.85rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.15em;color:#00c853;margin-bottom:0.5rem;">SURAH AL-JINN · 72:1–9 — THE JINN HEAR QURAN</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:600;color:rgba(200,240,215,0.75);line-height:1.7;">"Say, [O Muhammad], 'It has been revealed to me that a group of the jinn listened and said, "Indeed, we have heard an amazing Qur'an. It guides to the right course, and we have believed in it. And we will never associate with our Lord anyone… And we had thought that mankind and the jinn would never speak about Allah a lie. And there were men from mankind who sought refuge in men from the jinn, so they [only] increased them in burden. And they had thought, as you thought, that Allah would never send anyone [as a messenger]."'" [Quran 72:1–9]</div>
-        </div>
-
-        <!-- Surah 112, 113, 114 -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:0.75rem;">
-          <div style="background:rgba(255,214,0,0.04);border:1px solid rgba(255,214,0,0.2);border-left:3px solid #ffd600;border-radius:6px;padding:0.85rem 1rem;">
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:0.88rem;letter-spacing:0.12em;color:#ffd600;margin-bottom:0.4rem;">SURAH AL-IKHLAS · 112</div>
-            <div style="font-size:1.1rem;color:#fff;line-height:2;text-align:right;direction:rtl;margin-bottom:0.4rem;">قُلۡ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:600;color:rgba(230,225,195,0.6);line-height:1.55;">Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born. Nor is there to Him any equivalent.</div>
-          </div>
-          <div style="background:rgba(0,200,83,0.05);border:1px solid rgba(0,200,83,0.2);border-left:3px solid #00c853;border-radius:6px;padding:0.85rem 1rem;">
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:0.88rem;letter-spacing:0.12em;color:#00c853;margin-bottom:0.4rem;">SURAH AL-FALAQ · 113</div>
-            <div style="font-size:1.1rem;color:#fff;line-height:2;text-align:right;direction:rtl;margin-bottom:0.4rem;">قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلۡعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:600;color:rgba(200,240,215,0.6);line-height:1.55;">Say: I seek refuge in the Lord of daybreak — from the evil of what He has created, from the evil of darkness when it settles, from the evil of those who blow on knots, and from the evil of an envier when he envies.</div>
-          </div>
-          <div style="background:rgba(255,214,0,0.04);border:1px solid rgba(255,214,0,0.2);border-left:3px solid #ffd600;border-radius:6px;padding:0.85rem 1rem;">
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:0.88rem;letter-spacing:0.12em;color:#ffd600;margin-bottom:0.4rem;">SURAH AN-NAAS · 114</div>
-            <div style="font-size:1.1rem;color:#fff;line-height:2;text-align:right;direction:rtl;margin-bottom:0.4rem;">قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَـٰهِ ٱلنَّاسِ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ٱلَّذِى يُوَسۡوِسُ فِى صُدُورِ ٱلنَّاسِ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ</div>
-            <div style="font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:600;color:rgba(230,225,195,0.6);line-height:1.55;">Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind — from the evil of the retreating whisperer who whispers into the hearts of mankind — from among jinn and among people.</div>
-          </div>
-        </div>
-
-      </div><!-- end verses container -->
-    </div><!-- end rq-verses-body -->
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       SIDR LEAVES PROTOCOL
-       ══════════════════════════════════════════════ -->
-  <div style="background:linear-gradient(135deg,rgba(0,12,6,0.99),rgba(0,18,8,0.99));border:1px solid rgba(0,200,83,0.4);border-radius:8px;overflow:hidden;margin-bottom:1.25rem;">
-    <div style="background:linear-gradient(90deg,rgba(0,200,83,0.1),rgba(255,214,0,0.04));padding:0.9rem 1.2rem;border-bottom:1px solid rgba(0,200,83,0.2);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-      <span style="font-size:1.6rem;line-height:1;">🌿</span>
-      <div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.16em;color:#00c853;">SIDR LEAVES — PROPHETIC TREATMENT FOR SIHR</div>
-        <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;color:rgba(200,240,215,0.55);">Reported in Sahih hadiths — one of the most effective physical treatments for black magic</div>
-      </div>
-    </div>
-    <div style="padding:1.1rem 1.2rem;">
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:0.75rem;margin-bottom:1rem;">
-        <div style="background:rgba(0,200,83,0.06);border:1px solid rgba(0,200,83,0.2);border-radius:6px;padding:0.75rem 0.9rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.12em;color:#00c853;margin-bottom:0.45rem;">🛁 SIDR BATH METHOD</div>
-          <ol style="font-family:'Rajdhani',sans-serif;font-size:0.83rem;font-weight:600;color:rgba(200,240,215,0.8);line-height:1.9;margin:0 0 0 1rem;padding:0;">
-            <li>Take 7 sidr (lote tree) leaves — dried or fresh</li>
-            <li>Grind the leaves into powder or crush them</li>
-            <li>Mix into a bucket or basin of water</li>
-            <li>Recite Ayatul Kursi, Surah Falaq &amp; Naas × 7 over the water</li>
-            <li>Pour over yourself from head to toe — full body wash</li>
-            <li>Repeat 3–7 days in a row for sihr treatment</li>
-          </ol>
-        </div>
-        <div style="background:rgba(255,214,0,0.05);border:1px solid rgba(255,214,0,0.2);border-radius:6px;padding:0.75rem 0.9rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.12em;color:#ffd600;margin-bottom:0.45rem;">💧 SIDR WATER TO DRINK</div>
-          <ol style="font-family:'Rajdhani',sans-serif;font-size:0.83rem;font-weight:600;color:rgba(230,225,195,0.8);line-height:1.9;margin:0 0 0 1rem;padding:0;">
-            <li>Boil sidr leaves in clean water for 10–15 minutes</li>
-            <li>Strain and let cool to drinking temperature</li>
-            <li>Recite ruqyah verses over the water before drinking</li>
-            <li>Drink on an empty stomach in the morning</li>
-            <li>Can also be used to spray around the home</li>
-          </ol>
-        </div>
-      </div>
-      <!-- Amazon links -->
-      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-        <a href="https://www.amazon.com/s?k=sidr+leaves+lote+tree+leaves" target="_blank" rel="noopener" style="font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.13em;color:#000;background:linear-gradient(90deg,#00c853,#69f0ae);padding:0.5rem 1.1rem;border-radius:5px;text-decoration:none;white-space:nowrap;box-shadow:0 0 16px rgba(0,200,83,0.3);">🛒 BUY SIDR LEAVES — AMAZON.COM ↗</a>
-        <a href="https://www.amazon.co.uk/s?k=sidr+leaves" target="_blank" rel="noopener" style="font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.13em;color:#000;background:linear-gradient(90deg,#ffd600,#ffee58);padding:0.5rem 1.1rem;border-radius:5px;text-decoration:none;white-space:nowrap;box-shadow:0 0 16px rgba(255,214,0,0.25);">🛒 BUY SIDR LEAVES — AMAZON.CO.UK ↗</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       EDIBLE INK / PAPER RUQYAH METHOD
-       ══════════════════════════════════════════════ -->
-  <div style="background:rgba(0,10,5,0.99);border:1px solid rgba(255,214,0,0.35);border-left:4px solid #ffd600;border-radius:8px;padding:1.1rem 1.25rem;margin-bottom:1.25rem;">
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.16em;color:#ffd600;margin-bottom:0.7rem;">✍ EDIBLE INK / PAPER RUQYAH METHOD</div>
-    <p style="font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:600;color:rgba(230,225,195,0.8);line-height:1.7;margin:0 0 0.8rem;">Write specific Quranic verses using <strong style="color:#fff;">saffron water</strong>, <strong style="color:#fff;">food-safe ink</strong>, or <strong style="color:#fff;">rose water</strong> on plain paper (unlined, no logos). Dissolve in clean water and drink or use as a wash.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:0.65rem;">
-      <div style="background:rgba(255,214,0,0.05);border:1px solid rgba(255,214,0,0.18);border-radius:5px;padding:0.65rem 0.8rem;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.12em;color:#ffd600;margin-bottom:0.3rem;">RECOMMENDED VERSES TO WRITE</div>
-        <ul style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:700;color:rgba(230,225,195,0.75);line-height:1.9;margin:0 0 0 0.9rem;padding:0;">
-          <li>Surah Al-Fatiha (full)</li>
-          <li>Ayatul Kursi (2:255)</li>
-          <li>2:102 — sihr verse</li>
-          <li>Surah Al-Falaq (113)</li>
-          <li>Surah An-Naas (114)</li>
-        </ul>
-      </div>
-      <div style="background:rgba(255,214,0,0.05);border:1px solid rgba(255,214,0,0.18);border-radius:5px;padding:0.65rem 0.8rem;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.12em;color:#ffd600;margin-bottom:0.3rem;">METHOD STEPS</div>
-        <ol style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:700;color:rgba(230,225,195,0.75);line-height:1.9;margin:0 0 0 0.9rem;padding:0;">
-          <li>Write with pure saffron dissolved in rose water (or food-safe ink)</li>
-          <li>Allow to dry fully on clean, plain paper</li>
-          <li>Dissolve paper in clean water — stir until ink is released</li>
-          <li>Drink on empty stomach or use as a body wash</li>
-          <li>Can also pour over head during shower</li>
-        </ol>
-      </div>
-    </div>
-    <div style="margin-top:0.8rem;font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:600;color:rgba(230,225,195,0.45);">Only use food-safe, halal materials. This method is established in classical Islamic medicine (al-tibb al-nabawi). Ensure the person writing has wudu and pure intention.</div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════
-       EXTERNAL RESOURCES
-       ══════════════════════════════════════════════ -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:0.85rem;margin-bottom:1.25rem;">
-    <a href="https://practicalselfruqya.com/" target="_blank" rel="noopener" style="background:rgba(0,10,5,0.99);border:1px solid rgba(0,200,83,0.35);border-top:2px solid #00c853;border-radius:7px;padding:0.9rem 1rem;text-decoration:none;display:block;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.14em;color:#00c853;margin-bottom:0.25rem;">☽ PRACTICALSELFRUQYA.COM</div>
-      <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;color:rgba(200,240,215,0.6);line-height:1.5;">One-to-one coaching &amp; counselling for sihr, evil eye, and jinn. Sessions on Google Meet.</div>
-    </a>
-    <a href="https://ruqyaservices.org/" target="_blank" rel="noopener" style="background:rgba(0,10,5,0.99);border:1px solid rgba(255,214,0,0.3);border-top:2px solid #ffd600;border-radius:7px;padding:0.9rem 1rem;text-decoration:none;display:block;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.14em;color:#ffd600;margin-bottom:0.25rem;">☽ RUQYASERVICES.ORG</div>
-      <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;color:rgba(230,225,195,0.6);line-height:1.5;">Professional ruqyah services — guides, resources and practitioner directory.</div>
-    </a>
-    <a href="https://theruqyaservices.com/" target="_blank" rel="noopener" style="background:rgba(0,10,5,0.99);border:1px solid rgba(0,200,83,0.35);border-top:2px solid #00c853;border-radius:7px;padding:0.9rem 1rem;text-decoration:none;display:block;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.14em;color:#00c853;margin-bottom:0.25rem;">☽ THERUQYASERVICES.COM</div>
-      <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;color:rgba(200,240,215,0.6);line-height:1.5;">Additional ruqyah healing services, education and support for affected individuals.</div>
-    </a>
-  </div>
-
-  <!-- Practical Self Ruqyah — main promo card -->
-  <div style="background:linear-gradient(135deg,rgba(0,10,5,0.99),rgba(0,16,8,0.99));border:2px solid rgba(0,200,83,0.5);border-radius:10px;overflow:hidden;margin-bottom:1.25rem;">
-    <!-- header -->
-    <div style="background:linear-gradient(90deg,rgba(0,200,83,0.15),rgba(255,214,0,0.06));padding:1.1rem 1.4rem;border-bottom:1px solid rgba(0,200,83,0.25);display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
-      <div style="font-size:2rem;line-height:1;">☽</div>
-      <div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.12em;color:#00c853;text-shadow:0 0 14px rgba(0,200,83,0.5);">PRACTICAL SELF RUQYAH</div>
-        <div style="font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:700;color:rgba(255,214,0,0.75);margin-top:0.1rem;">COUNSELLING &amp; COACHING SERVICES</div>
-      </div>
-      <a href="https://practicalselfruqya.com/" target="_blank" rel="noopener" style="margin-left:auto;font-family:'Bebas Neue',sans-serif;font-size:0.8rem;letter-spacing:0.14em;color:#00c853;text-decoration:none;border:1.5px solid rgba(0,200,83,0.5);padding:0.3rem 0.8rem;border-radius:4px;white-space:nowrap;">VISIT SITE ↗</a>
-    </div>
-
-    <div style="padding:1.25rem 1.4rem;">
-      <p style="font-family:'Rajdhani',sans-serif;font-size:0.95rem;font-weight:600;color:rgba(220,240,230,0.85);line-height:1.7;margin:0 0 1.1rem;">Practical Self Ruqyah offers one-to-one counselling and coaching for those suffering from sihr (witchcraft), evil eye, and waswas (whispering of shaytaan) — rooted in authentic Quranic & Sunnah methodology. Sessions are conducted via <strong style="color:#fff;">Google Meet</strong>.</p>
-
-      <!-- services grid -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;margin-bottom:1.1rem;">
-        <!-- counselling -->
-        <div style="background:rgba(0,200,83,0.06);border:1px solid rgba(0,200,83,0.25);border-top:3px solid #00c853;border-radius:6px;padding:0.85rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;color:#00c853;margin-bottom:0.55rem;">🌿 COUNSELLING</div>
-          <ul style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(200,230,215,0.8);line-height:1.9;margin:0 0 0 1rem;padding:0;">
-            <li>Sihr (witchcraft) assessment</li>
-            <li>Evil eye (ayn) identification</li>
-            <li>Jinn possession guidance</li>
-            <li>Waswas &amp; OCD from shaytaan</li>
-            <li>Emotional &amp; spiritual support</li>
-            <li>Ruqyah symptom review</li>
-          </ul>
-          <div style="margin-top:0.7rem;font-family:'Bebas Neue',sans-serif;font-size:0.88rem;letter-spacing:0.1em;color:#ffd600;">£55 / 45 min · Google Meet</div>
-        </div>
-        <!-- coaching -->
-        <div style="background:rgba(255,214,0,0.05);border:1px solid rgba(255,214,0,0.2);border-top:3px solid #ffd600;border-radius:6px;padding:0.85rem 1rem;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;color:#ffd600;margin-bottom:0.55rem;">📖 COACHING</div>
-          <ul style="font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(230,225,195,0.8);line-height:1.9;margin:0 0 0 1rem;padding:0;">
-            <li>How to perform ruqyah on yourself</li>
-            <li>Correct recitation technique</li>
-            <li>Sidr &amp; honey treatment method</li>
-            <li>Black seed (habbatus sauda) use</li>
-            <li>Protection duas &amp; adhkar</li>
-            <li>Building a daily ruqyah routine</li>
-          </ul>
-          <div style="margin-top:0.7rem;font-family:'Bebas Neue',sans-serif;font-size:0.88rem;letter-spacing:0.1em;color:#ffd600;">£55 / 45 min · Google Meet</div>
-        </div>
-      </div>
-
-      <!-- book now -->
-      <a href="https://practicalselfruqya.com/" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.18em;color:#000;background:linear-gradient(90deg,#00c853,#69f0ae);padding:0.75rem 1rem;border-radius:6px;text-decoration:none;margin-bottom:0.85rem;box-shadow:0 0 24px rgba(0,200,83,0.35);">BOOK A SESSION — PRACTICALSELFRUQYA.COM ↗</a>
-    </div>
-  </div>
-
-  <!-- YouTube channel -->
-  <div style="background:rgba(0,8,4,0.97);border:1px solid rgba(0,200,83,0.3);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-    <div style="font-size:1.8rem;line-height:1;">▶️</div>
-    <div style="flex:1;min-width:0;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.12em;color:#00c853;margin-bottom:0.2rem;">YOUTUBE CHANNEL — PRACTICAL SELF RUQYAH</div>
-      <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(200,230,215,0.7);">Free ruqyah lectures, guided sessions, and educational content on Islamic healing methodology.</div>
-    </div>
-    <a href="https://www.youtube.com/@practicalselfruqya" target="_blank" rel="noopener" style="font-family:'Bebas Neue',sans-serif;font-size:0.82rem;letter-spacing:0.14em;color:#00c853;text-decoration:none;border:1.5px solid rgba(0,200,83,0.45);padding:0.4rem 1rem;border-radius:4px;white-space:nowrap;flex-shrink:0;">WATCH ↗</a>
-  </div>
-
-  <!-- disclaimer -->
-  <div style="background:rgba(255,214,0,0.04);border:1px solid rgba(255,214,0,0.2);border-left:3px solid #ffd600;border-radius:4px;padding:0.65rem 0.9rem;">
-    <p style="margin:0;font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;color:rgba(230,225,180,0.65);line-height:1.6;">Ruqyah is a Sunnah practice rooted in Quranic verses and authentic prophetic supplications. It is not a replacement for medical care — Islam encourages seeking both spiritual and medical treatment. Always consult qualified Islamic scholars for religious guidance.</p>
   </div>
 </div>
 
@@ -28389,6 +27605,7 @@ function showViewInternal(name) {
 }
 
 function showView(name) {
+  if (name === 'ruqyah') { location.href = 'https://selfruqyah.org/'; return; }   // Ruqyah has its own website now
   if (name === 'bonus') name = 'cancer';   // Bonus Vault was merged into Cancer & Peptides
   history.pushState({ vpnView: name }, '', '#' + name);
   showViewInternal(name);
@@ -31110,11 +30327,11 @@ function vpnBuildIndex() {
       go:function(){ showView(s[4]); var b=document.querySelector('.sb-item[data-view="'+s[4]+'"]'); if(b&&typeof setSbActive==='function') setSbActive(b);
         if(s[5]) setTimeout(function(){ var d=document.getElementById(s[5]); if(d){ if(d.tagName==='DETAILS') d.open=true; d.scrollIntoView({block:'start'}); setTimeout(function(){d.scrollIntoView({block:'start'});},700);} },120); } });
   });
-  // Ruqyah Healing — static entry
+  // Ruqyah — opens the separate Self Ruqyah website
   _vpnIdx.push({ e:'☽', cat:'vsr-tool', lbl:'RUQYAH',
     title: 'Ruqyah Spiritual Healing — Sihr, Jinn & Evil Eye',
     kw: 'ruqyah islamic healing quran sunnah spiritual protection sidr dua faith prayer sihr black magic 7 types seven types of sihr jinn jinnee possession mass ayn evil eye hasd hasad envy jealousy waswaas whispers witchcraft sorcery magic cure illness affliction burn destroy falaq naas fatiha self ruqyah diagnosis treatment bath olive oil honey water black seed ruqyah water exorcism spiritual harm categories of sihr',
-    go: function(){ showView('ruqyah'); window.scrollTo({top:0,behavior:'smooth'}); }
+    go: function(){ location.href='https://selfruqyah.org/'; }
   });
   // Tesamorelin — static entry (opens cheatsheets + tesa section)
   _vpnIdx.push({ e:'🧬', cat:'vsr-cheat', lbl:'TESAMORELIN',
@@ -33219,20 +32436,6 @@ body.vpnadmin-on [style*="cursor:zoom-in"]{position:relative;}
   }
 })();
 
-// Ruqyah videos — hide tap overlays once playing
-(function(){
-  [['rq-vid-1','rq-tap-1'],['rq-vid-2','rq-tap-2'],['rq-vid-3','rq-tap-3']].forEach(function(pair){
-    var vid = document.getElementById(pair[0]);
-    var tap = document.getElementById(pair[1]);
-    if(!vid||!tap) return;
-    vid.muted=false;
-    // the first frame loads when the video comes into view, not when the site opens
-    if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); if(vid.paused) vid.preload='metadata'; } },{rootMargin:'300px'}); io.observe(vid); }
-    vid.addEventListener('play', function(){ tap.style.display='none'; vid.muted=false; var bg=document.getElementById('vpn-bg-audio'); if(bg&&!bg.paused) bg.pause(); });
-    // no autoplay: these sit on a hidden page, and playing them made every phone download ~16 MB of video
-    vid.addEventListener('touchstart', function(){ vid.play(); }, {once:true, passive:true});
-  });
-})();
 </script>
 <!-- ── VPN MUSIC PLAYER v3 — compact transport, easy close, docked clear of every other floating button ── -->
 <audio id="vpn-bg-audio" loop preload="none">
@@ -33699,7 +32902,6 @@ window.addEventListener('appinstalled', function(){
     team:        ['Meet the team',             [['🦍 My story', go('about'), 1], ['📬 Contact', go('contact')]]],
     calculator:  ['Reconstitution calculator', [['⚗️ KLOW & GLOW calc', go('klow-glow'), 1], ['💉 PokeMe-Dex tracker', 'location.href=\'https://pokemedex.com/\'']]],
     'quick-guide':['Tools & guides',           [['🗄️ Cheat sheet vault', go('cheatsheets'), 1], ['🔬 Peptide index', go('all-peptides')]]],
-    ruqyah:      ['Ruqyah spiritual healing',  [['🦍 My story', go('about'), 1]]],
     workouts:    ['Workout protocols',         [['💊 Vitamins & stacks', go('vitamins'), 1], ['🩸 Blood work', go('bloodwork')]]],
     cheatsheets: ['Cheat sheet vault',         [['🔬 Peptide index', go('all-peptides'), 1]]],
     tgk:         ['Tesa · GHK-Cu · KPV',       [['🔬 Peptide index', go('all-peptides'), 1], ['🧬 Peptide Match', 'location.href=\'https://pepmatchme.psik1435.workers.dev/\'']]],
@@ -33906,7 +33108,7 @@ window.addEventListener('appinstalled', function(){
   /* nothing smaller than ~11px */
   .vh-badge { font-size: 0.7rem !important; }
   .vh-eyebrow, .ms-badge, .ms-stat-lbl, .if-stat-label { font-size: 0.7rem !important; }
-  #view-shops span, #view-ruqyah span { font-size: max(0.7rem, 1em); }
+  #view-shops span { font-size: max(0.7rem, 1em); }
   .vh-title { font-size: clamp(1.6rem, 8.5vw, 2.4rem) !important; line-height: 1.05; overflow-wrap: anywhere; }
   .vh-sub { font-size: 0.95rem !important; line-height: 1.5; }
   .section-title { overflow-wrap: anywhere; }
@@ -35282,8 +34484,6 @@ window.addEventListener('appinstalled', function(){
 
 <script>
 (function(){
-  // 1) start the sihr pathway animation when it scrolls into view
-  function runSx(){ document.querySelectorAll('.sx:not(.sx-run)').forEach(function(f){ if (f.offsetParent === null) return; var r = f.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) f.classList.add('sx-run'); }); }
   // 2) YouTube players: load any player that is shown and near the screen (the old observer missed some)
   function loadFrames(){
     document.querySelectorAll('iframe[data-src]').forEach(function(f){
@@ -35293,36 +34493,20 @@ window.addEventListener('appinstalled', function(){
     });
   }
   var t = null;
-  function tick(){ if (t) return; t = setTimeout(function(){ t = null; loadFrames(); runSx(); }, 120); }
+  function tick(){ if (t) return; t = setTimeout(function(){ t = null; loadFrames(); }, 120); }
   document.addEventListener('scroll', tick, { passive:true, capture:true });
   window.addEventListener('resize', tick);
   document.body.addEventListener('scroll', tick, { passive:true });
   window.addEventListener('scroll', tick, { passive:true });
   // safety net: some browsers don't report scrolling of the page body
-  setInterval(function(){ if (document.querySelector('.view.active iframe[data-src]:not([src]), .view.active .sx:not(.sx-run)')) tick(); }, 1500);
+  setInterval(function(){ if (document.querySelector('.view.active iframe[data-src]:not([src])')) tick(); }, 1500);
   document.addEventListener('toggle', tick, true);
   document.addEventListener('click', function(){ setTimeout(tick, 350); }, true);
   var base = window.showView;
   if (typeof base === 'function') window.showView = function(){ var r = base.apply(this, arguments); setTimeout(tick, 300); return r; };
-  // 3) a direct link under each Ruqyah video, in case a browser blocks the page player
-  ['rq-vid-1','rq-vid-2','rq-vid-3'].forEach(function(id){
-    var v = document.getElementById(id); if (!v) return;
-    var src = (v.querySelector('source') || {}).getAttribute ? v.querySelector('source').getAttribute('src') : v.getAttribute('src');
-    var box = v.parentElement; if (!src || !box || box.parentElement.querySelector('.rq-open')) return;
-    var a = document.createElement('a'); a.className = 'rq-open'; a.href = src; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = 'Not playing? Open the video ↗';
-    box.insertAdjacentElement('afterend', a);
-    v.addEventListener('error', function(){ a.classList.add('warn'); });
-  });
   tick();
 })();
 </script>
-<style>
-  .rq-open{display:block;padding:0.6rem 1rem;font:700 13.5px/1.2 'Inter',system-ui,sans-serif;color:#7dffb0 !important;text-decoration:none !important;background:rgba(0,200,83,0.06);border-top:1px solid rgba(0,200,83,0.25);}
-  .rq-open:hover{background:rgba(0,200,83,0.12);}
-  .rq-open.warn{color:#ffd27a !important;background:rgba(255,179,0,0.1);}
-  html[data-theme="light"] .rq-open{color:#0f7a42 !important;}
-</style>
 
 <style>
   .vt-pfc{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;text-decoration:none;color:#eaf6ff;background:radial-gradient(120% 160% at 0% 0%,rgba(41,182,255,0.22),transparent 55%),linear-gradient(135deg,#071a33,#050b18);border:1px solid rgba(41,182,255,0.55);box-shadow:0 14px 36px -18px rgba(41,182,255,0.8);transition:transform .15s,box-shadow .15s;text-align:left;}
@@ -35955,7 +35139,7 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
 <script>
 (function(){
   var VIEWS = ['vitamins','workouts','supplies','quick-guide','calculator','templates',
-               'tgk','winter','cancer','videos','ruqyah','bloodwork','cheatsheets','studies','glp','graymarket'];
+               'tgk','winter','cancer','videos','bloodwork','cheatsheets','studies','glp','graymarket'];
   /* Mark these pages so the shared card / font / tap-target polish applies to them */
   function mark(){ VIEWS.forEach(function(id){ var v = document.getElementById('view-' + id); if (v) v.classList.add('vsec'); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
@@ -36087,7 +35271,7 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
   /* px-warn = safety / "not medical advice" notices: always stay visible */
   var DD_SKIP = /(^|\s)(view-hero|vsn|vdd-head|mr-hero|sup-grid|pfw|sp-sticky|vv-app|cs-action-bar|vpn-search-wrap|qg-filter-bar|qg-search|study-|eli5|px-warn)/;
   var DD_SKIP_ID = { 'calc-duo':1, 'calc-klowglow':1, 'wk-gym':1 };
-  var HEAD_SEL = 'h2,h3,.section-header,.vx-head,.px-head,.wi-h,.rq-h,[class*="title"],[class*="-h "],[class$="-h"]';
+  var HEAD_SEL = 'h2,h3,.section-header,.vx-head,.px-head,.wi-h,[class*="title"],[class*="-h "],[class$="-h"]';
   function cleanTitle(s){ return (s || '').replace(/\s+/g,' ').replace(/[▼▲⧉]/g,'').trim(); }
   /* Biggest short, block-level piece of text near the top of an element (its visual title) */
   function biggestText(el, within){
@@ -36307,7 +35491,7 @@ html body .vh2-tools .vt-pfc .pfc-mascot{height:112px !important;max-width:86px;
 })();
 </script>
 <script>
-/* Hero: the three tool cards move out of the text column into their own full-width row under the hero
+/* Hero: the tool cards move out of the text column into their own full-width row under the hero
    (same order on phones: they still come after the headline, intro and stats) */
 (function(){
   function move(){
@@ -36805,6 +35989,8 @@ html body .vh2-tools .vt-lab .vt-lab-sum{margin:2px 2px 0;font:500 12.5px/1.45 '
       var t=card.querySelector('.vpn-news-title'); if(!t) return; var id=viewOf(card)||'home';
       IDX.push({k:'news',t:clean(t.textContent),s:'News',kw:(t.textContent+' '+t.textContent+' '+card.textContent.slice(0,600)).toLowerCase(),ic:'📰',go:function(){ goView(id); setTimeout(function(){ card.open=true; reveal(card); },300); }});
     });
+    /* Ruqyah lives on its own website: the search result goes there */
+    IDX.push({k:'page',t:'Ruqyah Spiritual Healing',s:'Opens selfruqyah.org',kw:'ruqyah ruqya self ruqyah islamic healing quran sunnah dua prayer spiritual sihr black magic witchcraft jinn possession evil eye ayn hasad waswas sidr',boost:4,ic:'☽',go:function(){ location.href='https://selfruqyah.org/'; }});
     if(!seenPage['crypto 101']) IDX.push({k:'page',t:'Crypto 101',s:'How to pay with crypto, step by step',kw:'crypto 101 bitcoin usdc usdt coin wallet pay payment exodus coinbase trust wallet robinhood stablecoin',boost:6,ic:'🪙',go:function(){ goView('crypto'); window.scrollTo({top:0}); }});
   }
   function words(q){ return q.toLowerCase().split(/\s+/).filter(function(w){return w.length>1||/\d/.test(w);}).map(function(w){ var a=[w]; if(SYN[w]) a.push(SYN[w]); if(w.length>4&&/s$/.test(w)) a.push(w.slice(0,-1)); return a; }); }
